@@ -50,10 +50,27 @@ Pacing, motion language, typography/captions, color/look, audio, graphics, foota
 
 Gemini's analysis needed manual correction and missed or over-claimed on easing and audio, so ingestion no longer uses it. Claude analyzes the video itself from `scripts/contact_sheets.py` output: a 1 fps overview plus frame sheets whose frames are spaced by motion (dense where things move, up to about 15 fps; sparse where static). On the first real reference this recovered detail Gemini missed (scattered-letter assembly, slat reveal, mosaic shatter, L-brackets vs arrows). Cost trade-off: about 7 images per reference go through Claude instead of a free Gemini call. `scripts/analyze_video.py`, the prompt, schema and model chain remain in the repo, opt-in via `ingest.py --gemini`.
 
+## Two classification axes: editing style and niche
+
+Each reference is classified twice, independently, and the link is stored in `library/refs.json`:
+
+| Axis | Question | Lives in | Evidence |
+|---|---|---|---|
+| **Editing style** | How is it made? | `styles/<id>/style.md` (technique only) | frame sheets, measurements |
+| **Niche** (+ topics, content kind) | What is it about, for whom? | `niches/<id>/niche.md` | user topic/script > transcript (local whisper) > source title/description/categories > on-screen text |
+
+`scripts/build_index.py` writes `styles/index.json`, `niches/index.json` and `library/affinity.json` (niche x style -> ref ids). Each registry entry records `niche_source` and `niche_confidence`; template previews and showreels are about themselves, so their niche is `low` confidence and the skill asks the user once which niche they would use the style for.
+
+**How `/video` will choose a style (Phase 4):**
+1. Establish the user's niche and topics from the script or footage transcript (if available) plus the intake answers; match to `niches/index.json` (or create a new niche).
+2. Candidate styles = styles seen in that niche (`affinity.json`, weighted by ref count and confidence) plus styles whose `best_for`/`mood`/`pace`/aspect fit the answers. The style card's `best_for` is a soft, technique-based hint and the cold-start fallback for niches with no references.
+3. Rank 2-3 with reasons (what the niche evidence says, what the style's technique gives), show thumbnails, user confirms.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).
 - Phase 1: scripts written. download, measure, keyframes tested on synthetic clips; the Gemini call ran end to end on a synthetic clip (schema accepted, 13/13 sections). Without hints Gemini got duration, aspect, and cut times wrong while rating itself "high" confidence, so measured facts are now injected into the prompt as ground truth (verified: it then matched). Style-quality still untested on a real reference.
+- Classification: two-axis registry built; first reference registered (style: grunge-paper-kinetic-type, niche: motion-design-templates, low confidence). Transcription via local faster-whisper (`scripts/transcribe.py`, base model) is wired in and runs only when the audio is audible; source metadata (`source_meta.json`) is saved for URLs.
 - Phases 2-5: not started.
 
 ## Gemini models (free tier only)

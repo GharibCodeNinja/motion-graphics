@@ -9,7 +9,6 @@ pace: "medium, with a fast burst"
 energy: 7
 aspect: ["9:16"]
 duration_range_s: [15, 30]
-refs: ["ref-ff0bac"]
 ---
 
 # Grunge paper kinetic type

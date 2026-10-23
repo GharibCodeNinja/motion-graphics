@@ -1,3 +1,4 @@
 google-genai
 yt-dlp
 scenedetect[opencv-headless]
+faster-whisper  # optional: local speech transcript for videos with speech

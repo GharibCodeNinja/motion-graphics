@@ -1,6 +1,6 @@
 """Run the machine steps of ingestion for one reference.
 
-Usage: python scripts/ingest.py <url-or-file> [--gemini]
+Usage: python scripts/ingest.py <url-or-file> [--script FILE] [--topic "text"] [--gemini]
 
 Download, measurements, keyframes and motion-weighted frame sheets happen here.
 Claude then views the sheets and writes the style card (via the /add-style skill).
@@ -9,19 +9,28 @@ Gemini analysis is OFF by default (tested: it misses easing and over-claims); pa
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
-from common import RAW
+from common import RAW, ref_dir
 from contact_sheets import make_sheets
 from download import fetch
 from keyframes import keyframes
 from measure import measure
+from transcribe import transcribe
 
 
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     ref_id = fetch(sys.argv[1])
+    for flag, name in (("--script", "script.txt"), ("--topic", "topic.txt")):
+        if flag in sys.argv:  # user-supplied topic evidence outranks anything inferred
+            val = sys.argv[sys.argv.index(flag) + 1]
+            text = Path(val).read_text() if flag == "--script" and Path(val).exists() else val
+            (ref_dir(ref_id) / name).write_text(text)
+            print(f"[ingest] saved {name}")
     measure(ref_id)
+    transcribe(ref_id)
     keyframes(ref_id)
     make_sheets(ref_id)
     if "--gemini" in sys.argv:

@@ -9,7 +9,6 @@ pace: "fast"
 energy: 8
 aspect: ["9:16"]
 duration_range_s: [15, 60]
-refs: ["ref-id-1"]
 ---
 
 # Style name

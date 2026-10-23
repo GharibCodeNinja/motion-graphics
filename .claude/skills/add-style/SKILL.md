@@ -3,15 +3,17 @@ name: add-style
 description: Ingest a reference video (URL or local file) into the video style library. Runs the download/measure/frame-sheet pipeline, then Claude views the sheets and writes or merges a style card. Use when the user gives a reference video and wants it saved as an editing style.
 ---
 
-# /add-style <url-or-file>
+# /add-style <url-or-file> [--script FILE] [--topic "text"]
 
 Run from the project root (`video-styles/`). If `$ARGUMENTS` is empty, ask for a URL or file path.
 
 ## 1. Run the machine steps
 
 ```
-.venv/bin/python scripts/ingest.py "$ARGUMENTS"
+.venv/bin/python scripts/ingest.py $ARGUMENTS
 ```
+
+If the user gave a script or described the video's topic, pass it as `--script <file or text>` / `--topic "..."`. If they did not, do not ask up front; the ingest collects topic evidence on its own and you ask only if it is weak (step 3).
 
 No API key is needed. This downloads the video and produces, in `raw/<REF_ID>/` (note the `REF_ID=` line in the output):
 
@@ -20,6 +22,7 @@ No API key is needed. This downloads the video and produces, in `raw/<REF_ID>/` 
 - `sheets/overview.jpg`: one frame per second, whole video.
 - `sheets/sheet_NN_<t0>-<t1>s.jpg`: the whole video in time order, 18 labelled frames per sheet, spaced by motion (dense where things move, sparse where nothing does).
 - `keyframes/`: stills at shot starts, used for thumbnails.
+- Topic evidence, any of: `topic.txt` / `script.txt` (user-supplied), `transcript.json` (speech, via local whisper, only when audio is audible), `source_meta.json` (title, description, uploader, categories from the source page).
 
 Gemini is opt-in (`--gemini`) and not part of the normal flow.
 
@@ -32,16 +35,44 @@ View `overview.jpg` first, then every `sheet_NN` in order. Read `measurements.js
 - Measurements win over visuals for numbers (cut times, shot lengths, colors, sound events).
 - Mark anything you could not see as unclear. Never fill in plausible details.
 
-## 3. Cluster
+## 3. Classify the niche (separate from the editing style)
 
-Read `styles/index.json` (build it with `.venv/bin/python scripts/build_index.py` if missing) and compare against existing styles.
+Two independent labels per reference:
+
+- **Editing style** = how it is made (technique). Step 4.
+- **Niche** = what it is about and who it is for (subject, audience). This step.
+
+A style card never says what the video is about; a niche card never describes technique. One style can serve many niches and one niche many styles; that relationship is learned from the registry (`library/affinity.json`), not written into cards.
+
+Gather evidence, strongest first, and record which you used as `niche_source`:
+1. `user`: `topic.txt` / `script.txt`, or what the user told you.
+2. `script` / `transcript`: `script.txt` or `transcript.json` (read the whole text; note language, hook, claims).
+3. `metadata`: `source_meta.json` title, description, uploader, categories (often only weak hints; descriptions can be in any language).
+4. `on-screen-text`: words you read in the frame sheets.
+
+Then:
+- Read `niches/index.json`. Reuse an existing niche when its description/keywords fit; otherwise create `niches/<niche-id>/niche.md` from `niches/_template/niche.md` (kebab-case id, 5 to 10 keywords, what the content and scripts look like).
+- Choose 1 to 2 `niche_ids`, 3 to 8 free-form `topics`, and a `content_kind` (`template-preview`, `talking-head`, `tutorial`, `product-promo`, `story`, `other`).
+- Set `niche_confidence`: `high` when the script/user says it; `medium` for transcript/metadata that clearly agrees; `low` when evidence is thin or the video is about itself (a template preview, showreel, or demo copy tells you little about where the style gets used).
+- If confidence is `low`, tell the user and ask once what niche they would use this style for; if they answer, re-register with `--niche-source user`.
+
+## 4. Cluster the editing style
+
+Read `styles/index.json` (build it with `.venv/bin/python scripts/build_index.py` if missing) and compare against existing styles, using technique only (pacing, motion, typography, transitions, look), never subject matter.
 
 - Close match to an existing style: add the ref id to that style's `refs`, refine its `style.md`, and copy 2-3 of the best keyframes into its `thumbs/`.
 - Otherwise: create `styles/<style-id>/` from `styles/_template/style.md`, copy 6-10 keyframes to `thumbs/`, and write `refs.txt` with the ref id and source.
 - Tell the user which you chose and why; they can override.
 
-## 4. Finish
+## 5. Register and finish
 
-Run `.venv/bin/python scripts/build_index.py`, then report: style id, one-line summary, the five most important traits, and any low-confidence areas. Do not build a HyperFrames template here; that is a separate phase.
+Record both labels, which also rebuilds `styles/index.json`, `niches/index.json` and `library/affinity.json`:
+
+```
+.venv/bin/python scripts/register_ref.py <REF_ID> --style <style-id> --niche <niche-id[,niche-id]> \
+  --topics "a,b,c" --kind <content-kind> --niche-source <source> --confidence <level> --summary "one line"
+```
+
+Report: style id and why; niche id and the evidence it came from (with confidence); the five most important style traits; low-confidence areas. Do not build a HyperFrames template here; that is a separate phase.
 
 Only analyze videos the user supplied. Copy editing style, never the footage or music.

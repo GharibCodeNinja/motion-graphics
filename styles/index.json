@@ -361,10 +361,14 @@
   },
   {
     "name": "Monochrome beat-flip kinetic type",
-    "summary": "Black-and-white kinetic typography: one word or phrase per beat, hard flips between black and white backgrounds, blur whips, echo stacks and tracking animations",
+    "summary": "Two-tone kinetic typography: one word or phrase per beat, hard flips between a dark and a light background, blur whips, echo stacks, tracking and blob wipes, with at most one accent color",
     "tags": [
       "kinetic-typography",
       "monochrome",
+      "two-tone",
+      "echo-stack",
+      "blob-wipe",
+      "vertical-or-horizontal",
       "black-white-flip",
       "beat-sync",
       "whip-blur",
@@ -391,16 +395,18 @@
     "pace": "fast: one beat every 0.5 to 2 s",
     "energy": 7,
     "aspect": [
-      "16:9"
+      "16:9",
+      "9:16"
     ],
     "duration_range_s": [
-      10,
+      8,
       45
     ],
     "id": "mono-beat-flip-kinetic-type",
-    "ref_count": 2,
+    "ref_count": 3,
     "niches_seen": [
       "consumer-tech-products",
+      "marketing-and-branding",
       "motion-design-templates"
     ]
   },

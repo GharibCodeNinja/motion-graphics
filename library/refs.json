@@ -484,5 +484,28 @@
     "duration_s": 57.03,
     "summary": "Freelance graphic designer's showreel: identity projects in context through mockups, desktop folders opening to each project",
     "added": "2026-10-24"
+  },
+  "ref-2d76f7": {
+    "source": "https://www.youtube.com/shorts/NYWVYD9N2lQ",
+    "title": "Hey! Stop Scrolling 👀 | Motion Graphics Animation",
+    "style_id": "mono-beat-flip-kinetic-type",
+    "niche_ids": [
+      "marketing-and-branding"
+    ],
+    "topics": [
+      "stop scrolling",
+      "brand standout",
+      "creative ideas",
+      "typography animation",
+      "after effects"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "on-screen-text",
+    "niche_confidence": "medium",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 9.61,
+    "summary": "Nine-second vertical kinetic-type Short: Hey! Stop scrolling, make your brand stand out, follow for creative ideas",
+    "added": "2026-10-24"
   }
 }

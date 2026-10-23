@@ -202,6 +202,33 @@
     ]
   },
   {
+    "name": "Marketing and branding",
+    "description": "Content about standing out, brand identity, content strategy and creative promotion for businesses and creators",
+    "keywords": [
+      "brand",
+      "stand out",
+      "marketing",
+      "creative ideas",
+      "content",
+      "social media",
+      "follow",
+      "scroll",
+      "advertising"
+    ],
+    "audience": "small businesses, creators, marketers, agencies",
+    "typical_formats": [
+      "scroll-stopper short",
+      "service promo",
+      "tip reel",
+      "brand intro"
+    ],
+    "id": "marketing-and-branding",
+    "ref_count": 1,
+    "styles_seen": [
+      "mono-beat-flip-kinetic-type"
+    ]
+  },
+  {
     "name": "Motion design templates and resources",
     "description": "Template previews, showreels and showcase pieces about video editing and motion design, aimed at editors, designers, creators and brands",
     "keywords": [

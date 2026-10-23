@@ -1,39 +1,43 @@
 ---
 name: "Monochrome beat-flip kinetic type"
-summary: "Black-and-white kinetic typography: one word or phrase per beat, hard flips between black and white backgrounds, blur whips, echo stacks and tracking animations"
-tags: ["kinetic-typography", "monochrome", "black-white-flip", "beat-sync", "whip-blur", "tracking", "typed-text", "minimal"]
+summary: "Two-tone kinetic typography: one word or phrase per beat, hard flips between a dark and a light background, blur whips, echo stacks, tracking and blob wipes, with at most one accent color"
+tags: ["kinetic-typography", "monochrome", "two-tone", "echo-stack", "blob-wipe", "vertical-or-horizontal", "black-white-flip", "beat-sync", "whip-blur", "tracking", "typed-text", "minimal"]
 best_for: ["product teasers and launch announcements", "typography trailers", "tutorial or channel intros", "slogan reels"]
 worst_for: ["image-led storytelling", "soft or emotional moods", "content needing detailed visuals"]
 mood: ["bold", "crisp", "rhythmic"]
 pace: "fast: one beat every 0.5 to 2 s"
 energy: 7
-aspect: ["16:9"]
-duration_range_s: [10, 45]
+aspect: ["16:9", "9:16"]
+duration_range_s: [8, 45]
 ---
 
 # Monochrome beat-flip kinetic type
 
 ## Overview
-Nothing on screen but type, in black and white. The background flips between near-black (`#0D0D0D`) and off-white (`#F8F8F8`) on the beat, with a single phrase centered; each word enters with a different small effect (motion-blur whip, tracking in, echo stack, typed letters, outline-to-fill, letter morph). Two references share this recipe, one with bold large type for a product teaser and one with small type and stock-clip inserts.
+Nothing on screen but type, in black and white. The background flips between near-black (`#0D0D0D`) and off-white (`#F8F8F8`) on the beat, with a single phrase centered; each word enters with a different small effect (motion-blur whip, tracking in, echo stack, typed letters, outline-to-fill, letter morph). Three references share this recipe: a bold product teaser, a small-type demo with stock-clip inserts, and a vertical social Short that adds a swinging-dot device and one yellow accent.
 
 ## Structure
 **Reference A, iPhone SE teaser (13.9 s):** "INTRODUCING" whips in from the left with horizontal blur (0.1 to 0.4 s), "the NEW" pops, then "iPHONE SE" scales down and an echo stack of the title fades up and down (2.0 to 2.7 s); flip to black: "iPHONE SE / packed with the latest" with a line that draws underneath (3.0 to 5.0 s); "A15" lands large, "BIONIC" slides in with blur and tightens next to it, "and more" tucks beneath (5.6 to 7.2 s); a vertical wipe to white (7.27 s): "Compact" then outlined "form", "Mega" in outline and "Powerhouse" in fill (8.2 to 9.4 s), whip out; black: a "C" spins and shrinks into "Coming soon" with a colored dot that cycles in "soon" (9.5 to 12 s); flip to white: an Apple logo scales in with blur (12.2 to 13.9 s).
 **Reference B, "Don't Blink" (43 s):** an ink-splat logo sting on red (0 to 7 s), then small centered text on alternating black and off-white: "fine good? ok great!", "Welcome back to", "and strong", "with well organised text.", "Rhythm!", "Wait! Do you have a", "here we go!"; stock clips of particles and DNA interleaved (26 to 33 s); "Blink now :)", "Subscribe", and a closing logo with wide letter-spacing.
 
+**Reference C, "Hey! Stop Scrolling" (9.6 s, vertical 9:16):** pale cyan (`#CBEEF6`): a black dot swings in on a thin line (0 to 0.5 s) and "HEY!" prints in as a row that clones into three stacked rows (0.1 to 1.0 s); the rows fall away and the dot drops (1.6 s); "stop" in yellow `#D2AF2A` over "scrolling" in black hangs from the line (1.7 to 3.0 s); the dot swells into a black oval that fills the frame (3.1 to 3.2 s, a blob wipe) and flips to black; white words land one at a time at 0.4 to 0.6 s each ("LET'S", "MAKE", "YOUR", "BRAND"; "YOUR" ghosts at 5.4 s); "STAND OUT" is stacked into 2, then 12 rows with one yellow "O" and a bold middle row (5.9 to 6.6 s); a dark blob sweeps over to pale cyan (6.6 s), the rows blur vertically and collapse into the yellow "O" (6.7 to 7.2 s); the "O" becomes "FOLLOW" with a horizontal blur (7.3 s), then "FOR", "CREATIVE", "IDEAS" on cyan.
+
 ## Pacing
-Reference A: 4 hard cuts, average shot 2.8 s; Reference B: 15 cuts, average 2.7 s. Both are music-driven (tempos about 140 and 117 BPM, music only); flips land on beats.
+Reference A: 4 hard cuts, average shot 2.8 s; Reference B: 15 cuts, average 2.7 s. Reference C: 2 hard flips (3.1 and 6.6 s), about 0.5 s per word. All three are music-driven (music only, no speech; tempo estimates about 140, 117 and 66 BPM with low confidence on the last); flips land on beats.
 
 ## Transitions
 - **Hard flip** between black and white backgrounds on the beat.
 - **Whip blur**: horizontal motion blur on entry or exit (about 0.1 to 0.3 s).
 - **Vertical wipe** to white (0.2 s).
+- **Blob or iris wipe**: a black dot or oval grows to fill the frame (0.1 s) or sweeps off the screen (reference C).
+- **Echo stack / row collapse**: a phrase repeated in many rows, then blurred vertically into one mark.
 - Per-word effects: tracking in, typed letters, echo stack, outline to fill, letter spin-and-shrink, a line drawing under.
 
 ## Typography
-Reference A: bold geometric sans (Futura/Avenir-like), huge for the key word, small subline; mixed weights, one outline style. Reference B: small neutral grotesque, letter-spaced, mostly one line at a time. Both stay centered.
+Reference A: bold geometric sans (Futura/Avenir-like), huge for the key word, small subline; mixed weights, one outline style. Reference B: small neutral grotesque, letter-spaced, mostly one line at a time. Reference C: Open-Sans-Bold-like caps, tracked slightly, white on black and black on cyan, one accent word in yellow. All stay centered.
 
 ## Graphics and look
-No graphics beyond type; a thin line, a colored dot, the Apple logo (A) and a logo splat (B). Pure monochrome with at most one color accent.
+No graphics beyond type; a thin line, a colored dot, the Apple logo (A), a logo splat (B), and a black pendulum dot on a string that acts as a recurring character (C). Two-tone with at most one accent color (yellow in C).
 
 ## Audio
 Music beds, no speech. Cuts are meant to land on beats (not separately verified).
@@ -49,10 +53,11 @@ A bold geometric sans plus a neutral grotesque; a beat-matched track with clear 
 2. Black and white flip on the beat.
 3. Horizontal whip blur on entries and exits.
 4. Echo stack and outline-to-fill as emphasis effects.
-5. A closing logo beat with blur scale.
+5. A closing logo beat with blur scale (or a call-to-action line in a Short).
+6. A recurring simple device (a swinging dot) can carry the first beats and grow into the wipe.
 
 ## HyperFrames implementation notes
 To be filled in during Phase 3. Mostly achievable with CSS and GSAP; blur whips need filter or canvas.
 
 ## Conflicts and uncertainty
-Reference A read from three sheets (13.9 s, fully covered); reference B from the overview and three of its eight sheets (0 to 6.4, 16.3 to 21.5, 31.7 to 36.1 s), so the 6.8 to 16 s, 21.8 to 31.5 s and 36 to 43 s stretches come from the overview only. Reference B is a self-referential demo (a video about typography), so its text content says little about niche. Beat alignment is assumed from the tempo estimate, not verified.
+Reference C read from the overview and both sheets (9.6 s Short at 360x640, fully covered). Reference A read from three sheets (13.9 s, fully covered); reference B from the overview and three of its eight sheets (0 to 6.4, 16.3 to 21.5, 31.7 to 36.1 s), so the 6.8 to 16 s, 21.8 to 31.5 s and 36 to 43 s stretches come from the overview only. Reference B is a self-referential demo (a video about typography), so its text content says little about niche. Beat alignment is assumed from the tempo estimate, not verified.

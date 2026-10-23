@@ -1,8 +1,8 @@
 ---
 name: "Grunge paper kinetic type"
-summary: "Editorial serif typography on distressed paper, punched up with red brush strokes, hand-drawn doodles and black-and-white photo cutouts"
-tags: ["kinetic-typography", "paper-texture", "brush-strokes", "collage", "serif", "red-black", "silent", "template-preview"]
-best_for: ["typography trailers", "fashion and creative-agency promos", "portfolio intros", "editorial quote or title cards"]
+summary: "Editorial serif typography on distressed paper, built from scattered-letter assemblies, red/black brush-stroke wipes, slat and mosaic photo reveals, and hand-drawn doodles"
+tags: ["kinetic-typography", "paper-texture", "brush-strokes", "collage", "serif", "red-black", "mosaic-shatter", "slat-reveal", "silent", "template-preview"]
+best_for: ["typography trailers", "fashion and creative-agency promos", "portfolio intros", "editorial title cards and quote reels"]
 worst_for: ["corporate presentations", "medical or tutorial content", "slow nature documentaries", "talking-head content"]
 mood: ["editorial", "grunge", "playful", "stylish"]
 pace: "medium, with a fast burst"
@@ -15,75 +15,81 @@ refs: ["ref-ff0bac"]
 # Grunge paper kinetic type
 
 ## Overview
-Light, off-white distressed paper background. Large high-contrast serif type in black with red emphasis words, animated word by word and letter by letter. Red paint-brush strokes act as wipes, highlights, and masks. Photos are black and white, framed in rectangles with a thin red offset outline or placed inside giant text. Hand-drawn black doodles (arrows, scribbles, a red circle) add a handmade feel. A fixed camera: all motion comes from the type and graphics. No audio.
+Light, off-white distressed paper with a subtly animated dust speckle. Large high-contrast serif type in black, with red used for emphasis words. Almost every beat is built from the same kit: **letters or words assembling**, **red/black brush-stroke wipes**, **photo reveals** (slats, mosaic shatter, shrinking from full-bleed), and **hand-drawn doodles**. Photos are black and white (a few warm-toned) so the red is the only color. A fixed 9:16 frame: no camera moves. Silent.
 
-## Structure (25.0 s total)
-- **Hook, 0 to 3.6 s:** scattered letters fly in and assemble the title over paper texture, with brush strokes and a picture reveal.
-- **3.6 to 8.3 s:** a phone-booth photo under red brush strokes with a text block ("A little Dirty grunge for ..."), then short single-word beats such as "ELEGANT" inside a hand-drawn red circle with black corner arrows.
-- **8.3 to 15.6 s:** the longest shot, with curved and wavy baseline text ("Easy and quick to edit" with "to edit" in red and rotated), a square portrait photo with red offset outline and words overlapping its edges ("Color", "Control"), tile/mosaic splits, and doodle scribbles.
-- **15.6 to 17.5 s:** fast burst of two 1 s shots: rows of giant repeated "TYPO" with a photo window and brush strokes, then a Tower Bridge photo inside giant text.
-- **17.5 to 25.0 s:** repeated rows of "EXCELLENT" / "BEAUTIFUL" scrolling over a photo, then a clean paper outro with a single name ("Dima").
+## Structure (25.0 s), read from motion-weighted frame sheets
+- **0 to 3.6 s, title:** tiny scattered letters fly in and assemble "Light / Grunge / Intro". "Grunge" scales up past the frame edge (about 1.4 to 1.9 s). A tower photo with a red offset block slides in behind the text, black arrows and red scribbles draw in, then a black brush stroke wipes the photo away (about 2.0 to 2.3 s). Text block "A little Dirty *grunge* for creativity" (italic red *grunge*, black arrows pointing at it). A red brush stroke sweeps up from the bottom (3.3 to 3.8 s) into the cut.
+- **3.6 to 8.3 s, feature beats:** a full-bleed phone-booth photo shrinks into a framed rectangle while "Begin" slides in at the top and "NO PLUGINS" at the bottom (4.0 to 4.4 s). A red brush swipe erases the photo (4.8 to 5.3 s). "ELEGANT" lands in a hand-drawn red circle that tightens (5.5 to 6.2 s), with black corner arrows pointing in. Then small photos (race cars, a motorbike) cycle quickly inside **L-shaped corner brackets**, changing every 0.25 to 0.3 s and tilting, with a red "Easy" appearing; at 8.0 s the photos scatter into a collage.
+- **8.3 to 15.6 s, longest shot:** "Easy and quick to edit" bounces on a wavy baseline, then straightens (8.4 to 8.6 s). A black swirl scribble and a red bar slide across; **horizontal slats (blinds)** open to reveal a portrait, with red bars (9.6 to 9.8 s); the photo settles with corner brackets and a thin red offset outline (10.1 to 10.5 s). Then a **mosaic shatter** (10.7 to 11.4 s): the photo breaks into tiles that shuffle and fall while a new portrait assembles from tiles and the word "Color" assembles from scattered letters; "Control" sits small at top right. A red brush swipe wipes it (12.2 s). Curly braces `{ }` open and "STYLISH" builds letter by letter on a red box inside them (13.4 to 14.1 s), then stacks into repeated lines under a black brush stroke (14.3 to 15.0 s).
+- **15.6 to 17.5 s, fast burst (cuts at 15.57, 16.60, 17.50 s):** rows of giant cropped "TYPO" with a red brush line. A photo window opens from a thin horizontal slit (15.3 to 16.1 s) into a tall Tower Bridge photo, and red diagonal brush strokes wipe it out (16.5 to 16.7 s).
+- **17.5 to 20.5 s:** rows of "EXCELLENT / BEAUTIFUL" slide in as repeated lines with a red brush stroke; a photo of a woman fades in over them; words flip red one row at a time (18.1 to 18.7 s); the photo tilts and slides off with a black arrow and red brush. Then "All elements are made with love" in justified text with black arrows, a red hand-drawn heart, red-highlighted letters and a scribble.
+- **20.5 to 25.0 s, outro:** hard cut to a static centered name ("Dima") held about 4 s; only the paper dust speckle changes.
 
 ## Pacing
-Measured: 5 hard cuts at 3.63, 8.27, 15.57, 16.60, 17.50 s. Shot lengths 3.63, 4.64, 7.30, 1.03, 0.90, 7.53 s (average 4.17 s). Most of the motion happens inside shots, not at cuts. The 15.6 to 17.5 s burst is the only fast cutting.
+Measured: 5 hard cuts at 3.63, 8.27, 15.57, 16.60, 17.50 s; shots 3.63, 4.64, 7.30, 1.03, 0.90, 7.53 s (average 4.17 s). Most change happens inside shots, not at cuts. Motion comes in short bursts of 0.3 to 1.2 s separated by holds of about 0.5 to 1 s; activity is busiest at 3.5 to 4.4, 8.0, 14.8 to 18.2 s. The last 4.5 s is a static hold.
 
-## Transitions
-Mostly motion inside a shot, not hard transitions:
-- Red/black **brush-stroke wipes** that cover or reveal photos (about 0.25 to 0.35 s, snappy ease-out per Gemini).
-- **Mosaic tile split** (about 0.4 s) to reveal a new image.
-- Hard cuts between sections.
+## Transitions and reveals
+- **Brush-stroke wipes**: red and black paint strokes sweep across to cover or erase photos and text (about 0.2 to 0.5 s).
+- **Slat / blinds reveal**: horizontal strips open on a photo (about 0.2 s).
+- **Mosaic shatter**: photo breaks into rectangular tiles that shuffle and fall; the next image assembles from tiles (about 0.7 s).
+- **Slit expand**: a thin horizontal window grows into a tall photo (about 0.8 s).
+- **Shrink from full-bleed to framed** with text sliding in from top and bottom.
+- Hard cuts only at section changes.
 
 ## Camera and framing
-Static 9:16 frame throughout. No zoom, shake, or speed ramps observed.
+Static frame. No zooms, shake, or speed ramps. Scale changes are on elements only (a word scaling past the frame edge; giant cropped type).
 
 ## Typography and captions
-- High-contrast serif (Didone / Baskerville-like), regular and bold; mixed case for sentences, uppercase for single words and giant repeated words.
-- Black text, with red (`#D32F2F`-ish) used for emphasis words and circles.
-- Enter: letters scatter and snap into place; words offset and settle onto a wavy baseline; some words rotate. Giant repeated words stack in rows and scroll, with a photo window cut out of the rows.
+- High-contrast serif (Didone / Baskerville-like), regular and bold; italic for emphasis ("*grunge*"); mixed case for sentences, uppercase for single words and giant repeated words. Justified text blocks with wide spacing for body lines.
+- Black text, red (`#D32F2F`-ish) for emphasis.
+- Enter: letters scatter and snap into place (per letter), words bounce along a wavy baseline then straighten, text slides in from top/bottom, text builds letter by letter on a red box, giant words stack in rows. Words flip red one row at a time as a highlight.
+- Exit: covered or erased by a brush stroke; tiles scatter.
 - Text overlaps photo edges on purpose.
-- Exit: paint-stroke wipe or tile disperse. No outlines or shadow boxes.
 
 ## Graphics and elements
-- Textured **red and black brush strokes** (wipes, highlights, backing).
-- **Hand-drawn black doodles**: arrows, scribbles, a red hand-drawn circle around a word, drawn on frame by frame.
-- **Black corner arrows** at the frame corners (pointing in or out) around single-word beats. (Gemini called these L-brackets; the keyframes show arrows.)
-- **Photo frames** with a thin red offset outline.
-- Paper texture overlay with speckles; subtle grain.
+- Red and black textured **brush strokes**: wipes, highlights, mattes behind text.
+- **Hand-drawn doodles**: arrows, scribbles/swirls, a red circle that tightens around a word, a red heart.
+- **L-shaped corner brackets** around small photos; **black corner arrows** pointing inward around single-word beats.
+- **Curly braces** framing a word.
+- Photo frames with a thin **red offset outline** or red block behind.
+- Paper texture with animated dust speckle.
 
 ## Color and look
-Palette: `#F4F4F2` paper, `#111111` black, `#D32F2F` red, `#888888` grey. Photos desaturated to black and white so the red is the only color. High contrast.
+Palette: `#F4F4F2` paper, `#111111` black, `#D32F2F` red, `#888888` grey. Photos black and white (some warm-toned); red is the only saturated color. High contrast.
 
 ## Footage and assets
-Stock-style black-and-white photos (portraits, architecture, street scenes), always masked in rectangles, text windows, or brush strokes. Static photos; the motion comes from the masks and type.
+Stock-style photos (portraits, architecture, vintage cars, street scenes), always masked by frames, slats, tiles, text windows, or brush strokes. Photos are static; the reveals supply the motion. Quick photo cycling (0.25 to 0.3 s per photo) appears once.
 
 ## Audio
-Silent. The file has an audio track but it is digital silence (peak -108 dB), confirmed by measurement and by Gemini.
+Silent. The file has an audio track but it is digital silence (peak -108 dB), confirmed by measurement.
 
 ## Motion language
-Snappy ease-out, about 0.3 s per animation, with a lot of overlap (type assembling while brush strokes draw and backgrounds change). Energy 7 of 10. Polished template quality.
+Snappy and overlapping: type assembling while brush strokes draw and photos swap. Typical animation 0.2 to 0.5 s, with holds in between. Easing looks fast-out with a settle (inferred from frame spacing; exact curves not measurable). Energy 7 of 10; polished template quality.
 
 ## Required assets
-- Light grey distressed paper texture, seamless, 1.
-- Black and red paint-brush stroke mattes on transparent background, 5.
-- Black-and-white stock photos: urban architecture, street fashion, portraits, 6.
-- Hand-drawn doodle set: arrows, scribbles, circle, corner arrows.
+- Light grey distressed paper texture, seamless, with animated dust speckle, 1.
+- Black and red paint-brush stroke mattes on transparent background (sweeps in several directions), about 6.
+- Black-and-white stock photos: architecture, street, vintage cars, portraits of different people, about 8.
+- Hand-drawn doodle set: arrows, scribbles, circle, heart, corner brackets, corner arrows, curly braces.
+- Brush-stroke and tile transition masks (slats, mosaic tiles).
 
 ## Top traits to copy
-1. Distressed off-white paper background throughout.
-2. High-contrast serif type in black with red emphasis words.
-3. Letters and words scatter in and snap into place; wavy or rotated baselines.
-4. Red brush strokes as wipes, highlights, and backing.
-5. Black-and-white photos in rectangular frames with a thin red offset outline.
-6. Hand-drawn doodles, corner arrows, and a red circle around key words.
-7. Giant repeated words in rows with a photo window inside.
-8. Static frame, with motion only in type and graphics.
+1. Distressed off-white paper throughout, with animated dust.
+2. High-contrast serif in black with red emphasis words.
+3. Letters and words scatter in and snap together; wavy-baseline bounce then straighten.
+4. Red/black brush-stroke wipes as the main transition.
+5. Photo reveals through slats, mosaic shatter, slit expansion; photos shrink from full-bleed into frames.
+6. Black-and-white photos with red offset outline or red block behind.
+7. Hand-drawn doodles (arrows, circle, heart) and corner brackets/arrows.
+8. Giant repeated word rows with a photo window cut into them.
+9. Static camera; bursts of motion with short holds; fast cluster of cuts near the end of the main section; a quiet static outro.
 
 ## HyperFrames implementation notes
 To be filled in during Phase 3.
 
 ## Conflicts and uncertainty
-- Gemini said the video has no audio track; it has a silent track. No practical difference.
-- Gemini called the black corner marks "L-brackets"; keyframes show arrows. Gemini also described the red frame accents as brackets; keyframes show a thin red offset outline.
-- The mosaic tile split and exact letter-assembly timing were not verified from keyframes (only 11 stills; Gemini reported them from 24 fps video).
-- Gemini rated its own confidence "high" with no uncertain items; that rating is not meaningful.
-- Only one reference so far; typical durations and rules may change as more references join this style.
+- Analysis done by Claude from 6 motion-weighted frame sheets (100 frames) plus measurements. A Gemini analysis was also run and was not used; where it disagreed (corner marks, "no audio track") the frame sheets decided.
+- Both L-shaped corner brackets (6.5 to 8.0 s, 9.6 to 10.5 s) and corner arrows (5.9 to 6.2 s) appear; an earlier note calling them only arrows was wrong.
+- Frames are spaced 0.07 to 0.3 s apart inside motion, so exact easing curves and anything faster than that are inferred.
+- Exact fonts are unidentified (a Didone / Baskerville-style serif).
+- One reference so far; durations and rules may change as more references join this style.

@@ -1,6 +1,6 @@
 ---
 name: add-style
-description: Ingest a reference video (URL or local file) into the video style library. Runs the download/measure/Gemini pipeline, then writes or merges a style card. Use when the user gives a reference video and wants it saved as an editing style.
+description: Ingest a reference video (URL or local file) into the video style library. Runs the download/measure/frame-sheet pipeline, then Claude views the sheets and writes or merges a style card. Use when the user gives a reference video and wants it saved as an editing style.
 ---
 
 # /add-style <url-or-file>
@@ -13,19 +13,24 @@ Run from the project root (`video-styles/`). If `$ARGUMENTS` is empty, ask for a
 .venv/bin/python scripts/ingest.py "$ARGUMENTS"
 ```
 
-This downloads the video, measures it, extracts keyframes, and asks Gemini to analyze it. It needs `GEMINI_API_KEY` in the environment; if missing, tell the user to export it and stop. Note the `REF_ID=` line in the output.
+No API key is needed. This downloads the video and produces, in `raw/<REF_ID>/` (note the `REF_ID=` line in the output):
 
-Working data lands in `raw/<REF_ID>/`: `measurements.json`, `gemini.json`, `keyframes/`.
+- `measurements.json`: cuts, shot lengths, colors, and the `audio` block (sound events, tempo, silences, cut/sound sync). These are ground truth.
+- `motion.json`: bursts of on-screen activity (start, end, peak).
+- `sheets/overview.jpg`: one frame per second, whole video.
+- `sheets/sheet_NN_<t0>-<t1>s.jpg`: the whole video in time order, 18 labelled frames per sheet, spaced by motion (dense where things move, sparse where nothing does).
+- `keyframes/`: stills at shot starts, used for thumbnails.
 
-## 2. Reconcile and write the card
+Gemini is opt-in (`--gemini`) and not part of the normal flow.
 
-Read `measurements.json`, `gemini.json`, and view the images in `keyframes/`.
+## 2. Look, then write the card
 
-- Measurements are ground truth (cut count, shot lengths, colors, and the `audio` block: sound-event timestamps, tempo, silences, cut/sound sync). Gemini hears audio at only 1 kbps, so for SFX and beats trust `measurements.json`, and use Gemini only to name what a sound is.
-- Measurements are ground truth (cut count, shot lengths, colors, tempo). When Gemini disagrees, use the measurement and record the conflict in the card's "Conflicts and uncertainty" section.
-- Use the keyframes to confirm look, typography, and framing. Do not copy Gemini claims that the frames contradict.
-- Gemini's own `confidence` rating is not reliable (it rated a badly wrong first test run "high"). Judge accuracy by checking against measurements and keyframes.
-- Items Gemini marked "unclear" stay unclear; do not fill them in.
+View `overview.jpg` first, then every `sheet_NN` in order. Read `measurements.json` and `motion.json`.
+
+- Describe what you see, with timestamps from the tile labels: how text enters and exits (per letter, word, line), wipes and masks, scale and position changes, overlaps, what repeats.
+- Frame spacing is about 0.07 to 0.3 s inside motion, so easing is inferred (say "snappy" or "linear-looking", not exact curves) and anything faster than a tile gap is uncertain; say so.
+- Measurements win over visuals for numbers (cut times, shot lengths, colors, sound events).
+- Mark anything you could not see as unclear. Never fill in plausible details.
 
 ## 3. Cluster
 

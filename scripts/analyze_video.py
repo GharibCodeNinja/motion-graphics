@@ -50,6 +50,15 @@ def analyze(ref_id: str, force: bool = False) -> dict:
     if f.state and f.state.name == "FAILED":
         sys.exit("Gemini failed to process the uploaded video.")
 
+    facts = (
+        "\n\nVERIFIED MEASUREMENTS (software-measured, treat as ground truth; do not contradict them):\n"
+        f"- duration: {measurements['duration_s']}s, aspect ratio: {measurements['aspect_ratio']} "
+        f"({measurements['width']}x{measurements['height']}), {measurements['fps']} fps\n"
+        f"- hard cuts detected at (seconds): {measurements['cuts']}\n"
+        f"- shot lengths (s): {measurements['shot_lengths_s']}\n"
+        "Use these for timing. Spend your effort on what the measurements cannot capture: "
+        "transitions, motion, text, graphics, audio, and look.\n"
+    )
     video_part = types.Part(
         file_data=types.FileData(file_uri=f.uri, mime_type=f.mime_type),
         video_metadata=types.VideoMetadata(fps=fps),
@@ -61,7 +70,7 @@ def analyze(ref_id: str, force: bool = False) -> dict:
     )
     print(f"[analyze] asking {cfg['gemini_model']} at {fps} fps ...")
     resp = with_retry(lambda: client.models.generate_content(
-        model=cfg["gemini_model"], contents=[video_part, PROMPT.read_text()], config=config))
+        model=cfg["gemini_model"], contents=[video_part, PROMPT.read_text() + facts], config=config))
 
     data = json.loads(resp.text)
     out.write_text(json.dumps(data, indent=2))

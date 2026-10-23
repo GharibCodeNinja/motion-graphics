@@ -48,8 +48,8 @@ Pacing, motion language, typography/captions, color/look, audio, graphics, foota
 
 ## Status
 
-- Phase 0: done except HyperFrames check, `GEMINI_API_KEY`, and a reference video (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).
-- Phase 1: scripts written. download, measure, keyframes tested on synthetic clips; the Gemini call is built but not yet run against the real API.
+- Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).
+- Phase 1: scripts written. download, measure, keyframes tested on synthetic clips; the Gemini call ran end to end on a synthetic clip (schema accepted, 13/13 sections). Without hints Gemini got duration, aspect, and cut times wrong while rating itself "high" confidence, so measured facts are now injected into the prompt as ground truth (verified: it then matched). Style-quality still untested on a real reference.
 - Phases 2-5: not started.
 
 ## Phases

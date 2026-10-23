@@ -66,6 +66,12 @@ Each reference is classified twice, independently, and the link is stored in `li
 2. Candidate styles = styles seen in that niche (`affinity.json`, weighted by ref count and confidence) plus styles whose `best_for`/`mood`/`pace`/aspect fit the answers. The style card's `best_for` is a soft, technique-based hint and the cold-start fallback for niches with no references.
 3. Rank 2-3 with reasons (what the niche evidence says, what the style's technique gives), show thumbnails, user confirms.
 
+## Reference collection (2026-10-23)
+
+50 candidate links gathered for user review (nothing downloaded or analyzed): `review/candidates.json` (links and my style/niche guesses), `review/candidates.html` (review page with approve/reject, published as an artifact; decisions saved to its `decisions` collection). 30 vertical YouTube Shorts (found through hashtag feeds, then verified with the `/shorts/` URL test plus oEmbed) and 20 horizontal YouTube videos. Not covered: Pinterest, Behance, Dribbble, Instagram, TikTok (need a logged-in browser; Claude in Chrome tools were not available in this session) and Vimeo (installed yt-dlp requires login for it).
+
+Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTube with "The page needs to be reloaded". Before running `/add-style` on YouTube links, install a current yt-dlp (it needs Python 3.10+, e.g. `brew install yt-dlp`) and point `scripts/download.py` at it.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

@@ -32,6 +32,8 @@ View `overview.jpg` first, then every `sheet_NN` in order. Read `measurements.js
 
 - Describe what you see, with timestamps from the tile labels: how text enters and exits (per letter, word, line), wipes and masks, scale and position changes, overlaps, what repeats.
 - Frame spacing is about 0.07 to 0.3 s inside motion, so easing is inferred (say "snappy" or "linear-looking", not exact curves) and anything faster than a tile gap is uncertain; say so.
+- When the video has speech (`transcript.json` exists), the audio `onsets` and tempo mix speech syllables with real sound effects; do not read them as SFX or a beat, and ignore `cuts_with_sound_within_0.1s`. Use the transcript for what is said and when (segment times) and check whether on-screen words land on the spoken words.
+- Measured cuts list only hard cuts; blur/fade scene changes show up in the sheets, not the cut list.
 - Measurements win over visuals for numbers (cut times, shot lengths, colors, sound events).
 - Mark anything you could not see as unclear. Never fill in plausible details.
 
@@ -52,7 +54,7 @@ Gather evidence, strongest first, and record which you used as `niche_source`:
 
 Then:
 - Read `niches/index.json`. Reuse an existing niche when its description/keywords fit; otherwise create `niches/<niche-id>/niche.md` from `niches/_template/niche.md` (kebab-case id, 5 to 10 keywords, what the content and scripts look like).
-- Choose 1 to 2 `niche_ids`, 3 to 8 free-form `topics`, and a `content_kind` (`template-preview`, `talking-head`, `tutorial`, `product-promo`, `story`, `other`).
+- Choose 1 to 2 `niche_ids`, 3 to 8 free-form `topics`, and a `content_kind` (`template-preview`, `showcase` for portfolio/showreel/manifesto pieces made to show off the editor's style, `talking-head`, `tutorial`, `product-promo`, `story`, `other`).
 - Set `niche_confidence`: `high` when the script/user says it; `medium` for transcript/metadata that clearly agrees; `low` when evidence is thin or the video is about itself (a template preview, showreel, or demo copy tells you little about where the style gets used).
 - If confidence is `low`, tell the user and ask once what niche they would use this style for; if they answer, re-register with `--niche-source user`.
 

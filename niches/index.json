@@ -1,7 +1,7 @@
 [
   {
     "name": "Motion design templates and resources",
-    "description": "Preview reels and showcases for motion-graphics templates, intros, and editing resources aimed at video editors and designers",
+    "description": "Template previews, showreels and showcase pieces about video editing and motion design, aimed at editors, designers, creators and brands",
     "keywords": [
       "motion graphics",
       "template",
@@ -12,18 +12,24 @@
       "after effects",
       "capcut",
       "video editing",
-      "typography"
+      "typography",
+      "storytelling",
+      "showcase",
+      "editor portfolio",
+      "reels editing"
     ],
     "audience": "video editors, motion designers, social-media creators looking for ready-made edits",
     "typical_formats": [
       "template preview",
       "intro showcase",
-      "feature-callout reel"
+      "feature-callout reel",
+      "voiceover manifesto about editing"
     ],
     "id": "motion-design-templates",
-    "ref_count": 1,
+    "ref_count": 2,
     "styles_seen": [
-      "grunge-paper-kinetic-type"
+      "grunge-paper-kinetic-type",
+      "surreal-cutout-blur-kinetic-type"
     ]
   }
 ]

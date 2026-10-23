@@ -46,5 +46,52 @@
     "niches_seen": [
       "motion-design-templates"
     ]
+  },
+  {
+    "name": "Surreal cutout blur kinetic type",
+    "summary": "Voiceover-synced bold sans typography around surreal black-and-white cutouts with neon lime accent blocks, soft shadows, and blur-through scene changes",
+    "tags": [
+      "kinetic-typography",
+      "voiceover-synced",
+      "cutout-collage",
+      "neon-accent",
+      "motion-blur",
+      "soft-shadows",
+      "grotesque-sans",
+      "surreal",
+      "editorial-microtype"
+    ],
+    "best_for": [
+      "voiceover-driven manifesto or motivational reels",
+      "brand-storytelling shorts",
+      "creative-agency promos",
+      "one-idea-per-beat concept explainers"
+    ],
+    "worst_for": [
+      "dense step-by-step tutorials",
+      "footage-driven vlogs",
+      "fast-cut montage",
+      "text-heavy information slides"
+    ],
+    "mood": [
+      "stylish",
+      "thoughtful",
+      "modern",
+      "surreal"
+    ],
+    "pace": "medium: about 2.2 s per scene, soft transitions",
+    "energy": 6,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      10,
+      30
+    ],
+    "id": "surreal-cutout-blur-kinetic-type",
+    "ref_count": 1,
+    "niches_seen": [
+      "motion-design-templates"
+    ]
   }
 ]

@@ -17,7 +17,7 @@ Each entry:
     "style_id": "grunge-paper-kinetic-type",
     "niche_ids": ["motion-design-templates"],
     "topics": ["typography", "intro template"],
-    "content_kind": "template-preview | talking-head | tutorial | product-promo | story | other",
+    "content_kind": "template-preview | showcase | talking-head | tutorial | product-promo | story | other",
     "niche_source": "user | script | transcript | metadata | on-screen-text",
     "niche_confidence": "high | medium | low",
     "has_speech": false,

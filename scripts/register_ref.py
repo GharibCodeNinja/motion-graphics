@@ -16,7 +16,7 @@ import json
 from build_index import REFS, main as rebuild
 from common import ref_dir
 
-KINDS = {"template-preview", "talking-head", "tutorial", "product-promo", "story", "other"}
+KINDS = {"template-preview", "showcase", "talking-head", "tutorial", "product-promo", "story", "other"}
 SOURCES = {"user", "script", "transcript", "metadata", "on-screen-text"}
 
 

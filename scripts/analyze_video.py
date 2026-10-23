@@ -42,6 +42,20 @@ def generate_with_retry(client, model: str, contents, config, tries: int = 3):
             time.sleep(wait)
 
 
+def audio_facts(m: dict) -> str:
+    a = m.get("audio", {})
+    if not a.get("has_audio"):
+        return "- audio: none\n"
+    ev = ", ".join(f"{o['t']}s ({o['band']})" for o in a["onsets"][:60])
+    return (
+        f"- audio (you only hear it at 1 kbps, so rely on these): {a['onset_count']} sound events "
+        f"(band = pitch region of the sound) at: {ev or 'none'}; tempo: "
+        f"{str(a['bpm_estimate']) + ' BPM' if a['bpm_estimate'] else 'no steady beat'}; "
+        f"silences: {a['silences_s'] or 'none'}; mean loudness {a['mean_rms_db']} dB. "
+        "Identify what each sound is (whoosh, click, impact, riser, voice, music...) and what it syncs to.\n"
+    )
+
+
 def analyze(ref_id: str, force: bool = False) -> dict:
     cfg = load_config()
     d = ref_dir(ref_id)
@@ -70,6 +84,7 @@ def analyze(ref_id: str, force: bool = False) -> dict:
         f"({measurements['width']}x{measurements['height']}), {measurements['fps']} fps\n"
         f"- hard cuts detected at (seconds): {measurements['cuts']}\n"
         f"- shot lengths (s): {measurements['shot_lengths_s']}\n"
+        f"{audio_facts(measurements)}"
         "Use these for timing. Spend your effort on what the measurements cannot capture: "
         "transitions, motion, text, graphics, audio, and look.\n"
     )

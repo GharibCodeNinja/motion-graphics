@@ -21,6 +21,7 @@ Working data lands in `raw/<REF_ID>/`: `measurements.json`, `gemini.json`, `keyf
 
 Read `measurements.json`, `gemini.json`, and view the images in `keyframes/`.
 
+- Measurements are ground truth (cut count, shot lengths, colors, and the `audio` block: sound-event timestamps, tempo, silences, cut/sound sync). Gemini hears audio at only 1 kbps, so for SFX and beats trust `measurements.json`, and use Gemini only to name what a sound is.
 - Measurements are ground truth (cut count, shot lengths, colors, tempo). When Gemini disagrees, use the measurement and record the conflict in the card's "Conflicts and uncertainty" section.
 - Use the keyframes to confirm look, typography, and framing. Do not copy Gemini claims that the frames contradict.
 - Gemini's own `confidence` rating is not reliable (it rated a badly wrong first test run "high"). Judge accuracy by checking against measurements and keyframes.

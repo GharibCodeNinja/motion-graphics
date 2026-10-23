@@ -54,31 +54,108 @@ def dominant_colors(path, duration: float, k: int = 5) -> list:
             for i in order]
 
 
-def estimate_bpm(path):
-    """Rough tempo estimate from the audio energy envelope. Treat as approximate."""
-    sr = 11025
+AUDIO_SR = 22050
+N_FFT, HOP = 1024, 256
+BANDS = (("low", 0, 300), ("mid", 300, 2500), ("high", 2500, 11025))
+
+
+def decode_audio(path):
     raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", str(sr),
-         "-f", "s16le", "-"], capture_output=True).stdout
-    if len(raw) < sr * 4:
-        return None
-    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
-    hop = 256
-    n = len(x) // hop
-    env = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1))
-    onset = np.maximum(np.diff(env), 0)
-    trim = int(0.5 * sr / hop)  # drop start/end edge transients
-    onset = onset[trim:-trim] if len(onset) > 4 * trim else onset
-    onset -= onset.mean()
-    ac = np.correlate(onset, onset, mode="full")[len(onset) - 1:]
-    fps = sr / hop
-    lo, hi = int(fps * 60 / 180), int(fps * 60 / 60)
-    if hi >= len(ac) or ac[lo:hi].max() <= 0:
-        return None
-    lag = lo + int(np.argmax(ac[lo:hi]))
-    if ac[lag] / ac[0] < 0.2:  # no clear periodic pulse (e.g. speech only, steady tone)
-        return None
-    return round(60 * fps / lag)
+        ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", str(AUDIO_SR),
+         "-f", "f32le", "-"], capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def db(x: float) -> float:
+    return round(20 * np.log10(max(float(x), 1e-6)), 1)
+
+
+def analyze_audio(path, cuts: list) -> dict:
+    """Sound events (onsets) with time, strength and pitch band, tempo, loudness, silences.
+
+    Gemini hears audio at only 1 kbps mono, so these measurements are the ground truth for
+    sound effects, beats and cut/sound sync.
+    """
+    x = decode_audio(path)
+    if len(x) < AUDIO_SR:
+        return {"has_audio": False}
+    n = 1 + (len(x) - N_FFT) // HOP
+    frames = np.lib.stride_tricks.as_strided(
+        x, shape=(n, N_FFT), strides=(x.strides[0] * HOP, x.strides[0])) * np.hanning(N_FFT)
+    mag = np.abs(np.fft.rfft(frames, axis=1))
+    freqs = np.fft.rfftfreq(N_FFT, 1 / AUDIO_SR)
+    fps = AUDIO_SR / HOP
+
+    # spectral flux: how much new energy appears per frame
+    logm = np.log1p(mag * 20)
+    flux = np.maximum(np.diff(logm, axis=0), 0).sum(axis=1)
+    flux = np.concatenate([[0.0], flux])
+    smooth = np.convolve(flux, np.ones(3) / 3, mode="same")
+    thr = max(smooth.mean() + 1.0 * smooth.std(), 0.25 * smooth.max(), 15.0)  # floors: ignore noise-level ripples
+    min_gap = int(0.08 * fps)
+    peaks, last = [], -min_gap
+    for i in range(3, len(smooth) - 3):
+        if smooth[i] >= thr and smooth[i] == smooth[i - 3:i + 4].max() and i - last >= min_gap:
+            peaks.append(i)
+            last = i
+    top = max((smooth[i] for i in peaks), default=1.0)
+    onsets = []
+    for i in peaks:
+        spec = mag[i:i + 4].mean(axis=0)
+        energy = [float((spec[(freqs >= lo) & (freqs < hi)] ** 2).sum()) for _, lo, hi in BANDS]
+        onsets.append({
+            "t": round(i / fps, 3),
+            "strength": round(float(smooth[i] / top), 2),
+            "band": BANDS[int(np.argmax(energy))][0],
+            "dominant_hz": int(freqs[int(np.argmax(spec))]),
+        })
+
+    # tempo from flux periodicity (only if there is a clear pulse)
+    f0 = smooth - smooth.mean()
+    ac = np.correlate(f0, f0, mode="full")[len(f0) - 1:]
+    lo_lag, hi_lag = int(fps * 60 / 180), int(fps * 60 / 60)
+    bpm, bpm_conf = None, 0.0
+    if len(onsets) >= 4 and hi_lag < len(ac) and ac[0] > 0:
+        lag = lo_lag + int(np.argmax(ac[lo_lag:hi_lag]))
+        bpm_conf = round(float(ac[lag] / ac[0]), 2)
+        if bpm_conf >= 0.2:
+            bpm = round(60 * fps / lag)
+
+    # loudness per second and silences
+    sec = int(len(x) / AUDIO_SR)
+    rms = [db(np.sqrt((x[i * AUDIO_SR:(i + 1) * AUDIO_SR] ** 2).mean())) for i in range(sec)]
+    win = int(0.05 * AUDIO_SR)
+    quiet = np.array([db(np.sqrt((x[i:i + win] ** 2).mean())) < -50 for i in range(0, len(x) - win, win)])
+    silences, start = [], None
+    for k, q in enumerate(list(quiet) + [False]):
+        if q and start is None:
+            start = k
+        elif not q and start is not None:
+            if (k - start) * 0.05 >= 0.3:
+                silences.append([round(start * 0.05, 2), round(k * 0.05, 2)])
+            start = None
+
+    # how closely sounds line up with cuts
+    cut_sync = []
+    for c in cuts:
+        if onsets:
+            nearest = min(onsets, key=lambda o: abs(o["t"] - c))
+            cut_sync.append({"cut": c, "nearest_sound_delta_s": round(nearest["t"] - c, 3)})
+    synced = sum(1 for c in cut_sync if abs(c["nearest_sound_delta_s"]) <= 0.1)
+
+    return {
+        "has_audio": True,
+        "peak_db": db(np.abs(x).max()),
+        "mean_rms_db": db(np.sqrt((x ** 2).mean())),
+        "loudness_per_second_db": rms,
+        "silences_s": silences,
+        "onset_count": len(onsets),
+        "onsets": onsets,
+        "bpm_estimate": bpm,
+        "bpm_confidence": bpm_conf,
+        "cut_sync": cut_sync,
+        "cuts_with_sound_within_0.1s": f"{synced}/{len(cut_sync)}" if cut_sync else None,
+    }
 
 
 def measure(ref_id: str) -> dict:
@@ -97,10 +174,12 @@ def measure(ref_id: str) -> dict:
         "min_shot_length_s": min(shots),
         "max_shot_length_s": max(shots),
         "dominant_colors": dominant_colors(path, meta["duration_s"]),
-        "bpm_estimate": estimate_bpm(path) if meta["has_audio"] else None,
+        "audio": analyze_audio(path, cuts) if meta["has_audio"] else {"has_audio": False},
     }
     (ref_dir(ref_id) / "measurements.json").write_text(json.dumps(result, indent=2))
-    print(f"[measure] {len(cuts)} cuts, avg shot {result['avg_shot_length_s']}s")
+    a = result["audio"]
+    print(f"[measure] {len(cuts)} cuts, avg shot {result['avg_shot_length_s']}s; "
+          f"{a.get('onset_count', 0)} sound events, bpm {a.get('bpm_estimate')}")
     return result
 
 

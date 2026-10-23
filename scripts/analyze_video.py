@@ -26,6 +26,22 @@ def with_retry(fn, tries: int = 5):
             time.sleep(wait)
 
 
+def generate_with_retry(client, model: str, contents, config, tries: int = 3):
+    """Retry brief RPM limits and 503 overload; give up fast on daily quota so the caller can fall back."""
+    for attempt in range(tries):
+        try:
+            return client.models.generate_content(model=model, contents=contents, config=config)
+        except Exception as e:
+            msg = str(e)
+            daily = "PerDay" in msg or "per day" in msg.lower() or "limit: 0" in msg
+            transient = any(c in msg for c in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED"))
+            if daily or not transient or attempt == tries - 1:
+                raise
+            wait = 20 * (attempt + 1)  # free tier RPM is 5-15, so wait out the minute window
+            print(f"[analyze] {model} busy, retrying in {wait}s: {msg[:100]}")
+            time.sleep(wait)
+
+
 def analyze(ref_id: str, force: bool = False) -> dict:
     cfg = load_config()
     d = ref_dir(ref_id)
@@ -41,7 +57,8 @@ def analyze(ref_id: str, force: bool = False) -> dict:
     fast = measurements["avg_shot_length_s"] < cfg["fast_cut_threshold_s"]
     fps = cfg["fps_fast_cut"] if fast else cfg["fps_default"]
 
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(timeout=240_000))  # ms; fail instead of hanging
     print(f"[analyze] uploading {video_path(ref_id).name} ...")
     f = with_retry(lambda: client.files.upload(file=str(video_path(ref_id))))
     while f.state and f.state.name == "PROCESSING":
@@ -68,17 +85,27 @@ def analyze(ref_id: str, force: bool = False) -> dict:
         response_mime_type="application/json",
         response_json_schema=json.loads(SCHEMA.read_text()),
     )
-    print(f"[analyze] asking {cfg['gemini_model']} at {fps} fps ...")
-    resp = with_retry(lambda: client.models.generate_content(
-        model=cfg["gemini_model"], contents=[video_part, PROMPT.read_text() + facts], config=config))
+    prompt = PROMPT.read_text() + facts
+    data, used, errors = None, None, []
+    for model in cfg["gemini_models"]:
+        print(f"[analyze] asking {model} at {fps} fps ...")
+        try:
+            resp = generate_with_retry(client, model, [video_part, prompt], config)
+            data, used = json.loads(resp.text), model
+            break
+        except Exception as e:
+            errors.append(f"{model}: {str(e)[:200]}")
+            print(f"[analyze] {model} unavailable, trying next. ({str(e)[:100]})")
+    if data is None:
+        sys.exit("All free models failed or are out of quota today:\n  " + "\n  ".join(errors))
 
-    data = json.loads(resp.text)
     out.write_text(json.dumps(data, indent=2))
+    (d / "gemini_meta.json").write_text(json.dumps({"model": used, "fps": fps, "skipped": errors}, indent=2))
     try:
         client.files.delete(name=f.name)
     except Exception:
         pass
-    print(f"[analyze] saved {out}")
+    print(f"[analyze] saved {out} (model: {used})")
     return data
 
 

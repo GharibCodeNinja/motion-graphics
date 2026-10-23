@@ -52,6 +52,20 @@ Pacing, motion language, typography/captions, color/look, audio, graphics, foota
 - Phase 1: scripts written. download, measure, keyframes tested on synthetic clips; the Gemini call ran end to end on a synthetic clip (schema accepted, 13/13 sections). Without hints Gemini got duration, aspect, and cut times wrong while rating itself "high" confidence, so measured facts are now injected into the prompt as ground truth (verified: it then matched). Style-quality still untested on a real reference.
 - Phases 2-5: not started.
 
+## Gemini models (free tier only)
+
+Limits read from the user's AI Studio rate-limit page (2026-10-23). Only free text-out models are used; paid-only ones (2.5 Pro, 3.1 Pro, 4 Argon, Omni, 2 Flash) show 0/0/0 and are never called.
+
+| Model | RPM | TPM | RPD |
+|---|---|---|---|
+| Gemini 3.8 Flash | 5 | 250K | 2 |
+| Gemini 3.6 Flash | 5 | 250K | 2 |
+| Gemini 3 Flash | 5 | 250K | 2 |
+| Gemini 3.5 Flash-Lite | 15 | 250K | 5 |
+| Gemini 3.1 Flash-Lite | 15 | 250K | 5 |
+
+The daily request limit is the real constraint (one reference = one request). `config.json` holds an ordered fallback chain, best first; when a model is out of daily quota or overloaded, the next is tried. About 16 references per day across the chain. 2.5-generation models are excluded. `raw/<id>/gemini_meta.json` records which model produced each analysis.
+
 ## Phases
 
 ### Phase 0: Prerequisites (small)

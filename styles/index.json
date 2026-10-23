@@ -1,5 +1,93 @@
 [
   {
+    "name": "Apple-style 3D product showcase",
+    "summary": "Clean white-and-grey studio with glossy 3D product renders, floating UI cards, glass and wool props, kinetic keycap text, and soft whiteout transitions",
+    "tags": [
+      "3d-product",
+      "studio-white",
+      "ui-cards",
+      "kinetic-keys",
+      "whiteout-transition",
+      "glassy",
+      "consumer-tech",
+      "after-effects-3d"
+    ],
+    "best_for": [
+      "consumer product launches or spec ads",
+      "tech or gadget promos",
+      "seasonal brand spots",
+      "app feature reveals tied to a device"
+    ],
+    "worst_for": [
+      "low-budget flat content",
+      "text-heavy explainers",
+      "dark or gritty moods"
+    ],
+    "mood": [
+      "polished",
+      "playful",
+      "premium",
+      "bright"
+    ],
+    "pace": "medium: about 2 to 4 s per scene, soft transitions",
+    "energy": 6,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      12,
+      30
+    ],
+    "id": "apple-style-3d-product-showcase",
+    "ref_count": 1,
+    "niches_seen": [
+      "consumer-tech-products"
+    ]
+  },
+  {
+    "name": "Duotone silhouette story short",
+    "summary": "Vertical flat-vector story told in one purple duotone: silhouette figures on gradient backdrops, one short caption per beat, slide and iris-zoom scene changes",
+    "tags": [
+      "flat-vector",
+      "duotone",
+      "silhouette",
+      "caption-led",
+      "slide-transition",
+      "iris-zoom",
+      "vertical-short",
+      "storytelling"
+    ],
+    "best_for": [
+      "short business or motivation stories",
+      "one-liner concept reels",
+      "metaphor-driven explainers under 15 s"
+    ],
+    "worst_for": [
+      "data-heavy or step-by-step content",
+      "product demos needing UI detail",
+      "long-form"
+    ],
+    "mood": [
+      "moody",
+      "editorial",
+      "focused"
+    ],
+    "pace": "medium: one idea per 1.7 to 3 s",
+    "energy": 4,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      5,
+      20
+    ],
+    "id": "duotone-silhouette-story-short",
+    "ref_count": 1,
+    "niches_seen": [
+      "business-and-entrepreneurship"
+    ]
+  },
+  {
     "name": "Grunge paper kinetic type",
     "summary": "Editorial serif typography on distressed paper, built from scattered-letter assemblies, red/black brush-stroke wipes, slat and mosaic photo reveals, and hand-drawn doodles",
     "tags": [
@@ -45,6 +133,97 @@
     "ref_count": 1,
     "niches_seen": [
       "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Neon isometric scene loop",
+    "summary": "Seamless looping tour of neon isometric scenes on a saturated violet field, built element by element and joined by diagonal pans that follow animated arrows",
+    "tags": [
+      "isometric",
+      "neon",
+      "loop",
+      "pan-transition",
+      "build-up",
+      "gradient-glow",
+      "tech-illustration",
+      "silent"
+    ],
+    "best_for": [
+      "tech, IoT, cloud or fintech overviews",
+      "website hero loops",
+      "looping background animations",
+      "explaining systems with several connected parts"
+    ],
+    "worst_for": [
+      "character-driven storytelling",
+      "text-heavy messages",
+      "photoreal product shots"
+    ],
+    "mood": [
+      "futuristic",
+      "energetic",
+      "clean"
+    ],
+    "pace": "medium: about 5 to 6 s per scene, 1 s pans",
+    "energy": 6,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      12,
+      30
+    ],
+    "id": "neon-isometric-scene-loop",
+    "ref_count": 1,
+    "niches_seen": [
+      "b2b-saas-and-tech"
+    ]
+  },
+  {
+    "name": "Pastel SaaS explainer",
+    "summary": "Voiceover-led 2D explainer: flat characters on mint-white gradients, pink-to-cyan pill labels and icon nodes, glassy dark UI sections, and circle or logo-letter wipes",
+    "tags": [
+      "2d-explainer",
+      "flat-characters",
+      "gradient-pills",
+      "ui-mockup",
+      "voiceover-synced",
+      "saas",
+      "circle-wipe",
+      "logo-reveal",
+      "cta-end-card"
+    ],
+    "best_for": [
+      "software or platform explainers",
+      "B2B product walk-throughs",
+      "service or process overviews with 3 to 5 steps",
+      "videos with voiceover and a call to action"
+    ],
+    "worst_for": [
+      "short punchy vertical reels",
+      "fashion or lifestyle moods",
+      "pure typography pieces"
+    ],
+    "mood": [
+      "clean",
+      "friendly",
+      "professional",
+      "calm"
+    ],
+    "pace": "medium-slow: scenes of 3 to 9 s",
+    "energy": 4,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      30,
+      90
+    ],
+    "id": "pastel-saas-explainer",
+    "ref_count": 1,
+    "niches_seen": [
+      "b2b-saas-and-tech",
+      "healthcare-and-dental"
     ]
   },
   {

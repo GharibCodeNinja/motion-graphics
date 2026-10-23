@@ -1,5 +1,118 @@
 [
   {
+    "name": "B2B SaaS and tech services",
+    "description": "Explainers and promos for software platforms, cloud and IoT services aimed at businesses",
+    "keywords": [
+      "saas",
+      "platform",
+      "cloud",
+      "iot",
+      "dashboard",
+      "workflow",
+      "integration",
+      "demo",
+      "white label",
+      "efficiency",
+      "smart city"
+    ],
+    "audience": "business buyers, operations teams, IT and product decision-makers",
+    "typical_formats": [
+      "2D explainer",
+      "product walkthrough",
+      "isometric system overview",
+      "hero loop"
+    ],
+    "id": "b2b-saas-and-tech",
+    "ref_count": 2,
+    "styles_seen": [
+      "neon-isometric-scene-loop",
+      "pastel-saas-explainer"
+    ]
+  },
+  {
+    "name": "Business and entrepreneurship",
+    "description": "Content about running, growing or fixing a business: strategy, productivity, leadership, motivation for founders and teams",
+    "keywords": [
+      "business",
+      "entrepreneur",
+      "growth",
+      "potential",
+      "founders",
+      "productivity",
+      "leadership",
+      "strategy",
+      "startup",
+      "motivation"
+    ],
+    "audience": "founders, small-business owners, managers, ambitious professionals",
+    "typical_formats": [
+      "motivational short",
+      "one-idea explainer",
+      "metaphor reel",
+      "talking-head advice"
+    ],
+    "id": "business-and-entrepreneurship",
+    "ref_count": 1,
+    "styles_seen": [
+      "duotone-silhouette-story-short"
+    ]
+  },
+  {
+    "name": "Consumer tech products",
+    "description": "Promos and showcases for phones, earbuds, laptops, apps and other gadgets aimed at everyday buyers",
+    "keywords": [
+      "iphone",
+      "apple",
+      "airpods",
+      "macbook",
+      "gadget",
+      "device",
+      "launch",
+      "ad",
+      "siri",
+      "product reveal",
+      "holiday gifts"
+    ],
+    "audience": "consumers, gift shoppers, tech fans",
+    "typical_formats": [
+      "product launch spot",
+      "feature reveal",
+      "seasonal campaign",
+      "spec ad"
+    ],
+    "id": "consumer-tech-products",
+    "ref_count": 1,
+    "styles_seen": [
+      "apple-style-3d-product-showcase"
+    ]
+  },
+  {
+    "name": "Healthcare and dental",
+    "description": "Content about clinics, labs, patients and medical or dental technology",
+    "keywords": [
+      "dental",
+      "clinic",
+      "patient",
+      "orthodontic",
+      "aligner",
+      "treatment",
+      "healthcare",
+      "lab",
+      "case management"
+    ],
+    "audience": "clinicians, lab and clinic operators, patients",
+    "typical_formats": [
+      "software explainer",
+      "patient education",
+      "clinic promo"
+    ],
+    "id": "healthcare-and-dental",
+    "ref_count": 1,
+    "styles_seen": [
+      "pastel-saas-explainer"
+    ]
+  },
+  {
     "name": "Motion design templates and resources",
     "description": "Template previews, showreels and showcase pieces about video editing and motion design, aimed at editors, designers, creators and brands",
     "keywords": [

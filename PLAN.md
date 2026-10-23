@@ -72,6 +72,10 @@ Each reference is classified twice, independently, and the link is stored in `li
 
 Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTube with "The page needs to be reloaded". Before running `/add-style` on YouTube links, install a current yt-dlp (it needs Python 3.10+, e.g. `brew install yt-dlp`) and point `scripts/download.py` at it.
 
+## Progress log
+
+- 2026-10-24: yt-dlp from Homebrew (2026.10.21) now used for YouTube; downloads capped at 720p. Batch 1 of the 19-link queue ingested (4 videos); each landed in its own new style, so the library has 6 styles, 5 niches, 6 references. Bug fixed along the way: frame-sheet tiles are now sized to each video's aspect ratio (landscape sheets were squashed). Remaining queue: 15 links (`inbox/links.txt`; processed ones in `inbox/processed.txt`).
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

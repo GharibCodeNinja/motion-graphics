@@ -16,7 +16,8 @@ import numpy as np
 
 from common import ref_dir, video_path
 
-TILE_W, TILE_H, COLS = 180, 320, 6
+# Tile geometry follows the video's aspect ratio (set per video in make_sheets).
+GEOM = {"w": 180, "h": 320, "cols": 6}
 TILES_PER_SHEET, MIN_TILES, MAX_TILES, TILES_PER_SECOND = 18, 24, 144, 4
 
 
@@ -62,7 +63,7 @@ def find_bursts(act, fps, cuts):
 def tile(cap, fps, t, label):
     cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(t * fps)))
     ok, frame = cap.read()
-    img = cv2.resize(frame, (TILE_W, TILE_H)) if ok else np.zeros((TILE_H, TILE_W, 3), np.uint8)
+    img = cv2.resize(frame, (GEOM["w"], GEOM["h"])) if ok else np.zeros((GEOM["h"], GEOM["w"], 3), np.uint8)
     cv2.rectangle(img, (0, 0), (74, 18), (0, 0, 0), -1)
     cv2.putText(img, label, (3, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1, cv2.LINE_AA)
     return img
@@ -70,9 +71,10 @@ def tile(cap, fps, t, label):
 
 def sheet(cap, fps, times, path):
     tiles = [tile(cap, fps, t, f"{t:5.2f}s") for t in times]
-    while len(tiles) % COLS:
-        tiles.append(np.zeros((TILE_H, TILE_W, 3), np.uint8))
-    rows = [np.hstack(tiles[i:i + COLS]) for i in range(0, len(tiles), COLS)]
+    cols = GEOM["cols"]
+    while len(tiles) % cols:
+        tiles.append(np.zeros((GEOM["h"], GEOM["w"], 3), np.uint8))
+    rows = [np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)]
     cv2.imwrite(str(path), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
@@ -83,6 +85,13 @@ def make_sheets(ref_id: str) -> dict:
     act, fps = activity(path)
     bursts, thr = find_bursts(act, fps, m["cuts"])
 
+    ratio = m["width"] / m["height"]
+    if ratio > 1.15:
+        GEOM.update(w=320, h=180, cols=4)      # landscape
+    elif ratio > 0.87:
+        GEOM.update(w=240, h=240, cols=5)      # square-ish
+    else:
+        GEOM.update(w=180, h=320, cols=6)      # portrait
     out = d / "sheets"
     out.mkdir(exist_ok=True)
     for old in out.glob("*.jpg"):

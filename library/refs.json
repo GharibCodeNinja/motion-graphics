@@ -45,5 +45,100 @@
     "duration_s": 11.93,
     "summary": "Voiceover-led motion-graphics showcase: editing is storytelling, every cut is a decision, it's a feeling; credited to the editor and pitched at creators, brands and reels",
     "added": "2026-10-23"
+  },
+  "ref-296dd4": {
+    "source": "https://www.youtube.com/shorts/X38nD1tr3Ok",
+    "title": "🎬 Typography Motion Graphic Animation | Clean Text Animation",
+    "style_id": "duotone-silhouette-story-short",
+    "niche_ids": [
+      "business-and-entrepreneurship"
+    ],
+    "topics": [
+      "business growth",
+      "potential",
+      "waiting",
+      "motivation",
+      "typography motion graphic"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "on-screen-text",
+    "niche_confidence": "medium",
+    "has_speech": true,
+    "language": "en",
+    "duration_s": 6.91,
+    "summary": "Seven-second silhouette story: most businesses sit on potential while waiting; sample typography motion graphic for creators and business users",
+    "added": "2026-10-24"
+  },
+  "ref-fe5518": {
+    "source": "https://www.youtube.com/watch?v=BaWrJajJRjA",
+    "title": "Apple Christmas Ad | 3D Motion Graphics",
+    "style_id": "apple-style-3d-product-showcase",
+    "niche_ids": [
+      "consumer-tech-products"
+    ],
+    "topics": [
+      "Apple products",
+      "Christmas gifts",
+      "Siri",
+      "3D motion graphics",
+      "spec ad",
+      "After Effects"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "metadata",
+    "niche_confidence": "high",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 17.23,
+    "summary": "Creator-made Apple Christmas spec ad in After Effects: Siri gift-search hook then AirPods, iPhone, MacBook and a brand line",
+    "added": "2026-10-24"
+  },
+  "ref-b4dd92": {
+    "source": "https://www.youtube.com/watch?v=wIF3WEOP7nk",
+    "title": "Power Grid 3D isometric motion graphic",
+    "style_id": "neon-isometric-scene-loop",
+    "niche_ids": [
+      "b2b-saas-and-tech"
+    ],
+    "topics": [
+      "smart city",
+      "cloud computing",
+      "mobile apps",
+      "power grid",
+      "isometric illustration"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "on-screen-text",
+    "niche_confidence": "low",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 18.09,
+    "summary": "Studio showcase loop of three isometric scenes (smart city, cloud and devices, mobile app) titled Power Grid; no script",
+    "added": "2026-10-24"
+  },
+  "ref-aace08": {
+    "source": "https://www.youtube.com/watch?v=hxMM_NH6Mwo",
+    "title": "2D Animation Explainer Video for Tech SaaS Company - Dental Clinic Management / Motion Graphics",
+    "style_id": "pastel-saas-explainer",
+    "niche_ids": [
+      "b2b-saas-and-tech",
+      "healthcare-and-dental"
+    ],
+    "topics": [
+      "dental software",
+      "clear aligner case management",
+      "labs and clinics",
+      "white labeling",
+      "patient monitoring",
+      "SaaS explainer"
+    ],
+    "content_kind": "product-promo",
+    "niche_source": "transcript",
+    "niche_confidence": "high",
+    "has_speech": true,
+    "language": "en",
+    "duration_s": 55.09,
+    "summary": "Voiceover SaaS explainer for Smile Genius, an orthodontic aligner platform connecting labs, clinics and patients, ending with a book-a-demo CTA",
+    "added": "2026-10-24"
   }
 }

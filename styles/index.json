@@ -45,6 +45,191 @@
     ]
   },
   {
+    "name": "Clean grey UI-card explainer",
+    "summary": "Long voiceover explainer on light grey: floating app screenshots on soft cards, Inter-style type with bold emphasis words that grow in, sparkle bullet lists that build one line at a time, and a persistent URL footer",
+    "tags": [
+      "explainer",
+      "light-grey",
+      "ui-screenshots",
+      "bullet-build",
+      "voiceover-synced",
+      "word-emphasis-captions",
+      "persistent-footer",
+      "creator-promo",
+      "vertical"
+    ],
+    "best_for": [
+      "software or AI tool walkthroughs",
+      "creator promos with a call to follow or comment",
+      "multi-persona explainers (if you are a marketer..., if you are a creator...)",
+      "long vertical product stories"
+    ],
+    "worst_for": [
+      "fast, punchy promos",
+      "dark or cinematic moods",
+      "storytelling without UI"
+    ],
+    "mood": [
+      "clean",
+      "informative",
+      "neutral",
+      "modern"
+    ],
+    "pace": "steady: a new phrase every 1 to 3 s, scenes of 6 to 12 s",
+    "energy": 4,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      45,
+      120
+    ],
+    "id": "clean-grey-ui-card-explainer",
+    "ref_count": 1,
+    "niches_seen": [
+      "ai-and-automation"
+    ]
+  },
+  {
+    "name": "Crimson gradient brand-growth promo",
+    "summary": "Agency promo on a moving crimson mesh gradient: glass UI pills for problems, a white eye and icon badges for solutions, curved white sweeps carrying count-up stats, a logo wall, and a bold 'MOVE' slam",
+    "tags": [
+      "mesh-gradient",
+      "crimson",
+      "glass-pills",
+      "stat-count-up",
+      "logo-wall",
+      "voiceover-synced",
+      "white-flash-wipe",
+      "agency-promo",
+      "vertical-short"
+    ],
+    "best_for": [
+      "agency and studio promos with a problem-to-solution arc",
+      "marketing results and statistics reels",
+      "social proof with a client logo wall",
+      "brand and growth messaging"
+    ],
+    "worst_for": [
+      "calm or minimal brands",
+      "product demos",
+      "story-driven pieces"
+    ],
+    "mood": [
+      "bold",
+      "confident",
+      "energetic",
+      "corporate"
+    ],
+    "pace": "medium-fast: a new idea every 2 to 3 s",
+    "energy": 7,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      30,
+      60
+    ],
+    "id": "crimson-gradient-brand-growth-promo",
+    "ref_count": 1,
+    "niches_seen": [
+      "marketing-and-branding"
+    ]
+  },
+  {
+    "name": "Crimson grayscale object type",
+    "summary": "Dark crimson vignette with huge condensed serif words and silvery grayscale 3D objects that tumble in behind the type; stock film clips for punchlines and an Instagram-comment CTA",
+    "tags": [
+      "kinetic-typography",
+      "crimson-vignette",
+      "grayscale-3d-objects",
+      "condensed-serif",
+      "voiceover-synced",
+      "stock-clip-punchline",
+      "comment-cta",
+      "vertical-short"
+    ],
+    "best_for": [
+      "opinion and hot-take reels for creators",
+      "tutorial teasers that end with a comment-for-resource call",
+      "tech and tool commentary",
+      "voiceover-driven kinetic type with a theme object per idea"
+    ],
+    "worst_for": [
+      "calm or minimal brands",
+      "data-heavy content",
+      "light backgrounds"
+    ],
+    "mood": [
+      "bold",
+      "dramatic",
+      "confident",
+      "edgy"
+    ],
+    "pace": "fast: a new word group every 1 to 2 s",
+    "energy": 8,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      20,
+      60
+    ],
+    "id": "crimson-grayscale-object-type",
+    "ref_count": 1,
+    "niches_seen": [
+      "ai-and-automation",
+      "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Dark glow glass UI voiceover promo",
+    "summary": "Vertical product promo on a near-black field with teal glow: glass-edged UI cards (chat, forms, schedules, buttons) assemble and swap to the voiceover, with big kinetic keywords between demos and a light-bar sweep",
+    "tags": [
+      "dark-ui",
+      "teal-glow",
+      "glassmorphism",
+      "voiceover-synced",
+      "chat-bubbles",
+      "kinetic-keywords",
+      "light-sweep",
+      "saas-promo",
+      "vertical-short"
+    ],
+    "best_for": [
+      "AI, developer and SaaS product launches",
+      "voice or chat product demos",
+      "feature walkthroughs of 3 to 4 capabilities",
+      "premium tech ads"
+    ],
+    "worst_for": [
+      "consumer lifestyle brands",
+      "warm or playful moods",
+      "story-driven content"
+    ],
+    "mood": [
+      "technical",
+      "premium",
+      "futuristic",
+      "calm"
+    ],
+    "pace": "medium: a new UI beat every 1 to 3 s",
+    "energy": 5,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      20,
+      60
+    ],
+    "id": "dark-glow-glass-ui-voiceover-promo",
+    "ref_count": 1,
+    "niches_seen": [
+      "ai-and-automation",
+      "b2b-saas-and-tech"
+    ]
+  },
+  {
     "name": "Duotone silhouette story short",
     "summary": "Vertical flat-vector story told in one purple duotone: silhouette figures on gradient backdrops, one short caption per beat, slide and iris-zoom scene changes",
     "tags": [
@@ -499,6 +684,51 @@
     ]
   },
   {
+    "name": "Neon purple glow motivation reel",
+    "summary": "Dark purple world with glowing type, a spinning pocket-watch icon, a camera push into an Instagram post, and a calendar fly-through that ends on a bold 'You start now'",
+    "tags": [
+      "neon-glow",
+      "purple-black",
+      "voiceover-synced",
+      "instagram-mockup",
+      "calendar-fly-through",
+      "kinetic-typography",
+      "chromatic-glow",
+      "vertical-short"
+    ],
+    "best_for": [
+      "motivational reels",
+      "agency demo reels for short-form editing",
+      "quote or mindset content",
+      "social-feed style stories"
+    ],
+    "worst_for": [
+      "bright lifestyle brands",
+      "dense information",
+      "product demos"
+    ],
+    "mood": [
+      "moody",
+      "energetic",
+      "modern",
+      "dramatic"
+    ],
+    "pace": "fast: a new setup every 2 to 3 s",
+    "energy": 7,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      8,
+      20
+    ],
+    "id": "neon-purple-glow-motivation-reel",
+    "ref_count": 1,
+    "niches_seen": [
+      "motivation-and-mindset"
+    ]
+  },
+  {
     "name": "Neon text-ring loop",
     "summary": "Black background, a glowing duotone statue at the center, and concentric rings of neon-outlined words that zoom and rotate on the beat in a repeating pulse",
     "tags": [
@@ -637,6 +867,51 @@
     ]
   },
   {
+    "name": "Photo-cutout serif quote story",
+    "summary": "Voiceover quote told as a chain of cutout stock figures acting out each phrase, with elegant serif italic type, desaturated photos and soft whites; shown here as a making-of with the After Effects timeline underneath",
+    "tags": [
+      "voiceover-synced",
+      "cutout-photo",
+      "serif-italic",
+      "metaphor-scenes",
+      "desaturated",
+      "split-screen-making-of",
+      "puppet-animation",
+      "vertical-short"
+    ],
+    "best_for": [
+      "motivational or philosophical quotes",
+      "short metaphor stories (one idea per beat)",
+      "motion-design competition entries and portfolio pieces",
+      "editorial brand-voice reels"
+    ],
+    "worst_for": [
+      "fast promo cuts",
+      "UI or product demos",
+      "data-driven content"
+    ],
+    "mood": [
+      "reflective",
+      "dramatic",
+      "editorial",
+      "calm"
+    ],
+    "pace": "medium: a new metaphor scene every 2 to 3 s",
+    "energy": 4,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      10,
+      25
+    ],
+    "id": "photo-cutout-serif-quote-story",
+    "ref_count": 1,
+    "niches_seen": [
+      "motivation-and-mindset"
+    ]
+  },
+  {
     "name": "Poster lyric illustrated type",
     "summary": "Lyric video as a screen-printed poster: red, cream and black with paper grain, hand-lettered type that fills the frame, black silhouette characters that run through and interact with the words",
     "tags": [
@@ -769,6 +1044,51 @@
     "ref_count": 2,
     "niches_seen": [
       "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Soft grey cutout voiceover story",
+    "summary": "Voiceover story on a pale grey gradient: italic serif captions, round product icons in dashed circles, drop-shadowed photo cards, a black flower motif in the corners and a green follow-button end card",
+    "tags": [
+      "voiceover-synced",
+      "soft-grey",
+      "italic-serif-captions",
+      "icon-in-dashed-circle",
+      "photo-card",
+      "flower-motif",
+      "follow-cta",
+      "vertical-short"
+    ],
+    "best_for": [
+      "marketing and brand-story explainers",
+      "case-study shorts (how brand X won)",
+      "creator tips told with examples",
+      "short list-style reels (three reasons)"
+    ],
+    "worst_for": [
+      "high-energy promos",
+      "dark moods",
+      "product demos"
+    ],
+    "mood": [
+      "calm",
+      "editorial",
+      "friendly",
+      "clean"
+    ],
+    "pace": "medium: one visual per phrase, about 1.5 to 3 s",
+    "energy": 4,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      12,
+      30
+    ],
+    "id": "soft-grey-cutout-voiceover-story",
+    "ref_count": 1,
+    "niches_seen": [
+      "marketing-and-branding"
     ]
   },
   {

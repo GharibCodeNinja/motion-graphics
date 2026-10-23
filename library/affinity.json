@@ -18,6 +18,9 @@
     "showreel-montage": [
       "ref-b52a77",
       "ref-fda265"
+    ],
+    "crimson-grayscale-object-type": [
+      "ref-87c127"
     ]
   },
   "business-and-entrepreneurship": {
@@ -48,6 +51,9 @@
     ],
     "glass-orb-3d-brand-film": [
       "ref-e69312"
+    ],
+    "dark-glow-glass-ui-voiceover-promo": [
+      "ref-2ae367"
     ]
   },
   "healthcare-and-dental": {
@@ -96,11 +102,36 @@
     "mono-beat-flip-kinetic-type": [
       "ref-2d76f7",
       "ref-efeab3"
+    ],
+    "soft-grey-cutout-voiceover-story": [
+      "ref-476837"
+    ],
+    "crimson-gradient-brand-growth-promo": [
+      "ref-b8ad65"
     ]
   },
   "e-commerce-and-retail": {
     "flat-icon-explainer-short": [
       "ref-9819b1"
+    ]
+  },
+  "motivation-and-mindset": {
+    "photo-cutout-serif-quote-story": [
+      "ref-ecf61e"
+    ],
+    "neon-purple-glow-motivation-reel": [
+      "ref-cac9b0"
+    ]
+  },
+  "ai-and-automation": {
+    "crimson-grayscale-object-type": [
+      "ref-87c127"
+    ],
+    "dark-glow-glass-ui-voiceover-promo": [
+      "ref-2ae367"
+    ],
+    "clean-grey-ui-card-explainer": [
+      "ref-880cab"
     ]
   }
 }

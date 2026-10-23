@@ -1,5 +1,35 @@
 [
   {
+    "name": "AI and automation",
+    "description": "AI tools, agents and automation platforms: product explainers, opinion reels about AI in creative work, and developer-facing launches",
+    "keywords": [
+      "ai",
+      "agents",
+      "automation",
+      "voice agent",
+      "prompting",
+      "tools",
+      "platform",
+      "developers",
+      "workflow",
+      "no-code"
+    ],
+    "audience": "creators, marketers, developers, small teams and operators adopting AI",
+    "typical_formats": [
+      "platform explainer",
+      "hot-take reel",
+      "product launch",
+      "tutorial teaser with comment-for-resource call to action"
+    ],
+    "id": "ai-and-automation",
+    "ref_count": 3,
+    "styles_seen": [
+      "clean-grey-ui-card-explainer",
+      "crimson-grayscale-object-type",
+      "dark-glow-glass-ui-voiceover-promo"
+    ]
+  },
+  {
     "name": "Art and student projects",
     "description": "Personal, school and portfolio animations made as exercises or art pieces, often tied to a song or theme",
     "keywords": [
@@ -49,8 +79,9 @@
       "hero loop"
     ],
     "id": "b2b-saas-and-tech",
-    "ref_count": 4,
+    "ref_count": 5,
     "styles_seen": [
+      "dark-glow-glass-ui-voiceover-promo",
       "glass-orb-3d-brand-film",
       "neon-isometric-scene-loop",
       "pastel-isometric-room-explainer",
@@ -254,9 +285,11 @@
       "brand intro"
     ],
     "id": "marketing-and-branding",
-    "ref_count": 2,
+    "ref_count": 4,
     "styles_seen": [
-      "mono-beat-flip-kinetic-type"
+      "crimson-gradient-brand-growth-promo",
+      "mono-beat-flip-kinetic-type",
+      "soft-grey-cutout-voiceover-story"
     ]
   },
   {
@@ -292,14 +325,44 @@
       "after effects exercise"
     ],
     "id": "motion-design-templates",
-    "ref_count": 7,
+    "ref_count": 8,
     "styles_seen": [
+      "crimson-grayscale-object-type",
       "flat-object-morph-journey",
       "grunge-paper-kinetic-type",
       "minimal-scatter-title-reveal",
       "mono-beat-flip-kinetic-type",
       "showreel-montage",
       "surreal-cutout-blur-kinetic-type"
+    ]
+  },
+  {
+    "name": "Motivation and mindset",
+    "description": "Short voiceover pieces about action, pressure, discipline and personal growth, usually built on one metaphor per sentence",
+    "keywords": [
+      "success",
+      "action",
+      "pressure",
+      "mindset",
+      "motivation",
+      "start now",
+      "excuses",
+      "growth",
+      "discipline",
+      "quote"
+    ],
+    "audience": "general social audiences, creators, students, people seeking self-improvement",
+    "typical_formats": [
+      "quote reel",
+      "metaphor short",
+      "mindset message",
+      "voiceover manifesto"
+    ],
+    "id": "motivation-and-mindset",
+    "ref_count": 2,
+    "styles_seen": [
+      "neon-purple-glow-motivation-reel",
+      "photo-cutout-serif-quote-story"
     ]
   },
   {

@@ -1,5 +1,31 @@
 [
   {
+    "name": "Art and student projects",
+    "description": "Personal, school and portfolio animations made as exercises or art pieces, often tied to a song or theme",
+    "keywords": [
+      "student",
+      "final",
+      "collage",
+      "art",
+      "animation",
+      "school",
+      "project",
+      "experimental",
+      "theme"
+    ],
+    "audience": "peers, teachers, hiring managers, art and design communities",
+    "typical_formats": [
+      "class final",
+      "experimental short",
+      "music-based animation"
+    ],
+    "id": "art-and-student-projects",
+    "ref_count": 1,
+    "styles_seen": [
+      "vintage-paper-collage-animation"
+    ]
+  },
+  {
     "name": "B2B SaaS and tech services",
     "description": "Explainers and promos for software platforms, cloud and IoT services aimed at businesses",
     "keywords": [
@@ -23,9 +49,11 @@
       "hero loop"
     ],
     "id": "b2b-saas-and-tech",
-    "ref_count": 2,
+    "ref_count": 4,
     "styles_seen": [
+      "glass-orb-3d-brand-film",
       "neon-isometric-scene-loop",
+      "pastel-isometric-room-explainer",
       "pastel-saas-explainer"
     ]
   },
@@ -81,9 +109,69 @@
       "spec ad"
     ],
     "id": "consumer-tech-products",
+    "ref_count": 3,
+    "styles_seen": [
+      "apple-style-3d-product-showcase",
+      "geometric-shape-brand-launch",
+      "mono-beat-flip-kinetic-type"
+    ]
+  },
+  {
+    "name": "Events and nightlife",
+    "description": "Promos for parties, clubs, concerts and festivals: posters, flyers and teasers aimed at going-out audiences",
+    "keywords": [
+      "party",
+      "club",
+      "dj",
+      "nightlife",
+      "festival",
+      "concert",
+      "event",
+      "flyer",
+      "motion poster",
+      "dancing"
+    ],
+    "audience": "young adults, club-goers, event promoters, DJs",
+    "typical_formats": [
+      "motion poster",
+      "story teaser",
+      "flyer loop",
+      "lineup announcement"
+    ],
+    "id": "events-and-nightlife",
     "ref_count": 1,
     "styles_seen": [
-      "apple-style-3d-product-showcase"
+      "neon-text-ring-loop"
+    ]
+  },
+  {
+    "name": "Food and beverage",
+    "description": "Brands and products in food, drink, bakery, restaurants and kitchen technology",
+    "keywords": [
+      "food",
+      "bakery",
+      "restaurant",
+      "burger",
+      "recipe",
+      "kitchen",
+      "cooking",
+      "brand",
+      "ingredients",
+      "cravings"
+    ],
+    "audience": "diners, home cooks, food shoppers, hospitality teams",
+    "typical_formats": [
+      "brand film",
+      "rebrand reveal",
+      "menu or product promo",
+      "recipe clip"
+    ],
+    "id": "food-and-beverage",
+    "ref_count": 3,
+    "styles_seen": [
+      "flat-object-morph-journey",
+      "geometric-shape-brand-launch",
+      "heavy-type-food-brand-identity-film"
     ]
   },
   {
@@ -107,8 +195,9 @@
       "clinic promo"
     ],
     "id": "healthcare-and-dental",
-    "ref_count": 1,
+    "ref_count": 2,
     "styles_seen": [
+      "pastel-isometric-room-explainer",
       "pastel-saas-explainer"
     ]
   },
@@ -129,20 +218,81 @@
       "storytelling",
       "showcase",
       "editor portfolio",
-      "reels editing"
+      "reels editing",
+      "showreel",
+      "motion designer",
+      "after effects",
+      "text animation"
     ],
     "audience": "video editors, motion designers, social-media creators looking for ready-made edits",
     "typical_formats": [
       "template preview",
       "intro showcase",
       "feature-callout reel",
-      "voiceover manifesto about editing"
+      "voiceover manifesto about editing",
+      "motion designer showreel",
+      "after effects exercise"
     ],
     "id": "motion-design-templates",
-    "ref_count": 2,
+    "ref_count": 7,
     "styles_seen": [
+      "flat-object-morph-journey",
       "grunge-paper-kinetic-type",
+      "minimal-scatter-title-reveal",
+      "mono-beat-flip-kinetic-type",
+      "showreel-montage",
       "surreal-cutout-blur-kinetic-type"
+    ]
+  },
+  {
+    "name": "Music and lyric videos",
+    "description": "Lyric videos, music promos and song visualisers where the lyrics or mood drive the visuals",
+    "keywords": [
+      "lyrics",
+      "lyric video",
+      "song",
+      "music video",
+      "artist",
+      "kinetic typography",
+      "chorus",
+      "audio sync"
+    ],
+    "audience": "fans, listeners, music students, artists and labels",
+    "typical_formats": [
+      "lyric video",
+      "visualiser",
+      "teaser clip"
+    ],
+    "id": "music-and-lyric-videos",
+    "ref_count": 1,
+    "styles_seen": [
+      "poster-lyric-illustrated-type"
+    ]
+  },
+  {
+    "name": "Travel and aviation",
+    "description": "Content about flying, airports, destinations and trip planning, including data stories about air travel",
+    "keywords": [
+      "air travel",
+      "airport",
+      "flight",
+      "passengers",
+      "airline",
+      "destination",
+      "trip",
+      "tourism",
+      "air traffic"
+    ],
+    "audience": "travellers, travel brands, aviation and transport readers",
+    "typical_formats": [
+      "infographic",
+      "destination teaser",
+      "booking promo"
+    ],
+    "id": "travel-and-aviation",
+    "ref_count": 1,
+    "styles_seen": [
+      "yellow-flat-infographic-story"
     ]
   }
 ]

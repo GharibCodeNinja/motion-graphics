@@ -5,6 +5,19 @@
     ],
     "surreal-cutout-blur-kinetic-type": [
       "ref-f63552"
+    ],
+    "minimal-scatter-title-reveal": [
+      "ref-aae0be"
+    ],
+    "mono-beat-flip-kinetic-type": [
+      "ref-cd11cb"
+    ],
+    "flat-object-morph-journey": [
+      "ref-392f5d"
+    ],
+    "showreel-montage": [
+      "ref-b52a77",
+      "ref-fda265"
     ]
   },
   "business-and-entrepreneurship": {
@@ -15,6 +28,12 @@
   "consumer-tech-products": {
     "apple-style-3d-product-showcase": [
       "ref-fe5518"
+    ],
+    "mono-beat-flip-kinetic-type": [
+      "ref-6f38e4"
+    ],
+    "geometric-shape-brand-launch": [
+      "ref-959e3d"
     ]
   },
   "b2b-saas-and-tech": {
@@ -23,11 +42,51 @@
     ],
     "pastel-saas-explainer": [
       "ref-aace08"
+    ],
+    "pastel-isometric-room-explainer": [
+      "ref-87d980"
+    ],
+    "glass-orb-3d-brand-film": [
+      "ref-e69312"
     ]
   },
   "healthcare-and-dental": {
     "pastel-saas-explainer": [
       "ref-aace08"
+    ],
+    "pastel-isometric-room-explainer": [
+      "ref-87d980"
+    ]
+  },
+  "events-and-nightlife": {
+    "neon-text-ring-loop": [
+      "ref-a231b7"
+    ]
+  },
+  "music-and-lyric-videos": {
+    "poster-lyric-illustrated-type": [
+      "ref-c33ffd"
+    ]
+  },
+  "art-and-student-projects": {
+    "vintage-paper-collage-animation": [
+      "ref-baeda0"
+    ]
+  },
+  "travel-and-aviation": {
+    "yellow-flat-infographic-story": [
+      "ref-00664d"
+    ]
+  },
+  "food-and-beverage": {
+    "flat-object-morph-journey": [
+      "ref-9e8f64"
+    ],
+    "geometric-shape-brand-launch": [
+      "ref-959e3d"
+    ],
+    "heavy-type-food-brand-identity-film": [
+      "ref-b217da"
     ]
   }
 }

@@ -1,9 +1,9 @@
 ---
 name: "Motion design templates and resources"
 description: "Template previews, showreels and showcase pieces about video editing and motion design, aimed at editors, designers, creators and brands"
-keywords: ["motion graphics", "template", "intro", "kinetic typography", "no plugins", "editable", "after effects", "capcut", "video editing", "typography", "storytelling", "showcase", "editor portfolio", "reels editing"]
+keywords: ["motion graphics", "template", "intro", "kinetic typography", "no plugins", "editable", "after effects", "capcut", "video editing", "typography", "storytelling", "showcase", "editor portfolio", "reels editing", "showreel", "motion designer", "after effects", "text animation"]
 audience: "video editors, motion designers, social-media creators looking for ready-made edits"
-typical_formats: ["template preview", "intro showcase", "feature-callout reel", "voiceover manifesto about editing"]
+typical_formats: ["template preview", "intro showcase", "feature-callout reel", "voiceover manifesto about editing", "motion designer showreel", "after effects exercise"]
 ---
 
 # Motion design templates and resources

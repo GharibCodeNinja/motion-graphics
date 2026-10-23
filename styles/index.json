@@ -88,6 +88,141 @@
     ]
   },
   {
+    "name": "Flat object-morph journey",
+    "summary": "Wordless illustrated journey where one object becomes the next: flat shapes in a limited palette, window zooms and match cuts instead of hard cuts, minimal text at the end",
+    "tags": [
+      "morph-transition",
+      "match-cut",
+      "flat-illustration",
+      "limited-palette",
+      "organic-metaphor",
+      "minimal-text",
+      "calm",
+      "storytelling"
+    ],
+    "best_for": [
+      "brand films with a gentle metaphor",
+      "short film titles and concept pieces",
+      "sustainability or nature-themed brands",
+      "product origin stories"
+    ],
+    "worst_for": [
+      "fast promos",
+      "information-dense explainers",
+      "lyric or text-driven pieces"
+    ],
+    "mood": [
+      "calm",
+      "thoughtful",
+      "organic"
+    ],
+    "pace": "slow-medium: one object every 2 to 4 s",
+    "energy": 3,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      15,
+      45
+    ],
+    "id": "flat-object-morph-journey",
+    "ref_count": 2,
+    "niches_seen": [
+      "food-and-beverage",
+      "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Geometric shape brand launch",
+    "summary": "Flat color fields with circles, half-circles and drops that slide and morph; small lowercase text rides along dotted curves; photos pop open inside growing circles; ends on the new logo",
+    "tags": [
+      "geometric",
+      "flat-color",
+      "circles",
+      "shape-morph",
+      "photo-mask",
+      "text-on-path",
+      "brand-launch",
+      "playful"
+    ],
+    "best_for": [
+      "brand rebrand or launch announcements",
+      "food, lifestyle or platform brands",
+      "values and mission statements",
+      "short manifesto videos"
+    ],
+    "worst_for": [
+      "dense data",
+      "dark or serious moods",
+      "product-feature demos"
+    ],
+    "mood": [
+      "friendly",
+      "bright",
+      "modern",
+      "playful"
+    ],
+    "pace": "medium: a new color field every 3 to 5 s",
+    "energy": 5,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      20,
+      60
+    ],
+    "id": "geometric-shape-brand-launch",
+    "ref_count": 1,
+    "niches_seen": [
+      "consumer-tech-products",
+      "food-and-beverage"
+    ]
+  },
+  {
+    "name": "Glass-orb 3D brand film",
+    "summary": "Glossy 3D identity film: glowing glass spheres, floating UI windows and curved panels in blue-violet light, alternating dark and bright scenes joined by flares and expanding rings",
+    "tags": [
+      "3d-abstract",
+      "glass",
+      "orbs",
+      "ui-panes",
+      "light-flare",
+      "blue-violet",
+      "identity-film",
+      "camera-flythrough"
+    ],
+    "best_for": [
+      "tech brand identity films",
+      "SaaS or AI product intros",
+      "keynote openers and launch teasers",
+      "abstract hero loops"
+    ],
+    "worst_for": [
+      "human-led stories",
+      "text-heavy messages",
+      "warm lifestyle brands"
+    ],
+    "mood": [
+      "futuristic",
+      "premium",
+      "dreamy"
+    ],
+    "pace": "medium: 3 to 8 s scenes with long camera moves",
+    "energy": 5,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      30,
+      60
+    ],
+    "id": "glass-orb-3d-brand-film",
+    "ref_count": 1,
+    "niches_seen": [
+      "b2b-saas-and-tech"
+    ]
+  },
+  {
     "name": "Grunge paper kinetic type",
     "summary": "Editorial serif typography on distressed paper, built from scattered-letter assemblies, red/black brush-stroke wipes, slat and mosaic photo reveals, and hand-drawn doodles",
     "tags": [
@@ -136,6 +271,140 @@
     ]
   },
   {
+    "name": "Heavy-type brand identity film",
+    "summary": "Brand-identity reel: huge rounded retro display type, liquid-shaped cream blobs, macro food footage under kinetic captions, flat illustrations and in-the-world mockups, hard cuts on the beat",
+    "tags": [
+      "brand-identity",
+      "heavy-display-type",
+      "kinetic-captions",
+      "food-macro",
+      "retro",
+      "warm-palette",
+      "mockups",
+      "fast-cut"
+    ],
+    "best_for": [
+      "rebrand reveals for consumer brands",
+      "food and beverage identity videos",
+      "brand guideline overviews",
+      "campaign launches with bold type"
+    ],
+    "worst_for": [
+      "minimal or quiet moods",
+      "technical content",
+      "data stories"
+    ],
+    "mood": [
+      "bold",
+      "appetizing",
+      "warm",
+      "confident"
+    ],
+    "pace": "fast: a cut every 1.5 to 2 s",
+    "energy": 8,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      45,
+      120
+    ],
+    "id": "heavy-type-food-brand-identity-film",
+    "ref_count": 1,
+    "niches_seen": [
+      "food-and-beverage"
+    ]
+  },
+  {
+    "name": "Minimal scatter title reveal",
+    "summary": "A name or title in heavy black sans on light grey: letters spawn from a dot, scatter, ripple into place with long shadows, then shrink away",
+    "tags": [
+      "minimal",
+      "scatter-assemble",
+      "long-shadow",
+      "title-reveal",
+      "ripple",
+      "name-intro",
+      "light-background",
+      "vertical-short"
+    ],
+    "best_for": [
+      "name or logo intros",
+      "title cards for personal brands",
+      "quiet openers before content",
+      "portfolio stings"
+    ],
+    "worst_for": [
+      "storytelling beats",
+      "high-energy promos",
+      "multi-line messages"
+    ],
+    "mood": [
+      "clean",
+      "calm",
+      "modern"
+    ],
+    "pace": "slow-medium: one 6 s move",
+    "energy": 3,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      4,
+      10
+    ],
+    "id": "minimal-scatter-title-reveal",
+    "ref_count": 1,
+    "niches_seen": [
+      "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Monochrome beat-flip kinetic type",
+    "summary": "Black-and-white kinetic typography: one word or phrase per beat, hard flips between black and white backgrounds, blur whips, echo stacks and tracking animations",
+    "tags": [
+      "kinetic-typography",
+      "monochrome",
+      "black-white-flip",
+      "beat-sync",
+      "whip-blur",
+      "tracking",
+      "typed-text",
+      "minimal"
+    ],
+    "best_for": [
+      "product teasers and launch announcements",
+      "typography trailers",
+      "tutorial or channel intros",
+      "slogan reels"
+    ],
+    "worst_for": [
+      "image-led storytelling",
+      "soft or emotional moods",
+      "content needing detailed visuals"
+    ],
+    "mood": [
+      "bold",
+      "crisp",
+      "rhythmic"
+    ],
+    "pace": "fast: one beat every 0.5 to 2 s",
+    "energy": 7,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      10,
+      45
+    ],
+    "id": "mono-beat-flip-kinetic-type",
+    "ref_count": 2,
+    "niches_seen": [
+      "consumer-tech-products",
+      "motion-design-templates"
+    ]
+  },
+  {
     "name": "Neon isometric scene loop",
     "summary": "Seamless looping tour of neon isometric scenes on a saturated violet field, built element by element and joined by diagonal pans that follow animated arrows",
     "tags": [
@@ -177,6 +446,97 @@
     "ref_count": 1,
     "niches_seen": [
       "b2b-saas-and-tech"
+    ]
+  },
+  {
+    "name": "Neon text-ring loop",
+    "summary": "Black background, a glowing duotone statue at the center, and concentric rings of neon-outlined words that zoom and rotate on the beat in a repeating pulse",
+    "tags": [
+      "neon",
+      "text-rings",
+      "circular-type",
+      "beat-pulse",
+      "loop",
+      "glow",
+      "black-background",
+      "vertical-short"
+    ],
+    "best_for": [
+      "nightlife, party and event posters",
+      "music promo loops",
+      "motion flyers",
+      "album or DJ teasers"
+    ],
+    "worst_for": [
+      "information-heavy content",
+      "bright or corporate brands",
+      "long-form"
+    ],
+    "mood": [
+      "energetic",
+      "club",
+      "futuristic"
+    ],
+    "pace": "fast pulse: 2.5 s cycle, repeated",
+    "energy": 8,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      6,
+      15
+    ],
+    "id": "neon-text-ring-loop",
+    "ref_count": 1,
+    "niches_seen": [
+      "events-and-nightlife"
+    ]
+  },
+  {
+    "name": "Pastel isometric room explainer",
+    "summary": "Voiceover explainer built from stacked isometric room cutaways on white, each floor a different pastel color with a label chip, little characters, and a mascot cube that triggers checkmark gags",
+    "tags": [
+      "isometric",
+      "explainer",
+      "voiceover-synced",
+      "color-coded",
+      "pastel",
+      "white-background",
+      "cutaway",
+      "app-promo",
+      "square"
+    ],
+    "best_for": [
+      "app and service explainers with 4 to 6 benefits",
+      "healthcare, education or workplace topics",
+      "process or ecosystem overviews",
+      "square social video"
+    ],
+    "worst_for": [
+      "fast-cut promos",
+      "typography-led pieces",
+      "emotional storytelling"
+    ],
+    "mood": [
+      "friendly",
+      "clear",
+      "orderly"
+    ],
+    "pace": "medium-slow: 6 to 8 s per benefit",
+    "energy": 4,
+    "aspect": [
+      "1:1",
+      "16:9"
+    ],
+    "duration_range_s": [
+      30,
+      90
+    ],
+    "id": "pastel-isometric-room-explainer",
+    "ref_count": 1,
+    "niches_seen": [
+      "b2b-saas-and-tech",
+      "healthcare-and-dental"
     ]
   },
   {
@@ -227,6 +587,95 @@
     ]
   },
   {
+    "name": "Poster lyric illustrated type",
+    "summary": "Lyric video as a screen-printed poster: red, cream and black with paper grain, hand-lettered type that fills the frame, black silhouette characters that run through and interact with the words",
+    "tags": [
+      "lyric-video",
+      "kinetic-typography",
+      "hand-lettering",
+      "silhouette-illustration",
+      "red-black-cream",
+      "paper-grain",
+      "poster",
+      "music-sync"
+    ],
+    "best_for": [
+      "lyric videos",
+      "spoken-word or poetry pieces",
+      "campaign manifestos",
+      "music promos with a strong concept"
+    ],
+    "worst_for": [
+      "clean corporate messaging",
+      "product demos",
+      "quiet, minimal moods"
+    ],
+    "mood": [
+      "intense",
+      "dramatic",
+      "gritty",
+      "theatrical"
+    ],
+    "pace": "fast: scene change every 1.5 to 3 s",
+    "energy": 8,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      30,
+      180
+    ],
+    "id": "poster-lyric-illustrated-type",
+    "ref_count": 1,
+    "niches_seen": [
+      "music-and-lyric-videos"
+    ]
+  },
+  {
+    "name": "Showreel montage",
+    "summary": "Portfolio reel: a bold title card, then a string of 2 to 4 s project snippets with colored label pills and fast cuts, ending on a contact card",
+    "tags": [
+      "showreel",
+      "portfolio",
+      "montage",
+      "label-pills",
+      "color-field-cuts",
+      "ui-motion",
+      "mockups",
+      "fast-cut"
+    ],
+    "best_for": [
+      "motion designer or studio reels",
+      "agency and freelancer portfolio intros",
+      "year-in-review reels",
+      "capability overviews"
+    ],
+    "worst_for": [
+      "single-idea narrative stories",
+      "voiceover explainers",
+      "brand films with one subject"
+    ],
+    "mood": [
+      "confident",
+      "energetic",
+      "polished"
+    ],
+    "pace": "fast: a new snippet every 2 to 3 s",
+    "energy": 7,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      30,
+      90
+    ],
+    "id": "showreel-montage",
+    "ref_count": 2,
+    "niches_seen": [
+      "motion-design-templates"
+    ]
+  },
+  {
     "name": "Surreal cutout blur kinetic type",
     "summary": "Voiceover-synced bold sans typography around surreal black-and-white cutouts with neon lime accent blocks, soft shadows, and blur-through scene changes",
     "tags": [
@@ -271,6 +720,95 @@
     "ref_count": 1,
     "niches_seen": [
       "motion-design-templates"
+    ]
+  },
+  {
+    "name": "Vintage paper-cut collage animation",
+    "summary": "Stop-motion-feel collage of vintage magazine cutouts on sepia graph paper: red-curtain sets, torn-edge reveals, TV-screen zooms, sparkles, and a ransom-note title",
+    "tags": [
+      "collage",
+      "paper-cut",
+      "stop-motion-feel",
+      "vintage",
+      "torn-edge",
+      "red-accent",
+      "ransom-note-type",
+      "retro"
+    ],
+    "best_for": [
+      "music or art projects with a retro-space theme",
+      "editorial and zine-style intros",
+      "student or personal animation pieces",
+      "fashion or culture storytelling"
+    ],
+    "worst_for": [
+      "clean tech content",
+      "data-driven explainers",
+      "text-heavy communication"
+    ],
+    "mood": [
+      "nostalgic",
+      "dreamy",
+      "playful",
+      "handmade"
+    ],
+    "pace": "medium: scene every 2 to 3 s",
+    "energy": 5,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      15,
+      45
+    ],
+    "id": "vintage-paper-collage-animation",
+    "ref_count": 1,
+    "niches_seen": [
+      "art-and-student-projects"
+    ]
+  },
+  {
+    "name": "Yellow flat infographic story",
+    "summary": "Data story in one flat yellow, dark grey and white palette: angled panels, dashed diagonals, icon bands, growing bar charts and a plane icon that guides the eye",
+    "tags": [
+      "infographic",
+      "data-visualization",
+      "flat-design",
+      "yellow",
+      "bar-chart",
+      "diagonal-layout",
+      "question-led",
+      "icon-led"
+    ],
+    "best_for": [
+      "statistics and data explainers",
+      "report highlights",
+      "social infographics with 2 to 3 questions",
+      "topic-led facts for travel, finance or logistics"
+    ],
+    "worst_for": [
+      "emotional storytelling",
+      "photographic content",
+      "very long data sets"
+    ],
+    "mood": [
+      "clear",
+      "upbeat",
+      "informative"
+    ],
+    "pace": "medium: 4 to 9 s per question",
+    "energy": 4,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      20,
+      60
+    ],
+    "id": "yellow-flat-infographic-story",
+    "ref_count": 1,
+    "niches_seen": [
+      "travel-and-aviation"
     ]
   }
 ]

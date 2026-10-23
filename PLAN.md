@@ -76,6 +76,8 @@ Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTu
 
 - 2026-10-24: yt-dlp from Homebrew (2026.10.21) now used for YouTube; downloads capped at 720p. Batch 1 of the 19-link queue ingested (4 videos); each landed in its own new style, so the library has 6 styles, 5 niches, 6 references. Bug fixed along the way: frame-sheet tiles are now sized to each video's aspect ratio (landscape sheets were squashed). Remaining queue: 15 links (`inbox/links.txt`; processed ones in `inbox/processed.txt`).
 
+- 2026-10-24 (later): all 19 queued references ingested. Library: 18 styles, 10 niches, 21 references (`library/refs.json`). 15 references added in one pass; 12 new styles (two of them merge two references: mono-beat-flip-kinetic-type, flat-object-morph-journey; showreel-montage merges two reels). Long videos were read from the 1 fps overview plus 2 to 4 of their frame sheets, and each card lists which stretches came from the overview only. Roughly 120K new tokens for the 15 videos, about 8K each. Many references are self-referential (reels, templates, student pieces), so their niche confidence is low and `motion-design-templates` is the catch-all; real niche evidence will come from user-supplied topics.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

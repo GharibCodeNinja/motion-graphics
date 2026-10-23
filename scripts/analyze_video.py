@@ -54,10 +54,6 @@ def analyze(ref_id: str, force: bool = False) -> dict:
         sys.exit("GEMINI_API_KEY is not set. Export it in your shell, then re-run.")
 
     measurements = json.loads((d / "measurements.json").read_text())
-    # Animations last tenths of a second even when cuts are rare, so sample densely and
-    # only back off on long videos to stay inside the token budget (~300 tokens/frame).
-    fps = max(1, min(cfg["fps_max"], int(cfg["video_token_budget"] / (measurements["duration_s"] * 300))))
-
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options=types.HttpOptions(timeout=240_000))  # ms; fail instead of hanging
     print(f"[analyze] uploading {video_path(ref_id).name} ...")
@@ -77,10 +73,21 @@ def analyze(ref_id: str, force: bool = False) -> dict:
         "Use these for timing. Spend your effort on what the measurements cannot capture: "
         "transitions, motion, text, graphics, audio, and look.\n"
     )
-    video_part = types.Part(
-        file_data=types.FileData(file_uri=f.uri, mime_type=f.mime_type),
-        video_metadata=types.VideoMetadata(fps=fps),
-    )
+    # Gemini always works from sampled frames, so send as many as fit: the video's native
+    # frame rate (API maximum is 24), backed off only if the exact token count would exceed
+    # the per-request budget (free tier is 250K tokens per minute).
+    def part_at(rate: float):
+        return types.Part(
+            file_data=types.FileData(file_uri=f.uri, mime_type=f.mime_type),
+            video_metadata=types.VideoMetadata(fps=rate))
+
+    fps = round(min(measurements["fps"], cfg["fps_max"]), 2)
+    tokens = client.models.count_tokens(model=cfg["gemini_models"][0], contents=[part_at(fps)]).total_tokens
+    if tokens > cfg["video_token_budget"]:
+        fps = round(max(1.0, fps * cfg["video_token_budget"] / tokens), 2)
+        tokens = int(tokens * fps / min(measurements["fps"], cfg["fps_max"]))
+    print(f"[analyze] {fps} fps, about {tokens:,} input tokens")
+    video_part = part_at(fps)
     config = types.GenerateContentConfig(
         temperature=cfg["gemini_temperature"],
         response_mime_type="application/json",

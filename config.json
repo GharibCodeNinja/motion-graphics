@@ -9,6 +9,6 @@
   "gemini_temperature": 0.2,
   "max_keyframes": 24,
   "scene_threshold": 27.0,
-  "fps_max": 8,
-  "video_token_budget": 120000
+  "fps_max": 24,
+  "video_token_budget": 180000
 }

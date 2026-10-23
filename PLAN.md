@@ -59,17 +59,21 @@ Limits read from the user's AI Studio rate-limit page (2026-10-23). Only free te
 | Model | RPM | TPM | RPD |
 |---|---|---|---|
 | Gemini 3.8 Flash | 5 | 250K | 2 |
-| Gemini 3.6 Flash | 5 | 250K | 2 |
+| Gemini 3.6 Flash | 5 | 250K | 20 (per user; screenshot RPD column was clipped) |
 | Gemini 3 Flash | 5 | 250K | 2 |
 | Gemini 3.5 Flash-Lite | 15 | 250K | 5 |
 | Gemini 3.1 Flash-Lite | 15 | 250K | 5 |
 
-The daily request limit is the real constraint (one reference = one request). `config.json` holds an ordered fallback chain, best first; when a model is out of daily quota or overloaded, the next is tried. About 16 references per day across the chain. 2.5-generation models are excluded. `raw/<id>/gemini_meta.json` records which model produced each analysis.
+The RPD column in the screenshots was clipped at the edge, so the true daily limits are likely higher than shown (user reports 20/day for 3.6 Flash); verify in AI Studio.
+
+The daily request limit may still be the constraint (one reference = one request). `config.json` holds an ordered fallback chain, best first; when a model is out of daily quota or overloaded, the next is tried. About 16 references per day across the chain. 2.5-generation models are excluded. `raw/<id>/gemini_meta.json` records which model produced each analysis.
 
 ### Test findings (synthetic motion-graphics clip, gemini-3.6-flash)
 
 - At 1 fps Gemini missed every animation (slide-in, wipe, pop, audio). The old fps rule keyed off cut rate, which is wrong for motion graphics. Now fps = min(8, token budget / duration).
 - At 8 fps it caught the wipe (direction and ~0.375s duration) but still called text entrances "instant pop" and reported no audio. Static facts (text, colors, layout) were right.
+- At 24 fps (API max; native rate, ~10K tokens for a 6s clip) via gemini-3-flash-preview: caught the HELLO slide-in from the left, the wipe (0.375s), and the word-by-word ONE/TWO/THREE reveal at the right times (4.58/5.0/5.42s vs true 4.6/5.0/5.4). Still missed the BIG overshoot pop and called the wipe's easing ease-out (true: linear).
+- Gemini cannot skip sampling: video is always frames. Max fps is 24 (30 is rejected). Audio is processed at 1 kbps mono, so it cannot be trusted for SFX detail; measure audio ourselves.
 - Implication: Gemini is reliable for structure/look and partly for transitions, not for text easing or audio on its own. Plan to have Claude inspect dense frame strips around text events, and add audio onset timestamps to `measure.py`. Re-test on a real reference.
 
 ## Phases

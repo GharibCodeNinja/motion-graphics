@@ -1,0 +1,54 @@
+{
+ "836": {
+  "id": "836",
+  "title": "Let's Move",
+  "artist": "Michael Ramir C.",
+  "genre": "EDM",
+  "file": "assets/audio/836.mp3",
+  "media_start": 9.527,
+  "period": 0.4992,
+  "cut": 0.4992,
+  "a0": 0.238,
+  "bpm": 120.2,
+  "grid_strength": 6.8
+ },
+ "412": {
+  "id": "412",
+  "title": "OVO",
+  "artist": "Arulo",
+  "genre": "Trap",
+  "file": "assets/audio/412.mp3",
+  "media_start": 4.515,
+  "period": 0.3454,
+  "cut": 0.6908,
+  "a0": 0.301,
+  "bpm": 173.7,
+  "grid_strength": 14.4
+ },
+ "445": {
+  "id": "445",
+  "title": "21",
+  "artist": "Arulo",
+  "genre": "Hip Hop",
+  "file": "assets/audio/445.mp3",
+  "media_start": 7.687,
+  "period": 0.4441,
+  "cut": 0.4441,
+  "a0": 0.297,
+  "bpm": 135.1,
+  "grid_strength": 2.2
+ },
+ "190": {
+  "id": "190",
+  "title": "Electro Dreams",
+  "artist": "Arulo",
+  "genre": "House",
+  "file": "assets/audio/190.mp3",
+  "media_start": 10.012,
+  "period": 0.4992,
+  "cut": 0.4992,
+  "a0": 0.253,
+  "bpm": 120.2,
+  "grid_strength": 3.8
+ }
+}

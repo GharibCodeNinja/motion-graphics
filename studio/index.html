@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600&display=block" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      :root { --black: #0E0E0E; --cyan: #CBEEF6; --yellow: #FFD21F; --white: #FFFFFF; }
+      :root { --black: #0A0B14; --cyan: #EEF1FF; --yellow: #2F4BFF; --white: #FFFFFF; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Archivo Black', 'Inter', sans-serif; }
@@ -20,121 +20,114 @@
       .wt { position: relative; display: inline-block; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
       .hl { position: absolute; left: -24px; right: -24px; bottom: -22px; height: 24%; background: var(--yellow); z-index: 0; transform-origin: 0 50%; }
       .tx { position: relative; z-index: 1; font-weight: inherit; }
-      .yo { color: var(--yellow); -webkit-text-stroke: 6px #0E0E0E; paint-order: stroke fill; }
+      .yo { color: var(--yellow); -webkit-text-stroke: 6px #0A0B14; paint-order: stroke fill; }
       #rows .row { position: absolute; left: 0; width: 1080px; height: 112px; inset: auto; display: flex; align-items: center; justify-content: center; font-size: 104px; line-height: 1; white-space: nowrap; color: inherit; }
       #rows .row.center { font-size: 124px; }
       #rows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; color: #fff; transform-origin: 50% 50%; }
       #ringwrap { display: flex; align-items: center; justify-content: center; }
       #ring { display: block; width: 260px; height: 260px; border-radius: 50%; border: 62px solid var(--yellow); }
-      #wall { color: #0E0E0E; opacity: 1; }
+      #wall { color: #0A0B14; opacity: 1; }
       #wall .wr { position: absolute; left: 0; width: 5200px; height: 170px; font-size: 150px; line-height: 170px; white-space: nowrap; opacity: 0.16; }
       .card { position: absolute; overflow: hidden; border-radius: 36px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.45); inset: auto; }
       .card video { position: absolute; display: block; max-width: none; }
       #bar { position: absolute; left: 0; top: 1880px; width: 1080px; height: 22px; inset: auto; top: 1880px; background: rgba(128,128,128,.25); }
-      #barfill { display: block; height: 22px; width: 0; background: #0E0E0E; }
+      #barfill { display: block; height: 22px; width: 0; background: #0A0B14; }
       #flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; pointer-events: none; z-index: 50; }
       #end { background: var(--yellow); display: flex; align-items: center; justify-content: center; }
-      #endt { display: block; font-size: 250px; line-height: 0.9; color: #0E0E0E; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }
+      #endt { display: block; font-size: 250px; line-height: 0.9; color: #FFFFFF; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }
       #endt b { display: block; font-weight: inherit; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="14.5" data-width="1080" data-height="1920">
-      <audio id="music" src="assets/audio/track.mp3" data-start="0" data-duration="14.5" data-media-start="0.215" data-volume="1" data-timeline-role="music" data-track-index="9"></audio>
+      <audio id="music" src="assets/audio/190.mp3" data-start="0" data-duration="14.5" data-media-start="10.012" data-volume="1" data-fade-out="1" data-timeline-role="music" data-track-index="9"></audio>
       <div id="bg"></div>
       <div id="cam">
-        <div class="clip word" id="w0" data-start="0" data-duration="0.74" data-track-index="1"><span class="wt" style="font-size:270px;color:#FFFFFF"><b class="tx">LET’S</b></span></div>
-<div class="clip word" id="w1" data-start="0.74" data-duration="0.5" data-track-index="1"><span class="wt" style="font-size:285px;color:#0E0E0E"><b class="tx">MAKE</b></span></div>
-<div class="clip word" id="w2" data-start="1.24" data-duration="0.5" data-track-index="1"><span class="wt" style="font-size:285px;color:#FFFFFF"><b class="tx">YOUR</b></span></div>
-<div class="clip word" id="w3" data-start="1.74" data-duration="0.5" data-track-index="1"><span class="wt" style="font-size:215px;color:#0E0E0E"><i class="hl"></i><b class="tx">WEBSITE</b></span></div>
-<div id="rows"><div class="clip row center" id="r8" data-start="2.24" data-duration="3" data-track-index="2" style="top:904px"><span class="rt">STAND <span class="yo">O</span>UT</span></div><div class="clip row" id="r7" data-start="2.365" data-duration="2.875" data-track-index="2" style="top:792px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r9" data-start="2.365" data-duration="2.875" data-track-index="2" style="top:1016px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r6" data-start="2.49" data-duration="2.75" data-track-index="2" style="top:680px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r10" data-start="2.49" data-duration="2.75" data-track-index="2" style="top:1128px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r5" data-start="2.615" data-duration="2.625" data-track-index="2" style="top:568px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r11" data-start="2.615" data-duration="2.625" data-track-index="2" style="top:1240px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r4" data-start="2.74" data-duration="2.5" data-track-index="2" style="top:456px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r12" data-start="2.74" data-duration="2.5" data-track-index="2" style="top:1352px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r3" data-start="2.865" data-duration="2.375" data-track-index="2" style="top:344px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r13" data-start="2.865" data-duration="2.375" data-track-index="2" style="top:1464px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r2" data-start="2.99" data-duration="2.25" data-track-index="2" style="top:232px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r14" data-start="2.99" data-duration="2.25" data-track-index="2" style="top:1576px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r1" data-start="3.115" data-duration="2.125" data-track-index="2" style="top:120px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r15" data-start="3.115" data-duration="2.125" data-track-index="2" style="top:1688px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r0" data-start="3.24" data-duration="2" data-track-index="2" style="top:8px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r16" data-start="3.24" data-duration="2" data-track-index="2" style="top:1800px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div></div>
-<div class="clip" id="ringwrap" data-start="5.24" data-duration="1.26" data-track-index="3"><i id="ring"></i></div>
-<div class="clip" id="wall" data-start="6.5" data-duration="6" data-track-index="2" aria-hidden="true"><div class="wr" id="wr0" style="top:-60px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr1" style="top:110px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr2" style="top:280px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr3" style="top:450px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr4" style="top:620px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr5" style="top:790px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr6" style="top:960px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr7" style="top:1130px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr8" style="top:1300px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr9" style="top:1470px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr10" style="top:1640px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div><div class="wr" id="wr11" style="top:1810px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div></div>
-<div class="card" id="card0" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v0" src="assets/footage/design-d.mp4" data-start="6.5" data-duration="1" data-media-start="9.7" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
-<div class="card" id="card1" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v1" src="assets/footage/design-c.mp4" data-start="7.5" data-duration="0.5" data-media-start="4" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
-<div class="card" id="card2" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v2" src="assets/footage/design-a.mp4" data-start="8" data-duration="0.5" data-media-start="2.5" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
-<div class="card" id="card3" style="width:1000px;height:639px;left:40px;top:581px;opacity:0"><video id="v3" src="assets/footage/design-b.mp4" data-start="8.5" data-duration="0.5" data-media-start="58.2" muted playsinline style="width:1000px;height:1778px;left:0px;top:-562px"></video></div>
-<div class="card" id="card4" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v4" src="assets/footage/design-d.mp4" data-start="9" data-duration="0.5" data-media-start="1.4" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
-<div class="card" id="card5" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v5" src="assets/footage/design-c.mp4" data-start="9.5" data-duration="0.5" data-media-start="6.9" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
-<div class="card" id="card6" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v6" src="assets/footage/design-a.mp4" data-start="10" data-duration="0.5" data-media-start="4.3" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
-<div class="card" id="card7" style="width:1000px;height:639px;left:40px;top:581px;opacity:0"><video id="v7" src="assets/footage/design-b.mp4" data-start="10.5" data-duration="0.5" data-media-start="60" muted playsinline style="width:1000px;height:1778px;left:0px;top:-562px"></video></div>
-<div class="card" id="card8" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v8" src="assets/footage/design-d.mp4" data-start="11" data-duration="0.5" data-media-start="6" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
-<div class="card" id="card9" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v9" src="assets/footage/design-c.mp4" data-start="11.5" data-duration="0.5" data-media-start="2" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
-<div class="card" id="card10" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v10" src="assets/footage/design-a.mp4" data-start="12" data-duration="0.5" data-media-start="0.2" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
-<div class="clip" id="bar" data-start="6.5" data-duration="6" data-track-index="5"><i id="barfill"></i></div>
-<div class="clip" id="end" data-start="12.5" data-duration="2" data-track-index="6"><span id="endt"><b>STAND</b><b>OUT.</b></span></div>
+        <div class="clip word" id="w0" data-start="0" data-duration="0.752" data-track-index="1"><span class="wt" style="font-size:270px;color:#FFFFFF"><b class="tx">LET’S</b></span></div>
+<div class="clip word" id="w1" data-start="0.752" data-duration="0.499" data-track-index="1"><span class="wt" style="font-size:285px;color:#0A0B14"><b class="tx">MAKE</b></span></div>
+<div class="clip word" id="w2" data-start="1.251" data-duration="0.499" data-track-index="1"><span class="wt" style="font-size:285px;color:#FFFFFF"><b class="tx">YOUR</b></span></div>
+<div class="clip word" id="w3" data-start="1.751" data-duration="0.499" data-track-index="1"><span class="wt" style="font-size:215px;color:#0A0B14"><i class="hl"></i><b class="tx">WEBSITE</b></span></div>
+<div id="rows"><div class="clip row center" id="r8" data-start="2.25" data-duration="2.995" data-track-index="2" style="top:904px"><span class="rt">STAND <span class="yo">O</span>UT</span></div><div class="clip row" id="r7" data-start="2.375" data-duration="2.87" data-track-index="2" style="top:792px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r9" data-start="2.375" data-duration="2.87" data-track-index="2" style="top:1016px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r6" data-start="2.5" data-duration="2.745" data-track-index="2" style="top:680px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r10" data-start="2.5" data-duration="2.745" data-track-index="2" style="top:1128px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r5" data-start="2.625" data-duration="2.62" data-track-index="2" style="top:568px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r11" data-start="2.625" data-duration="2.62" data-track-index="2" style="top:1240px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r4" data-start="2.75" data-duration="2.495" data-track-index="2" style="top:456px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r12" data-start="2.75" data-duration="2.495" data-track-index="2" style="top:1352px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r3" data-start="2.875" data-duration="2.37" data-track-index="2" style="top:344px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r13" data-start="2.875" data-duration="2.37" data-track-index="2" style="top:1464px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r2" data-start="3" data-duration="2.245" data-track-index="2" style="top:232px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r14" data-start="3" data-duration="2.245" data-track-index="2" style="top:1576px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r1" data-start="3.125" data-duration="2.12" data-track-index="2" style="top:120px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r15" data-start="3.125" data-duration="2.12" data-track-index="2" style="top:1688px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r0" data-start="3.25" data-duration="1.995" data-track-index="2" style="top:8px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div><div class="clip row" id="r16" data-start="3.25" data-duration="1.995" data-track-index="2" style="top:1800px"><span class="rt">STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT</span></div></div>
+<div class="clip" id="ringwrap" data-start="5.245" data-duration="1.255" data-track-index="3"><i id="ring"></i></div>
+<div class="clip" id="wall" data-start="6.5" data-duration="5.99" data-track-index="2" aria-hidden="true"><div class="wr" id="wr0" style="top:-60px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr1" style="top:110px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr2" style="top:280px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr3" style="top:450px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr4" style="top:620px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr5" style="top:790px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr6" style="top:960px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr7" style="top:1130px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr8" style="top:1300px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr9" style="top:1470px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr10" style="top:1640px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div><div class="wr" id="wr11" style="top:1810px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;</span></div></div>
+<div class="card" id="card0" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v0" src="assets/footage/design-d.mp4" data-start="6.5" data-duration="0.998" data-media-start="9.7" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
+<div class="card" id="card1" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v1" src="assets/footage/design-c.mp4" data-start="7.498" data-duration="0.499" data-media-start="4" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
+<div class="card" id="card2" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v2" src="assets/footage/design-a.mp4" data-start="7.998" data-duration="0.499" data-media-start="2.5" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
+<div class="card" id="card3" style="width:1000px;height:639px;left:40px;top:581px;opacity:0"><video id="v3" src="assets/footage/design-b.mp4" data-start="8.497" data-duration="0.499" data-media-start="58.2" muted playsinline style="width:1000px;height:1778px;left:0px;top:-562px"></video></div>
+<div class="card" id="card4" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v4" src="assets/footage/design-d.mp4" data-start="8.996" data-duration="0.499" data-media-start="1.4" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
+<div class="card" id="card5" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v5" src="assets/footage/design-c.mp4" data-start="9.495" data-duration="0.499" data-media-start="6.9" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
+<div class="card" id="card6" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v6" src="assets/footage/design-a.mp4" data-start="9.994" data-duration="0.499" data-media-start="4.3" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
+<div class="card" id="card7" style="width:1000px;height:639px;left:40px;top:581px;opacity:0"><video id="v7" src="assets/footage/design-b.mp4" data-start="10.494" data-duration="0.499" data-media-start="60" muted playsinline style="width:1000px;height:1778px;left:0px;top:-562px"></video></div>
+<div class="card" id="card8" style="width:1000px;height:562px;left:40px;top:619px;opacity:0"><video id="v8" src="assets/footage/design-d.mp4" data-start="10.993" data-duration="0.499" data-media-start="6" muted playsinline style="width:1071px;height:1071px;left:-36px;top:-256px"></video></div>
+<div class="card" id="card9" style="width:1000px;height:750px;left:40px;top:525px;opacity:0"><video id="v9" src="assets/footage/design-c.mp4" data-start="11.492" data-duration="0.499" data-media-start="2" muted playsinline style="width:1000px;height:750px;left:0px;top:0px"></video></div>
+<div class="card" id="card10" style="width:1000px;height:681px;left:40px;top:560px;opacity:0"><video id="v10" src="assets/footage/design-a.mp4" data-start="11.991" data-duration="0.499" data-media-start="0.2" muted playsinline style="width:1000px;height:1778px;left:0px;top:-549px"></video></div>
+<div class="clip" id="bar" data-start="6.5" data-duration="5.99" data-track-index="5"><i id="barfill"></i></div>
+<div class="clip" id="end" data-start="12.49" data-duration="2.01" data-track-index="6"><span id="endt"><b>STAND</b><b>OUT.</b></span></div>
       </div>
       <div id="flash"></div>
     </div>
     <script>
+
 const tl = gsap.timeline({ paused: true });
-const $ = (s) => document.querySelector(s);
 tl.set('#cam', { x: 0, y: 0 }, 0);
 tl.set('#flash', { opacity: 0 }, 0);
 tl.set('#ring', { scale: 1 }, 0);
-const BG = [[0.0, "#0E0E0E"], [0.74, "#CBEEF6"], [1.24, "#0E0E0E"], [1.74, "#CBEEF6"], [2.24, "#0E0E0E"], [2.24, "#0E0E0E"], [2.74, "#CBEEF6"], [3.24, "#0E0E0E"], [3.74, "#CBEEF6"], [4.24, "#0E0E0E"], [4.49, "#CBEEF6"], [4.74, "#0E0E0E"], [4.99, "#CBEEF6"], [5.24, "#0E0E0E"], [6.5, "#FFD21F"], [7.5, "#0E0E0E"], [8.0, "#CBEEF6"], [8.5, "#FFD21F"], [9.0, "#0E0E0E"], [9.5, "#CBEEF6"], [10.0, "#FFD21F"], [10.5, "#0E0E0E"], [11.0, "#CBEEF6"], [11.5, "#FFD21F"], [12.0, "#0E0E0E"], [12.5, "#FFD21F"]];
+const BG = [[0.0, "#0A0B14"], [0.7522, "#EEF1FF"], [1.2514, "#0A0B14"], [1.7506, "#EEF1FF"], [2.2498, "#0A0B14"], [2.2498, "#0A0B14"], [2.749, "#EEF1FF"], [3.2482, "#0A0B14"], [3.7474, "#EEF1FF"], [4.2466, "#0A0B14"], [4.4962, "#EEF1FF"], [4.7458, "#0A0B14"], [4.9954, "#EEF1FF"], [5.245, "#0A0B14"], [6.5, "#2F4BFF"], [7.4984, "#0A0B14"], [7.9976, "#EEF1FF"], [8.4968, "#2F4BFF"], [8.996, "#0A0B14"], [9.4952, "#EEF1FF"], [9.9944, "#2F4BFF"], [10.4936, "#0A0B14"], [10.9928, "#EEF1FF"], [11.492, "#2F4BFF"], [11.9912, "#0A0B14"], [12.4904, "#2F4BFF"]];
 BG.forEach(([t, c]) => tl.set('#bg', { backgroundColor: c }, t));
+const ink = (c) => (c === '#EEF1FF' ? '#0A0B14' : '#FFFFFF');
+BG.filter(([t]) => t >= 2.25 && t < 5.245).forEach(([t, c]) => tl.set('#rows', { color: ink(c) }, t));
 
-const ink = (c) => (c === '#CBEEF6' ? '#0E0E0E' : '#FFFFFF');
-BG.filter(([t]) => t >= 2.24 && t < 5.24).forEach(([t, c]) => tl.set('#rows', { color: ink(c) }, t));
-
-
+// opening words
 const slam = (sel, t, from = 1.45) => tl.fromTo(sel, { scale: from, opacity: t === 0 ? 1 : 0 }, { scale: 1, opacity: 1, duration: 0.09, ease: 'power4.out' }, t);
-[[ '#w0', 0.0 ], [ '#w1', 0.74 ], [ '#w2', 1.24 ], [ '#w3', 1.74 ]].forEach(([s, t]) => slam(s, t));
-tl.fromTo('#w0', { scale: 1.08 }, { scale: 1, duration: 0.1, ease: 'power3.out' }, 0.24);
-tl.fromTo('.hl', { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: 'power3.out' }, 1.82);
+[['#w0', 0], ['#w1', 0.752], ['#w2', 1.251], ['#w3', 1.751]].forEach(([s, t]) => slam(s, t));
+tl.fromTo('#w0', { scale: 1.08 }, { scale: 1, duration: 0.1, ease: 'power3.out' }, 0.251);
+tl.fromTo('.hl', { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: 'power3.out' }, 1.831);
 
-
+// rows: alternate sliding, creeping zoom
 document.querySelectorAll('#rows .row').forEach((el) => {
-  const id = Number(el.id.slice(1));
-  const off = id - 8;
+  const off = Number(el.id.slice(1)) - 8;
   const t0 = parseFloat(el.dataset.start);
   tl.fromTo(el, { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.08, ease: 'power3.out' }, t0);
-  if (off !== 0) tl.fromTo(el, { x: off % 2 ? -60 : 60 }, { x: off % 2 ? 520 : -520, duration: 5.24 - t0, ease: 'none' }, t0);
+  if (off !== 0) tl.fromTo(el, { x: off % 2 ? -60 : 60 }, { x: off % 2 ? 520 : -520, duration: 5.245 - t0, ease: 'none' }, t0);
 });
-// whole stack creeps in and shakes harder as the drop approaches
-tl.fromTo('#rows', { scale: 1 }, { scale: 1.12, duration: 3.0, ease: 'power2.in' }, 2.24);
+tl.fromTo('#rows', { scale: 1 }, { scale: 1.12, duration: 2.995, ease: 'power2.in' }, 2.25);
 
-
-tl.set('#ring', { scale: 1 }, 5.24);
-[5.24, 5.74, 5.99, 6.12].forEach((t, i) => {
-  tl.fromTo('#ring', { scale: 1.5 + i * 0.1 }, { scale: 1, duration: 0.11, ease: 'power3.out' }, t);
-});
+// ring pulses, then the zoom into the drop
+[5.245, 5.744, 6.12].forEach((t, i) => tl.fromTo('#ring', { scale: 1.5 + i * 0.1 }, { scale: 1, duration: 0.11, ease: 'power3.out' }, t));
 tl.fromTo('#ring', { scale: 1 }, { scale: 16, duration: 0.26, ease: 'power3.in' }, 6.24);
 
-
+// flashes and camera kicks
 const flash = (t, a = 0.85, d = 0.08) => tl.fromTo('#flash', { opacity: a }, { opacity: 0, duration: d, ease: 'power2.out' }, t);
-[2.24, 3.24, 4.24, 4.74, 5.24, 5.74, 6.12].forEach((t) => flash(t, 0.28, 0.07));
+[2.25, 2.749, 3.248, 3.747, 4.247, 4.746, 5.245, 5.744, 6.12].forEach((t) => flash(t, 0.28, 0.07));
 flash(6.5, 0.95, 0.12);
-[8.5, 10.5].forEach((t) => flash(t, 0.55, 0.08));
-flash(12.5, 0.9, 0.12);
+[8.497, 10.494].forEach((t) => flash(t, 0.5, 0.08));
+flash(12.49, 0.9, 0.12);
+[2.25, 2.749, 3.248, 3.747, 4.247, 4.746, 5.245, 5.744, 6.12].forEach((t, k) => tl.fromTo('#cam', { x: (k % 2 ? 1 : -1) * (6 + (k % 8) * 1.2), y: (k % 3 - 1) * 5 }, { x: 0, y: 0, duration: 0.12, ease: 'power2.out' }, t));
 
-
+// wall
 document.querySelectorAll('#wall .wr').forEach((el, i) => {
-  tl.fromTo(el, { x: i % 2 ? -900 : 0 }, { x: i % 2 ? 0 : -900, duration: 6.0, ease: 'none' }, 6.5);
+  tl.fromTo(el, { x: i % 2 ? -900 : 0 }, { x: i % 2 ? 0 : -900, duration: 5.99, ease: 'none' }, 6.5);
 });
 
-
-const SHOTS = [[6.5, 1.0, 0], [7.5, 0.5, 1], [8.0, 0.5, 2], [8.5, 0.5, 3], [9.0, 0.5, 4], [9.5, 0.5, 5], [10.0, 0.5, 6], [10.5, 0.5, 7], [11.0, 0.5, 8], [11.5, 0.5, 9], [12.0, 0.5, 10]];
-const WALLINK = ["#0E0E0E", "#FFFFFF", "#0E0E0E", "#0E0E0E", "#FFFFFF", "#0E0E0E", "#0E0E0E", "#FFFFFF", "#0E0E0E", "#0E0E0E", "#FFFFFF"];
+// design cards: punch in on every cut, shake the camera
+const SHOTS = [[6.5, 0.998, 0], [7.498, 0.499, 1], [7.998, 0.499, 2], [8.497, 0.499, 3], [8.996, 0.499, 4], [9.495, 0.499, 5], [9.994, 0.499, 6], [10.494, 0.499, 7], [10.993, 0.499, 8], [11.492, 0.499, 9], [11.991, 0.499, 10]];
+const WALLINK = ["#FFFFFF", "#FFFFFF", "#0A0B14", "#FFFFFF", "#FFFFFF", "#0A0B14", "#FFFFFF", "#FFFFFF", "#0A0B14", "#FFFFFF", "#FFFFFF"];
 SHOTS.forEach(([t, dur, i]) => {
   tl.set('#card' + i, { scale: 1, rotation: 0, y: 0, opacity: 0 }, 0);
   tl.set('#card' + i, { opacity: 1 }, t);
   tl.set('#card' + i, { opacity: 0 }, t + dur);
   const rot = (i % 2 ? 1 : -1) * (i % 3 === 0 ? 2.6 : 1.8);
   tl.fromTo('#card' + i, { scale: 1.14, rotation: rot, y: 26 }, { scale: 1, rotation: 0, y: 0, duration: 0.14, ease: 'power4.out' }, t);
-  // slow push on hold for 1-second shots
-  if (dur > 0.75) tl.fromTo('#card' + i, { scale: 1 }, { scale: 1.045, duration: dur - 0.14, ease: 'none' }, t + 0.14);
-  const sx = (i % 2 ? 1 : -1) * 16, sy = (i % 3 - 1) * 12;
-  tl.fromTo('#cam', { x: sx, y: sy }, { x: 0, y: 0, duration: 0.16, ease: 'power3.out' }, t);
+  if (dur > 0.699) tl.fromTo('#card' + i, { scale: 1 }, { scale: 1.045, duration: dur - 0.14, ease: 'none' }, t + 0.14);
+  tl.fromTo('#cam', { x: (i % 2 ? 1 : -1) * 16, y: (i % 3 - 1) * 12 }, { x: 0, y: 0, duration: 0.16, ease: 'power3.out' }, t);
 });
 SHOTS.forEach(([t, dur, i]) => tl.set('#wall', { color: WALLINK[i] }, t));
-tl.fromTo('#barfill', { width: 0 }, { width: 1080, duration: 6.0, ease: 'none' }, 6.5);
+tl.fromTo('#barfill', { width: 0 }, { width: 1080, duration: 5.99, ease: 'none' }, 6.5);
+
+// end card
 tl.set('#endt', { scale: 1.8, opacity: 1 }, 0);
-tl.fromTo('#endt', { scale: 1.8, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.1, ease: 'power4.out' }, 12.5);
-tl.fromTo('#endt', { scale: 1 }, { scale: 1.07, duration: 1.9, ease: 'none' }, 12.6);
-// camera kick on the build-up beats
-[2.24, 3.24, 4.24, 4.74, 5.24, 5.49, 5.74, 5.99, 6.12].forEach((t, k) => tl.fromTo('#cam', { x: (k % 2 ? 1 : -1) * (6 + k * 1.2), y: (k % 3 - 1) * 5 }, { x: 0, y: 0, duration: 0.12, ease: 'power2.out' }, t));
+tl.fromTo('#endt', { scale: 1.8, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.1, ease: 'power4.out' }, 12.49);
+tl.fromTo('#endt', { scale: 1 }, { scale: 1.07, duration: 1.91, ease: 'none' }, 12.59);
 window.__timelines = window.__timelines || {};
 window.__timelines['main'] = tl;
 tl.seek(0);

@@ -1,31 +1,34 @@
 """Generates studio/index.html: the "Let's make your website stand out" vertical short.
 
-Beat grid: 120 BPM, one beat = 0.5 s. The track has two pulse grids (measured): the build-up pulses at
-file time 0.455 + 0.5k, the drop's pulses at 0.215 + 0.5k. The clip is started 0.215 s in (data-media-start)
-so the post-drop grid sits on t = 0.5k (first drop hit at 6.5 s) and the build-up pulses fall at t = 0.24 + 0.5k.
-Phase A (words, rows, ring) is authored on 0.24 + 0.5k; phase B (design cuts) on 0.5k.
+Pick a look and a track with environment variables:
+    PALETTE=red TRACK=836 python3 gen_website_standout.py
 
-Run:  python3 gen_website_standout.py   (then: npm run check, npx hyperframes snapshot, npm run render)
+Timing is derived from the track's measurements (tracks.json, made by analyze_track.py):
+  * the drop's first hit lands at video time 6.5 s (data-media-start = drop time in the file - 6.5),
+  * design cuts follow the drop's beat period `cut` from 6.5 s on,
+  * the build-up (words, rows, ring) follows the build-up pulses: a0 + period*k.
+Everything is deterministic (no randomness), as HyperFrames requires.
 """
+import json
+import os
 from pathlib import Path
 
-BEAT = 0.5
-DROP = 13 * BEAT            # 6.5 s
-END = 29 * BEAT             # 14.5 s
+HERE = Path(__file__).parent
 W, H = 1080, 1920
+DROP = 6.5
+END = 14.5
 
-import os
-
-# Palette roles: dark (dark background + ink on light), light (second background), accent (highlight,
-# ring, end card), onaccent (ink on the accent). Pick with PALETTE=<name>.
+# ---------- palette ----------
+# roles: dark (dark background and ink on light), light (second background), accent (highlight, ring, end card),
+# onaccent (ink on the accent).
 PALETTES = {
     "original": dict(dark="#0E0E0E", light="#CBEEF6", accent="#FFD21F", onaccent="#0E0E0E"),
     "electric": dict(dark="#0A0B14", light="#EEF1FF", accent="#2F4BFF", onaccent="#FFFFFF"),
-    "orange":   dict(dark="#121212", light="#FFF1E0", accent="#FF5A1F", onaccent="#121212"),
-    "lime":     dict(dark="#0A0A0A", light="#F4F4EE", accent="#C8FF00", onaccent="#0A0A0A"),
-    "pink":     dict(dark="#14052E", light="#F3E8FF", accent="#FF3D9A", onaccent="#14052E"),
-    "red":      dict(dark="#0A0A0A", light="#FFFFFF", accent="#FF2A2A", onaccent="#FFFFFF"),
-    "mint":     dict(dark="#07130F", light="#E9FFF7", accent="#1FE3AC", onaccent="#07130F"),
+    "orange": dict(dark="#121212", light="#FFF1E0", accent="#FF5A1F", onaccent="#121212"),
+    "lime": dict(dark="#0A0A0A", light="#F4F4EE", accent="#C8FF00", onaccent="#0A0A0A"),
+    "pink": dict(dark="#14052E", light="#F3E8FF", accent="#FF3D9A", onaccent="#14052E"),
+    "red": dict(dark="#0A0A0A", light="#FFFFFF", accent="#FF2A2A", onaccent="#FFFFFF"),
+    "mint": dict(dark="#07130F", light="#E9FFF7", accent="#1FE3AC", onaccent="#07130F"),
 }
 _P = PALETTES[os.environ.get("PALETTE", "original")]
 BLACK, CYAN, YELLOW, WHITE = _P["dark"], _P["light"], _P["accent"], "#FFFFFF"
@@ -37,258 +40,213 @@ def _lum(hex_):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-# ink for the faint background wall: light on dark or dark-ish accents, dark on light ones
-def wall_ink(bg):
+def wall_ink(bg):  # faint background wall: light ink on dark or dark-ish backgrounds, dark ink otherwise
     return WHITE if (bg == BLACK or (bg == YELLOW and _lum(YELLOW) < 0.45)) else BLACK
 
-# Optional end-card line under "STAND OUT." (kept empty until the studio name / URL is provided)
-CTA_TEXT = ""
 
-# (source file, crop x, y, w, h inside the source, media start s, duration in beats)
-SRC = {
-    "a": ("design-a.mp4", 0, 395, 720, 490),     # nut-milk site, 720x1280 canvas
-    "b": ("design-b.mp4", 0, 405, 720, 460),     # frappuccino site, 720x1280 canvas
-    "c": ("design-c.mp4", 0, 0, 1280, 960),      # kitchen app, full frame
-    "d": ("design-d.mp4", 24, 172, 672, 378),    # watch site, 720x720 canvas
-}
-SHOTS = [  # (source, media start, beats, background)
-    ("d", 9.70, 2, YELLOW),
-    ("c", 4.00, 1, BLACK),
-    ("a", 2.50, 1, CYAN),
-    ("b", 58.20, 1, YELLOW),
-    ("d", 1.40, 1, BLACK),
-    ("c", 6.90, 1, CYAN),
-    ("a", 4.30, 1, YELLOW),
-    ("b", 60.00, 1, BLACK),
-    ("d", 6.00, 1, CYAN),
-    ("c", 2.00, 1, YELLOW),
-    ("a", 0.20, 1, BLACK),
-]
-assert sum(s[2] for s in SHOTS) == 12
+# ---------- track ----------
+TRACK = json.loads((HERE / "tracks.json").read_text())[os.environ.get("TRACK", "836")]
+P, C, A0, MS = TRACK["period"], TRACK["cut"], TRACK["a0"], TRACK["media_start"]
+
+# Optional end-card line under "STAND OUT." (empty until a studio name / URL is provided)
+CTA_TEXT = os.environ.get("CTA_TEXT", "")
+
+# ---------- design footage ----------
 CARD_W = 1000
+SRC = {  # file, crop x, y, w, h inside the source frame
+    "a": ("design-a.mp4", 0, 395, 720, 490),
+    "b": ("design-b.mp4", 0, 405, 720, 460),
+    "c": ("design-c.mp4", 0, 0, 1280, 960),
+    "d": ("design-d.mp4", 24, 172, 672, 378),
+}
+PROBE = {"a": (720, 1280), "b": (720, 1280), "c": (1280, 960), "d": (720, 720)}
+MOMENTS = [  # source, media start (s): the strongest moments, in cutting order
+    ("d", 9.70), ("c", 4.00), ("a", 2.50), ("b", 58.20), ("d", 1.40), ("c", 6.90), ("a", 4.30),
+    ("b", 60.00), ("d", 6.00), ("c", 2.00), ("a", 0.20), ("b", 61.60), ("c", 8.20), ("a", 1.20),
+]
+BGS = [YELLOW, BLACK, CYAN]
+
+N = int(6.0 / C + 1e-9)               # cut slots between the drop and the end card
+SHOTS = []
+for i in range(N - 1):                # the first shot holds for two slots
+    src, ms = MOMENTS[i % len(MOMENTS)]
+    SHOTS.append((src, ms, 2 if i == 0 else 1, BGS[i % 3]))
+assert sum(s[2] for s in SHOTS) == N
+CUT_END = DROP + N * C                # the end card starts here
+END_DUR = END - CUT_END
 
 
 def f(x):
     return f"{x:.3f}".rstrip("0").rstrip(".")
 
 
-# ---------- build the markup ----------
-parts = []
+# ---------- build-up grid ----------
+m = 0
+while A0 + P * m < 0.35:
+    m += 1
+B0 = A0 + P * m                       # first pulse the words can switch on
+BOUND = [B0 + C * j for j in range(60)]
+WORD_T = [0.0, BOUND[0], BOUND[1], BOUND[2], BOUND[3]]
+R0 = BOUND[3]                          # rows start
+RE = max(b for b in BOUND if b <= 5.3)  # rows end, ring starts
 
-# opening words (hard flips black / cyan)
-WORDS = [
-    # text, start, dur, bg, ink, size
-    ("LET’S", 0.0, 0.74, BLACK, WHITE, 270),
-    ("MAKE", 0.74, 0.5, CYAN, BLACK, 285),
-    ("YOUR", 1.24, 0.5, BLACK, WHITE, 285),
-    ("WEBSITE", 1.74, 0.5, CYAN, BLACK, 215),
-]
-for i, (t, s, d, bg, ink, size) in enumerate(WORDS):
-    inner = t
-    if t == "STAND OUT":
-        inner = 'STAND <span class="yo">O</span>UT'
+
+def spaced(times, gap=0.14):
+    out = []
+    for t_ in sorted(times):
+        if not out or t_ - out[-1] >= gap:
+            out.append(t_)
+    return out
+
+
+RING_PULSES = spaced([b for b in BOUND if RE <= b < 6.1] + [6.12])
+FLASHES = spaced([b for b in BOUND if R0 <= b <= RE] + RING_PULSES[1:])
+
+# ---------- markup ----------
+parts = []
+WORDS = [("LET’S", BLACK, WHITE, 270), ("MAKE", CYAN, BLACK, 285), ("YOUR", BLACK, WHITE, 285), ("WEBSITE", CYAN, BLACK, 215)]
+for i, (t, bg, ink, size) in enumerate(WORDS):
+    s0, s1 = WORD_T[i], WORD_T[i + 1]
     bar = '<i class="hl"></i>' if t == "WEBSITE" else ""
     parts.append(
-        f'<div class="clip word" id="w{i}" data-start="{f(s)}" data-duration="{f(d)}" '
-        f'data-track-index="1"><span class="wt" style="font-size:{size}px;color:{ink}">{bar}<b class="tx">{inner}</b></span></div>'
+        f'<div class="clip word" id="w{i}" data-start="{f(s0)}" data-duration="{f(s1 - s0)}" data-track-index="1">'
+        f'<span class="wt" style="font-size:{size}px;color:{ink}">{bar}<b class="tx">{t}</b></span></div>'
     )
 
-# stacked rows (2.0 -> 5.5)
 ROW_H = 112
-NROWS = 17
 CENTER = 8
-rows_html = []
 order = [0]
 for k in range(1, 9):
     order += [-k, k]
-for j, off in enumerate(order):
+rows_html = []
+for off in order:
     i = CENTER + off
     top = 960 - ROW_H // 2 + off * ROW_H
-    start = 2.24 + 0.125 * (abs(off) if off else 0)
+    start = R0 + 0.125 * abs(off)
     cls = "row center" if off == 0 else "row"
     txt = 'STAND <span class="yo">O</span>UT' if off == 0 else "STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;&nbsp;STAND OUT"
     rows_html.append(
-        f'<div class="clip {cls}" id="r{i}" data-start="{f(start)}" data-duration="{f(5.24 - start)}" '
-        f'data-track-index="2" style="top:{top}px"><span class="rt">{txt}</span></div>'
+        f'<div class="clip {cls}" id="r{i}" data-start="{f(start)}" data-duration="{f(RE - start)}" data-track-index="2" '
+        f'style="top:{top}px"><span class="rt">{txt}</span></div>'
     )
 parts.append('<div id="rows">' + "".join(rows_html) + "</div>")
+parts.append(f'<div class="clip" id="ringwrap" data-start="{f(RE)}" data-duration="{f(DROP - RE)}" data-track-index="3"><i id="ring"></i></div>')
 
-# ring zoom (5.5 -> 6.5)
-parts.append(
-    f'<div class="clip" id="ringwrap" data-start="5.24" data-duration="1.26" data-track-index="3"><i id="ring"></i></div>'
+wall_rows = "".join(
+    f'<div class="wr" id="wr{i}" style="top:{i * 170 - 60}px"><span>' + "STAND OUT&nbsp;&nbsp;" * 5 + "</span></div>" for i in range(12)
 )
+parts.append(f'<div class="clip" id="wall" data-start="{f(DROP)}" data-duration="{f(N * C)}" data-track-index="2" aria-hidden="true">{wall_rows}</div>')
 
-# wall (6.5 -> 14.0)
-wall_rows = []
-WALL_ROWS = 12
-for i in range(WALL_ROWS):
-    wall_rows.append(
-        f'<div class="wr" id="wr{i}" style="top:{i * 170 - 60}px"><span>STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT&nbsp;&nbsp;STAND OUT</span></div>'
-    )
-parts.append(
-    f'<div class="clip" id="wall" data-start="{f(DROP)}" data-duration="{f(6.0)}" data-track-index="2" aria-hidden="true">'
-    + "".join(wall_rows)
-    + "</div>"
-)
-
-# shots
 t = DROP
 shot_meta = []
-for n, (src, ms, beats, bg) in enumerate(SHOTS):
+for n_, (src, ms, beats, bg) in enumerate(SHOTS):
     fn, cx, cy, cw, ch = SRC[src]
-    dur = beats * BEAT
+    dur = beats * C
     scale = CARD_W / cw
-    card_h = round(ch * scale)
-    # the full source video is positioned so only the crop shows
-    src_w = None  # filled by CSS via natural size: set explicit px sizes from probe below
-    shot_meta.append((n, src, ms, t, dur, bg, card_h, scale, cx, cy))
+    shot_meta.append((n_, src, ms, t, dur, bg, round(ch * scale), scale, cx, cy))
     t += dur
-
-PROBE = {"a": (720, 1280), "b": (720, 1280), "c": (1280, 960), "d": (720, 720)}
-for n, src, ms, t0, dur, bg, card_h, scale, cx, cy in shot_meta:
+for n_, src, ms, t0, dur, bg, card_h, scale, cx, cy in shot_meta:
     fn = SRC[src][0]
     sw, sh = PROBE[src]
-    vw, vh = round(sw * scale), round(sh * scale)
     parts.append(
-        f'<div class="card" id="card{n}" '
-        f'style="width:{CARD_W}px;height:{card_h}px;left:{(W - CARD_W) // 2}px;top:{900 - card_h // 2}px;opacity:0">'
-        f'<video id="v{n}" src="assets/footage/{fn}" data-start="{f(t0)}" data-duration="{f(dur)}" data-media-start="{f(ms)}" '
-        f'muted playsinline style="width:{vw}px;height:{vh}px;left:{-round(cx * scale)}px;top:{-round(cy * scale)}px"></video></div>'
+        f'<div class="card" id="card{n_}" style="width:{CARD_W}px;height:{card_h}px;left:{(W - CARD_W) // 2}px;top:{900 - card_h // 2}px;opacity:0">'
+        f'<video id="v{n_}" src="assets/footage/{fn}" data-start="{f(t0)}" data-duration="{f(dur)}" data-media-start="{f(ms)}" muted playsinline '
+        f'style="width:{round(sw * scale)}px;height:{round(sh * scale)}px;left:{-round(cx * scale)}px;top:{-round(cy * scale)}px"></video></div>'
     )
-
-# progress bar under the card (beat ticker)
+parts.append(f'<div class="clip" id="bar" data-start="{f(DROP)}" data-duration="{f(N * C)}" data-track-index="5"><i id="barfill"></i></div>')
 parts.append(
-    f'<div class="clip" id="bar" data-start="{f(DROP)}" data-duration="{f(6.0)}" data-track-index="5"><i id="barfill"></i></div>'
+    f'<div class="clip" id="end" data-start="{f(CUT_END)}" data-duration="{f(END_DUR)}" data-track-index="6">'
+    '<span id="endt"><b>STAND</b><b>OUT.</b></span>' + (f'<span id="endc">{CTA_TEXT}</span>' if CTA_TEXT else "") + "</div>"
 )
 
-# end slam
-parts.append(
-    f'<div class="clip" id="end" data-start="12.5" data-duration="2" data-track-index="6">'
-    f'<span id="endt"><b>STAND</b><b>OUT.</b></span>' + (f'<span id="endc">{CTA_TEXT}</span>' if CTA_TEXT else "") + "</div>"
-)
-
-# ---------- timeline script ----------
-js = []
-js.append("const tl = gsap.timeline({ paused: true });")
-js.append("const $ = (s) => document.querySelector(s);")
-js.append("tl.set('#cam', { x: 0, y: 0 }, 0);")
-js.append("tl.set('#flash', { opacity: 0 }, 0);")
-js.append("tl.set('#ring', { scale: 1 }, 0);")
-# background flips
-bg_events = [(0.0, BLACK), (0.74, CYAN), (1.24, BLACK), (1.74, CYAN), (2.24, BLACK)]
-# beat flips 2.0 -> 5.5 : every beat, accelerate (half-beat) from 4.5, eighth from 5.0
-t = 2.24
+# ---------- timeline ----------
+bg_events = [(0.0, BLACK), (WORD_T[1], CYAN), (WORD_T[2], BLACK), (WORD_T[3], CYAN), (WORD_T[4], BLACK)]
+t = R0
 cur = 0
-cols = [BLACK, CYAN]
-while t < 5.24 - 1e-6:
-    bg_events.append((t, cols[cur % 2]))
+while t < RE - 1e-6:
+    bg_events.append((t, [BLACK, CYAN][cur % 2]))
     cur += 1
-    t += 0.5 if t < 4.24 else 0.25
-bg_events.append((5.24, BLACK))
+    t += C if t < 4.2 else C / 2
+bg_events.append((RE, BLACK))
 bg_events.append((DROP, YELLOW))
 for _, _, _, t0, _, bg, *_ in shot_meta[1:]:
     bg_events.append((t0, bg))
-bg_events.append((12.5, YELLOW))
-js.append("const BG = " + str([(round(a, 4), b) for a, b in bg_events]).replace("(", "[").replace(")", "]").replace("'", '"') + ";")
-js.append("BG.forEach(([t, c]) => tl.set('#bg', { backgroundColor: c }, t));")
+bg_events.append((CUT_END, YELLOW))
+bg_json = json.dumps([[round(a, 4), b] for a, b in bg_events])
+shots_json = json.dumps([[round(t0, 3), round(dur, 3), n_] for n_, src, ms, t0, dur, bg, *_ in shot_meta])
+wallink_json = json.dumps([wall_ink(bg) for n_, src, ms, t0, dur, bg, *_ in shot_meta])
+kicks = spaced([round(x, 3) for x in FLASHES + [b for b in BOUND if R0 <= b <= RE]])
+heavy = [round(shot_meta[i][3], 3) for i in (3, 7) if i < len(shot_meta)]
 
-# row ink follows the background (black bg -> white ink, cyan bg -> black ink)
-js.append("""
-const ink = (c) => (c === '%s' ? '%s' : '%s');
-BG.filter(([t]) => t >= 2.24 && t < 5.24).forEach(([t, c]) => tl.set('#rows', { color: ink(c) }, t));
-""" % (CYAN, BLACK, WHITE))
+js = f"""
+const tl = gsap.timeline({{ paused: true }});
+tl.set('#cam', {{ x: 0, y: 0 }}, 0);
+tl.set('#flash', {{ opacity: 0 }}, 0);
+tl.set('#ring', {{ scale: 1 }}, 0);
+const BG = {bg_json};
+BG.forEach(([t, c]) => tl.set('#bg', {{ backgroundColor: c }}, t));
+const ink = (c) => (c === '{CYAN}' ? '{BLACK}' : '{WHITE}');
+BG.filter(([t]) => t >= {f(R0)} && t < {f(RE)}).forEach(([t, c]) => tl.set('#rows', {{ color: ink(c) }}, t));
 
-# words: slam in
-js.append(
-    """
-const slam = (sel, t, from = 1.45) => tl.fromTo(sel, { scale: from, opacity: t === 0 ? 1 : 0 }, { scale: 1, opacity: 1, duration: 0.09, ease: 'power4.out' }, t);
-[[ '#w0', 0.0 ], [ '#w1', 0.74 ], [ '#w2', 1.24 ], [ '#w3', 1.74 ]].forEach(([s, t]) => slam(s, t));
-tl.fromTo('#w0', { scale: 1.08 }, { scale: 1, duration: 0.1, ease: 'power3.out' }, 0.24);
-tl.fromTo('.hl', { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: 'power3.out' }, 1.82);
-"""
-)
+// opening words
+const slam = (sel, t, from = 1.45) => tl.fromTo(sel, {{ scale: from, opacity: t === 0 ? 1 : 0 }}, {{ scale: 1, opacity: 1, duration: 0.09, ease: 'power4.out' }}, t);
+[['#w0', {f(WORD_T[0])}], ['#w1', {f(WORD_T[1])}], ['#w2', {f(WORD_T[2])}], ['#w3', {f(WORD_T[3])}]].forEach(([s, t]) => slam(s, t));
+tl.fromTo('#w0', {{ scale: 1.08 }}, {{ scale: 1, duration: 0.1, ease: 'power3.out' }}, {f(WORD_T[1] / 3)});
+tl.fromTo('.hl', {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.16, ease: 'power3.out' }}, {f(WORD_T[3] + 0.08)});
 
-# rows: alternate sliding, rows slam in
-js.append(
-    """
-document.querySelectorAll('#rows .row').forEach((el) => {
-  const id = Number(el.id.slice(1));
-  const off = id - 8;
+// rows: alternate sliding, creeping zoom
+document.querySelectorAll('#rows .row').forEach((el) => {{
+  const off = Number(el.id.slice(1)) - 8;
   const t0 = parseFloat(el.dataset.start);
-  tl.fromTo(el, { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.08, ease: 'power3.out' }, t0);
-  if (off !== 0) tl.fromTo(el, { x: off % 2 ? -60 : 60 }, { x: off % 2 ? 520 : -520, duration: 5.24 - t0, ease: 'none' }, t0);
-});
-// whole stack creeps in and shakes harder as the drop approaches
-tl.fromTo('#rows', { scale: 1 }, { scale: 1.12, duration: 3.0, ease: 'power2.in' }, 2.24);
-"""
-)
+  tl.fromTo(el, {{ scale: 1.3, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.08, ease: 'power3.out' }}, t0);
+  if (off !== 0) tl.fromTo(el, {{ x: off % 2 ? -60 : 60 }}, {{ x: off % 2 ? 520 : -520, duration: {f(RE)} - t0, ease: 'none' }}, t0);
+}});
+tl.fromTo('#rows', {{ scale: 1 }}, {{ scale: 1.12, duration: {f(RE - R0)}, ease: 'power2.in' }}, {f(R0)});
 
-# ring pulse and zoom
-js.append(
-    """
-tl.set('#ring', { scale: 1 }, 5.24);
-[5.24, 5.74, 5.99, 6.12].forEach((t, i) => {
-  tl.fromTo('#ring', { scale: 1.5 + i * 0.1 }, { scale: 1, duration: 0.11, ease: 'power3.out' }, t);
-});
-tl.fromTo('#ring', { scale: 1 }, { scale: 16, duration: 0.26, ease: 'power3.in' }, 6.24);
-"""
-)
+// ring pulses, then the zoom into the drop
+{json.dumps([round(x, 3) for x in RING_PULSES])}.forEach((t, i) => tl.fromTo('#ring', {{ scale: 1.5 + i * 0.1 }}, {{ scale: 1, duration: 0.11, ease: 'power3.out' }}, t));
+tl.fromTo('#ring', {{ scale: 1 }}, {{ scale: 16, duration: 0.26, ease: 'power3.in' }}, 6.24);
 
-# flashes
-js.append(
-    """
-const flash = (t, a = 0.85, d = 0.08) => tl.fromTo('#flash', { opacity: a }, { opacity: 0, duration: d, ease: 'power2.out' }, t);
-[2.24, 3.24, 4.24, 4.74, 5.24, 5.74, 6.12].forEach((t) => flash(t, 0.28, 0.07));
-flash(6.5, 0.95, 0.12);
-[8.5, 10.5].forEach((t) => flash(t, 0.55, 0.08));
-flash(12.5, 0.9, 0.12);
-"""
-)
+// flashes and camera kicks
+const flash = (t, a = 0.85, d = 0.08) => tl.fromTo('#flash', {{ opacity: a }}, {{ opacity: 0, duration: d, ease: 'power2.out' }}, t);
+{json.dumps([round(x, 3) for x in FLASHES])}.forEach((t) => flash(t, 0.28, 0.07));
+flash({DROP}, 0.95, 0.12);
+{json.dumps(heavy)}.forEach((t) => flash(t, 0.5, 0.08));
+flash({f(CUT_END)}, 0.9, 0.12);
+{json.dumps(kicks)}.forEach((t, k) => tl.fromTo('#cam', {{ x: (k % 2 ? 1 : -1) * (6 + (k % 8) * 1.2), y: (k % 3 - 1) * 5 }}, {{ x: 0, y: 0, duration: 0.12, ease: 'power2.out' }}, t));
 
-# wall scroll
-js.append(
-    """
-document.querySelectorAll('#wall .wr').forEach((el, i) => {
-  tl.fromTo(el, { x: i % 2 ? -900 : 0 }, { x: i % 2 ? 0 : -900, duration: 6.0, ease: 'none' }, 6.5);
-});
-"""
-)
+// wall
+document.querySelectorAll('#wall .wr').forEach((el, i) => {{
+  tl.fromTo(el, {{ x: i % 2 ? -900 : 0 }}, {{ x: i % 2 ? 0 : -900, duration: {f(N * C)}, ease: 'none' }}, {DROP});
+}});
 
-# cards: punch in on every cut and shake the camera
-js.append(
-    """
-const SHOTS = %s;
-const WALLINK = %s;
-SHOTS.forEach(([t, dur, i]) => {
-  tl.set('#card' + i, { scale: 1, rotation: 0, y: 0, opacity: 0 }, 0);
-  tl.set('#card' + i, { opacity: 1 }, t);
-  tl.set('#card' + i, { opacity: 0 }, t + dur);
-  const rot = (i %% 2 ? 1 : -1) * (i %% 3 === 0 ? 2.6 : 1.8);
-  tl.fromTo('#card' + i, { scale: 1.14, rotation: rot, y: 26 }, { scale: 1, rotation: 0, y: 0, duration: 0.14, ease: 'power4.out' }, t);
-  // slow push on hold for 1-second shots
-  if (dur > 0.75) tl.fromTo('#card' + i, { scale: 1 }, { scale: 1.045, duration: dur - 0.14, ease: 'none' }, t + 0.14);
-  const sx = (i %% 2 ? 1 : -1) * 16, sy = (i %% 3 - 1) * 12;
-  tl.fromTo('#cam', { x: sx, y: sy }, { x: 0, y: 0, duration: 0.16, ease: 'power3.out' }, t);
-});
-SHOTS.forEach(([t, dur, i]) => tl.set('#wall', { color: WALLINK[i] }, t));
-tl.fromTo('#barfill', { width: 0 }, { width: 1080, duration: 6.0, ease: 'none' }, 6.5);
-tl.set('#endt', { scale: 1.8, opacity: 1 }, 0);
-tl.fromTo('#endt', { scale: 1.8, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.1, ease: 'power4.out' }, 12.5);
-tl.fromTo('#endt', { scale: 1 }, { scale: 1.07, duration: 1.9, ease: 'none' }, 12.6);
-// camera kick on the build-up beats
-[2.24, 3.24, 4.24, 4.74, 5.24, 5.49, 5.74, 5.99, 6.12].forEach((t, k) => tl.fromTo('#cam', { x: (k %% 2 ? 1 : -1) * (6 + k * 1.2), y: (k %% 3 - 1) * 5 }, { x: 0, y: 0, duration: 0.12, ease: 'power2.out' }, t));
-window.__timelines = window.__timelines || {};
+// design cards: punch in on every cut, shake the camera
+const SHOTS = {shots_json};
+const WALLINK = {wallink_json};
+SHOTS.forEach(([t, dur, i]) => {{
+  tl.set('#card' + i, {{ scale: 1, rotation: 0, y: 0, opacity: 0 }}, 0);
+  tl.set('#card' + i, {{ opacity: 1 }}, t);
+  tl.set('#card' + i, {{ opacity: 0 }}, t + dur);
+  const rot = (i % 2 ? 1 : -1) * (i % 3 === 0 ? 2.6 : 1.8);
+  tl.fromTo('#card' + i, {{ scale: 1.14, rotation: rot, y: 26 }}, {{ scale: 1, rotation: 0, y: 0, duration: 0.14, ease: 'power4.out' }}, t);
+  if (dur > {f(1.4 * C)}) tl.fromTo('#card' + i, {{ scale: 1 }}, {{ scale: 1.045, duration: dur - 0.14, ease: 'none' }}, t + 0.14);
+  tl.fromTo('#cam', {{ x: (i % 2 ? 1 : -1) * 16, y: (i % 3 - 1) * 12 }}, {{ x: 0, y: 0, duration: 0.16, ease: 'power3.out' }}, t);
+}});
+SHOTS.forEach(([t, dur, i]) => tl.set('#wall', {{ color: WALLINK[i] }}, t));
+tl.fromTo('#barfill', {{ width: 0 }}, {{ width: 1080, duration: {f(N * C)}, ease: 'none' }}, {DROP});
+
+// end card
+tl.set('#endt', {{ scale: 1.8, opacity: 1 }}, 0);
+tl.fromTo('#endt', {{ scale: 1.8, opacity: 1 }}, {{ scale: 1, opacity: 1, duration: 0.1, ease: 'power4.out' }}, {f(CUT_END)});
+tl.fromTo('#endt', {{ scale: 1 }}, {{ scale: 1.07, duration: {f(END_DUR - 0.1)}, ease: 'none' }}, {f(CUT_END + 0.1)});
+window.__timelines = window.__timelines || {{}};
 window.__timelines['main'] = tl;
 tl.seek(0);
-""" % (str([[round(t0, 3), round(dur, 3), n] for n, src, ms, t0, dur, bg, *_ in shot_meta]),
-   str([wall_ink(bg) for n, src, ms, t0, dur, bg, *_ in shot_meta]).replace("'", '"'))
-)
+"""
 
 cta_css = ""
 if CTA_TEXT:
-    cta_css = """
-      #endc { position: absolute; left: 0; width: 1080px; top: 1180px; text-align: center; font: 600 44px 'Inter', sans-serif; color: %s; letter-spacing: .04em; }
-    """ % BLACK
+    cta_css = f"      #endc {{ position: absolute; left: 0; width: {W}px; top: 1180px; text-align: center; font: 600 44px 'Inter', sans-serif; color: {ON_ACCENT}; letter-spacing: .04em; }}\n"
 
 html = f"""<!doctype html>
 <html lang="en">
@@ -327,12 +285,12 @@ html = f"""<!doctype html>
       #flash {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; background: #fff; opacity: 0; pointer-events: none; z-index: 50; }}
       #end {{ background: var(--yellow); display: flex; align-items: center; justify-content: center; }}
       #endt {{ display: block; font-size: 250px; line-height: 0.9; color: {ON_ACCENT}; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }}
-      #endt b {{ display: block; font-weight: inherit; }}{cta_css}
-    </style>
+      #endt b {{ display: block; font-weight: inherit; }}
+{cta_css}    </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{f(END)}" data-width="{W}" data-height="{H}">
-      <audio id="music" src="assets/audio/track.mp3" data-start="0" data-duration="{f(END)}" data-media-start="0.215" data-volume="1" data-timeline-role="music" data-track-index="9"></audio>
+      <audio id="music" src="{TRACK['file']}" data-start="0" data-duration="{f(END)}" data-media-start="{f(MS)}" data-volume="1" data-fade-out="1" data-timeline-role="music" data-track-index="9"></audio>
       <div id="bg"></div>
       <div id="cam">
         {chr(10).join(parts)}
@@ -340,10 +298,10 @@ html = f"""<!doctype html>
       <div id="flash"></div>
     </div>
     <script>
-{chr(10).join(js)}
+{js}
     </script>
   </body>
 </html>
 """
-Path(__file__).with_name("index.html").write_text(html)
-print("wrote index.html;", len(shot_meta), "shots, drop at", DROP, "s, end", END, "s")
+(HERE / "index.html").write_text(html)
+print(f"wrote index.html | track {TRACK['id']} {TRACK['title']} ({TRACK['bpm']} BPM, cut {C:.3f}s, {N} slots, {len(SHOTS)} shots) | palette {os.environ.get('PALETTE', 'original')} | words to {WORD_T[4]:.2f}s, rows {R0:.2f}-{RE:.2f}s, end card {CUT_END:.2f}s")

@@ -84,7 +84,7 @@ Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTu
 
 - 2026-10-24: website-standout generalized: `PALETTE` (7 presets) and `TRACK` (per-track measurements in `studio/tracks.json`, produced by `studio/analyze_track.py`: drop hit, beat period, build-up pulse offset). `studio/render_matrix.sh "red electric" "836 412 445 190"` renders every combination. Verified on all 8 renders that the drop's bass hit lands within 30 ms of 6.5 s. Tempo-dependent choices: cut period = beat period, or two beats when faster than ~140 BPM (OVO at 174 BPM cuts every 0.69 s); number of design shots and the end-card start follow from it.
 
-- 2026-10-24 (later still): three more YouTube Shorts and seven Pinterest videos added (25 -> 32 references). The seven Pinterest pieces are all voiceover-led vertical pieces, each its own new style (7 new styles, total 28); new niches: motivation-and-mindset, ai-and-automation, e-commerce-and-retail. Observation: voiceover-driven vertical pieces are now the bulk of the library, so the style choice for a user's script will often be decided by the transcript's tone (opinion hot take, product explainer, motivation quote, agency promo).
+- 2026-10-24 (later still): three more YouTube Shorts and seven Pinterest videos added (25 -> 32 references). The seven Pinterest pieces are all voiceover-led vertical pieces, each its own new style (7 new styles, total 27); new niches: motivation-and-mindset, ai-and-automation, e-commerce-and-retail. Observation: voiceover-driven vertical pieces are now the bulk of the library, so the style choice for a user's script will often be decided by the transcript's tone (opinion hot take, product explainer, motivation quote, agency promo).
 
 ## Status
 

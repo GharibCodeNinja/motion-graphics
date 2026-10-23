@@ -46,6 +46,10 @@ video-styles/
 
 Pacing, motion language, typography/captions, color/look, audio, graphics, footage types, best/worst content fit, required assets (as prompt templates), and HyperFrames implementation notes. Frontmatter holds the tags used by `index.json`.
 
+## Decision (2026-10-23): Gemini removed from the default flow
+
+Gemini's analysis needed manual correction and missed or over-claimed on easing and audio, so ingestion no longer uses it. Claude analyzes the video itself from `scripts/contact_sheets.py` output: a 1 fps overview plus frame sheets whose frames are spaced by motion (dense where things move, up to about 15 fps; sparse where static). On the first real reference this recovered detail Gemini missed (scattered-letter assembly, slat reveal, mosaic shatter, L-brackets vs arrows). Cost trade-off: about 7 images per reference go through Claude instead of a free Gemini call. `scripts/analyze_video.py`, the prompt, schema and model chain remain in the repo, opt-in via `ingest.py --gemini`.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).
@@ -88,7 +92,7 @@ The daily request limit may still be the constraint (one reference = one request
 ### Phase 1: Ingestion pipeline (core)
 1. `download.py`: fetch a link with yt-dlp, or accept a local file.
 2. `measure.py`: cut timestamps, shot lengths, dominant colors, audio BPM, transcript. These are ground truth.
-3. `analyze_video.py`: upload to the Files API, run the prompt with the JSON schema, temperature 0-0.3, default media resolution; custom fps (5-10) for fast-cut videos; retry/backoff on rate limits; cache output in `raw/<ref-id>/gemini.json`.
+3. (Superseded, now opt-in) `analyze_video.py`: upload to the Files API, run the prompt with the JSON schema, temperature 0-0.3, default media resolution; custom fps (5-10) for fast-cut videos; retry/backoff on rate limits; cache output in `raw/<ref-id>/gemini.json`.
 4. `keyframes.py`: one frame per cut plus a few mid-shot frames.
 5. Claude reconciles Gemini against measurements (measurements win), views keyframes, and writes the style card.
 6. Success test: run 1 reference and check the style card is detailed enough to reproduce.

@@ -6,7 +6,8 @@ A library of video editing styles distilled from reference videos, used by Claud
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-export GEMINI_API_KEY=...        # from https://aistudio.google.com
+# Optional, only for `ingest.py --gemini`:
+# export GEMINI_API_KEY=...   # from https://aistudio.google.com
 ```
 
 Also needs `ffmpeg` on the PATH.
@@ -16,5 +17,7 @@ Also needs `ffmpeg` on the PATH.
 ```
 .venv/bin/python scripts/ingest.py <url-or-file>
 ```
+
+This downloads the video, measures it (cuts, colors, audio events), and builds frame sheets for Claude to view. Gemini analysis is off by default (`--gemini` to enable).
 
 Or run `/add-style <url-or-file>` in Claude Code from this folder; it runs the pipeline and then writes the style card and files it into `styles/`.

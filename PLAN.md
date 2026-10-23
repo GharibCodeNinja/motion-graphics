@@ -1,0 +1,117 @@
+# Video Style Library: Project Plan
+
+## Goal
+
+An autonomous workflow where Claude edits videos or creates motion-graphic videos in HyperFrames by choosing from a library of reference videos clustered into styles. The user drops in references they like; Claude recommends a style based on the content, topic, and the user's answers to a few questions.
+
+## Two flows
+
+1. **Edit an existing video.** Claude probes the footage, asks a few questions, recommends 2-3 styles from the library, and after confirmation builds the edit in HyperFrames.
+2. **Create from scratch.** Claude asks questions, picks a style, outputs the images/footage needed as descriptive prompts, then builds the video once assets exist.
+
+## Core design decision
+
+Do not show Claude raw videos at request time. Distill each reference **once, at ingestion,** into a structured **style card** plus a reusable **HyperFrames template**. Selection then reads short text cards (fast, cheap, consistent). Gemini watches the video once; Claude does everything else.
+
+## Architecture
+
+```
+video-styles/
+  PLAN.md
+  prompts/analyze_video.md          # detailed Gemini prompt (done)
+  schemas/video_analysis.schema.json  # Gemini structured-output schema (done)
+  scripts/
+    ingest.py            # orchestrates the ingestion pipeline
+    download.py          # yt-dlp wrapper
+    measure.py           # ffmpeg / PySceneDetect / audio measurements
+    analyze_video.py     # Gemini call (model name from config; cached)
+    keyframes.py         # extract keyframes per cut
+    build_index.py       # regenerate index.json from style cards
+  config.json            # model name, fps rules, paths
+  inbox/                 # drop reference files / links.txt here
+  raw/<ref-id>/          # video, measurements.json, gemini.json, keyframes
+  styles/
+    index.json           # id, name, tags, best_for, mood, pace, aspect, energy
+    <style-id>/
+      style.md           # the style card (human + Claude readable)
+      thumbs/            # 6-10 keyframes
+      template/          # HyperFrames composition skeleton
+      refs.txt           # reference ids / original links
+  .claude/skills/
+    add-style/SKILL.md   # /add-style <url|file>
+    video/SKILL.md       # /video: intake, selection, build
+```
+
+## Style card (`style.md`) contents
+
+Pacing, motion language, typography/captions, color/look, audio, graphics, footage types, best/worst content fit, required assets (as prompt templates), and HyperFrames implementation notes. Frontmatter holds the tags used by `index.json`.
+
+## Status
+
+- Phase 0: done except HyperFrames check, `GEMINI_API_KEY`, and a reference video (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).
+- Phase 1: scripts written. download, measure, keyframes tested on synthetic clips; the Gemini call is built but not yet run against the real API.
+- Phases 2-5: not started.
+
+## Phases
+
+### Phase 0: Prerequisites (small)
+- Confirm HyperFrames is installed and renders a trivial composition.
+- Install `ffmpeg`, `yt-dlp`, `scenedetect`, `google-genai`.
+- Set `GEMINI_API_KEY` in the environment (never stored in the repo).
+- Choose the Gemini model from the pricing page; put it in `config.json`.
+
+### Phase 1: Ingestion pipeline (core)
+1. `download.py`: fetch a link with yt-dlp, or accept a local file.
+2. `measure.py`: cut timestamps, shot lengths, dominant colors, audio BPM, transcript. These are ground truth.
+3. `analyze_video.py`: upload to the Files API, run the prompt with the JSON schema, temperature 0-0.3, default media resolution; custom fps (5-10) for fast-cut videos; retry/backoff on rate limits; cache output in `raw/<ref-id>/gemini.json`.
+4. `keyframes.py`: one frame per cut plus a few mid-shot frames.
+5. Claude reconciles Gemini against measurements (measurements win), views keyframes, and writes the style card.
+6. Success test: run 1 reference and check the style card is detailed enough to reproduce.
+
+### Phase 2: Clustering and the library
+- On each new card, Claude compares against `index.json`: merge into an existing style (add the reference, refine the card) or create a new one; the user can override.
+- Seed with 10-20 references covering distinct styles.
+- `build_index.py` regenerates `index.json` from the cards.
+
+### Phase 3: HyperFrames templates
+- For each style, build a parametrized composition (text slots, asset slots, timing from pacing, easing from the card).
+- First style is built by hand with Claude to establish the pattern; later styles reuse shared components (caption engine, transition set, color tokens).
+- Validate by re-creating a short clip close to the reference and comparing side by side.
+
+### Phase 4: `/video` skill
+- **Intake:** probe footage (duration, transcript, topic) or ask about topic, audience, length, platform, tone, text density.
+- **Select:** rank top 2-3 styles from `index.json` with reasons and thumbnails; the user confirms.
+- **Edit flow:** cut plan from the style's pacing, then build from the template.
+- **From-scratch flow:** list required assets as descriptive prompts from the style's asset needs; generate or accept them; build.
+- **Output:** render, review a preview, iterate.
+
+### Phase 5: `/add-style` skill and autonomy
+- `/add-style <url|file>` runs the whole ingestion.
+- Optional batch mode: process everything in `inbox/` (including a `links.txt`).
+- Optional later: Gemini analysis of the user's own footage in the edit flow; a second verification pass (deliberately deferred).
+
+## Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Gemini hallucinates details or timings | Require timestamps; allow "unclear"; ffmpeg measurements override; Claude spot-checks keyframes |
+| Easing/motion only approximated | Template + side-by-side check; tune parameters per style |
+| Free-tier quotas or model changes | Model name in config; cache every result; backoff/retry; paid fallback costs cents |
+| Privacy of free-tier data | Use only public references through the free tier; verify the terms before sending the user's own footage |
+| TikTok/IG/Pinterest download fragility and ToS | Prefer local files; yt-dlp best-effort; copy editing style only, never footage or music |
+| Subjective style choice | Always show the top picks for confirmation |
+| Style drift as the library grows | Index regenerated from cards; periodic re-cluster review |
+
+## Open questions
+
+1. HyperFrames installed? Which version/source?
+2. Library location: `~/personal/video-styles` (assumed).
+3. Seed reference videos or links to start with.
+4. Target platforms and aspect ratios (9:16 only, or also 16:9/1:1)?
+5. Image generation for the from-scratch flow: which tool should produce the assets?
+
+## Definition of done (v1)
+
+- `/add-style` turns a link or file into a style card, thumbs, and template.
+- At least 5 distinct styles in the library.
+- `/video` handles both flows end to end and renders a video using a recommended style.

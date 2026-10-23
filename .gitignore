@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Reference videos and per-video analysis are local working data
+raw/*
+!raw/.gitkeep
+inbox/*
+!inbox/.gitkeep
+
+# Rendered output
+out/

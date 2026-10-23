@@ -1,0 +1,234 @@
+{
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "object",
+      "properties": {
+        "duration_s": { "type": "number" },
+        "aspect_ratio": { "type": "string" },
+        "content_type": { "type": "string" },
+        "apparent_platform": { "type": "string" },
+        "style_summary": { "type": "string" }
+      },
+      "required": ["duration_s", "aspect_ratio", "content_type", "style_summary"]
+    },
+    "structure": {
+      "type": "object",
+      "properties": {
+        "hook": {
+          "type": "object",
+          "properties": {
+            "time_range": { "type": "string" },
+            "description": { "type": "string" },
+            "attention_technique": { "type": "string" }
+          },
+          "required": ["time_range", "description"]
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time_range": { "type": "string" },
+              "purpose": { "type": "string" },
+              "description": { "type": "string" }
+            },
+            "required": ["time_range", "description"]
+          }
+        },
+        "ending": { "type": "string" },
+        "loops": { "type": "boolean" }
+      },
+      "required": ["hook", "beats"]
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "cuts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "t": { "type": "string" },
+              "note": { "type": "string" }
+            },
+            "required": ["t"]
+          }
+        },
+        "avg_shot_length_s": { "type": "number" },
+        "min_shot_length_s": { "type": "number" },
+        "max_shot_length_s": { "type": "number" },
+        "pacing_curve": { "type": "string" },
+        "cut_sync": { "type": "string", "enum": ["beat", "speech", "sound_effect", "none", "mixed", "unclear"] },
+        "cut_sync_notes": { "type": "string" }
+      },
+      "required": ["cuts", "avg_shot_length_s", "pacing_curve", "cut_sync"]
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": { "type": "string" },
+          "type": { "type": "string" },
+          "duration_s": { "type": "number" },
+          "easing": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "required": ["t", "type"]
+      }
+    },
+    "camera_framing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": { "type": "string" },
+          "kind": { "type": "string" },
+          "scale_from": { "type": "number" },
+          "scale_to": { "type": "number" },
+          "duration_s": { "type": "number" },
+          "easing": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "required": ["t", "kind"]
+      }
+    },
+    "text_styles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string" },
+          "example_times": { "type": "array", "items": { "type": "string" } },
+          "font_look": { "type": "string" },
+          "weight": { "type": "string" },
+          "case": { "type": "string" },
+          "size_rel_frame_height": { "type": "number" },
+          "color": { "type": "string" },
+          "outline_shadow_box": { "type": "string" },
+          "position": { "type": "string" },
+          "enter_animation": { "type": "string" },
+          "exit_animation": { "type": "string" },
+          "animation_unit": { "type": "string", "enum": ["letter", "word", "line", "block", "none", "unclear"] },
+          "emphasis_technique": { "type": "string" },
+          "caption_sync": { "type": "string" },
+          "words_per_caption": { "type": "number" }
+        },
+        "required": ["role", "font_look", "position", "enter_animation"]
+      }
+    },
+    "graphics_elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string" },
+          "example_times": { "type": "array", "items": { "type": "string" } },
+          "visual_style": { "type": "string" },
+          "enter_animation": { "type": "string" },
+          "exit_animation": { "type": "string" },
+          "frequency": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "required": ["kind", "visual_style"]
+      }
+    },
+    "color_look": {
+      "type": "object",
+      "properties": {
+        "palette_hex": { "type": "array", "items": { "type": "string" } },
+        "contrast": { "type": "string" },
+        "grade": { "type": "string" },
+        "effects": { "type": "array", "items": { "type": "string" } },
+        "backgrounds": { "type": "string" }
+      },
+      "required": ["palette_hex", "grade"]
+    },
+    "footage_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "example_times": { "type": "array", "items": { "type": "string" } },
+          "typical_duration_s": { "type": "number" },
+          "layering": { "type": "string" },
+          "motion": { "type": "string" }
+        },
+        "required": ["type"]
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "music_genre_mood": { "type": "string" },
+        "tempo_bpm_estimate": { "type": "number" },
+        "energy_curve": { "type": "string" },
+        "voiceover_style": { "type": "string" },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "t": { "type": "string" },
+              "kind": { "type": "string" },
+              "trigger": { "type": "string" }
+            },
+            "required": ["kind"]
+          }
+        },
+        "ducking": { "type": "string" },
+        "av_sync_notes": { "type": "string" }
+      },
+      "required": ["music_genre_mood", "sfx"]
+    },
+    "motion_language": {
+      "type": "object",
+      "properties": {
+        "dominant_easing": { "type": "string" },
+        "typical_animation_duration_s": { "type": "number" },
+        "overlap_vs_sequential": { "type": "string" },
+        "energy_level_1_10": { "type": "number" },
+        "polish_level": { "type": "string" },
+        "signature_traits": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["dominant_easing", "energy_level_1_10", "signature_traits"]
+    },
+    "recreation_notes": {
+      "type": "object",
+      "properties": {
+        "top_traits_to_copy": { "type": "array", "items": { "type": "string" } },
+        "optional_elements": { "type": "array", "items": { "type": "string" } },
+        "best_content_fit": { "type": "array", "items": { "type": "string" } },
+        "worst_content_fit": { "type": "array", "items": { "type": "string" } },
+        "required_assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": { "type": "string" },
+              "prompt_template": { "type": "string" },
+              "count": { "type": "number" }
+            },
+            "required": ["kind", "prompt_template"]
+          }
+        }
+      },
+      "required": ["top_traits_to_copy", "best_content_fit", "required_assets"]
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "overall": { "type": "string", "enum": ["high", "medium", "low"] },
+        "uncertain_items": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["overall", "uncertain_items"]
+    }
+  },
+  "required": [
+    "overview", "structure", "pacing", "transitions", "camera_framing",
+    "text_styles", "graphics_elements", "color_look", "footage_assets",
+    "audio", "motion_language", "recreation_notes", "confidence"
+  ]
+}

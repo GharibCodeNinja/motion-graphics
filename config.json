@@ -1,0 +1,9 @@
+{
+  "gemini_model": "gemini-2.5-flash",
+  "gemini_temperature": 0.2,
+  "fps_default": 1,
+  "fps_fast_cut": 5,
+  "fast_cut_threshold_s": 1.5,
+  "max_keyframes": 24,
+  "scene_threshold": 27.0
+}

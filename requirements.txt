@@ -1,0 +1,3 @@
+google-genai
+yt-dlp
+scenedetect[opencv-headless]

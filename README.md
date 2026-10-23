@@ -21,3 +21,14 @@ Also needs `ffmpeg` on the PATH.
 This downloads the video, measures it (cuts, colors, audio events), and builds frame sheets for Claude to view. Gemini analysis is off by default (`--gemini` to enable).
 
 Or run `/add-style <url-or-file>` in Claude Code from this folder; it runs the pipeline and then writes the style card and files it into `styles/`.
+
+## HyperFrames (rendering)
+
+`studio/` is a HyperFrames project (HTML + GSAP compositions rendered to MP4 by the `hyperframes` CLI; needs Node 22+ and FFmpeg).
+
+```
+cd studio
+npm run dev        # live preview in the browser
+npm run check      # lint, runtime, layout, contrast
+npm run render     # render index.html to MP4
+```

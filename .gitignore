@@ -12,3 +12,8 @@ inbox/*
 
 # Rendered output
 out/
+
+# HyperFrames working files
+studio/.hyperframes/
+studio/node_modules/
+studio/renders/

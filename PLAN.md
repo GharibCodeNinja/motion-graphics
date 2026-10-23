@@ -78,6 +78,8 @@ Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTu
 
 - 2026-10-24 (later): all 19 queued references ingested. Library: 18 styles, 10 niches, 21 references (`library/refs.json`). 15 references added in one pass; 12 new styles (two of them merge two references: mono-beat-flip-kinetic-type, flat-object-morph-journey; showreel-montage merges two reels). Long videos were read from the 1 fps overview plus 2 to 4 of their frame sheets, and each card lists which stretches came from the overview only. Roughly 120K new tokens for the 15 videos, about 8K each. Many references are self-referential (reels, templates, student pieces), so their niche confidence is low and `motion-design-templates` is the catch-all; real niche evidence will come from user-supplied topics.
 
+- 2026-10-24: HyperFrames 0.8.189 set up in `studio/` (blank 1920x1080 starter, pinned version in its npm scripts). Verified: `npm run check` passes and `npm run render` produced a 10 s 1080p H.264 video in about 11 s on this machine (Apple M1, headless Chrome already cached, FFmpeg 9.0.2). Telemetry turned off (`npx hyperframes telemetry enable` to restore). The optional HyperFrames AI skills were not installed (`npx hyperframes skills update` installs them from GitHub); optional extras not installed: local TTS (Kokoro), local music (MusicGen), Docker. Phase 3 (a template per style) can start.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

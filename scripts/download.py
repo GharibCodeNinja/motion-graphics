@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 
-from common import make_ref_id, ref_dir, video_path, ROOT
+from common import make_ref_id, ref_dir, video_path, ytdlp_cmd
 
 
 META_FIELDS = ("title", "description", "uploader", "channel", "tags", "categories",
@@ -18,9 +18,8 @@ def save_source_meta(source: str, ref_id: str) -> None:
     out = ref_dir(ref_id) / "source_meta.json"
     if out.exists() or not source.startswith("http"):
         return
-    ytdlp = ROOT / ".venv" / "bin" / "yt-dlp"
     try:
-        raw = subprocess.run([str(ytdlp) if ytdlp.exists() else "yt-dlp", "--skip-download",
+        raw = subprocess.run([ytdlp_cmd(), "--skip-download",
                               "--dump-single-json", source],
                              capture_output=True, text=True, check=True, timeout=120).stdout
         info = json.loads(raw)
@@ -40,8 +39,7 @@ def fetch(source: str) -> str:
         return ref_id
 
     if source.startswith("http"):
-        ytdlp = ROOT / ".venv" / "bin" / "yt-dlp"
-        cmd = [str(ytdlp) if ytdlp.exists() else "yt-dlp",
+        cmd = [ytdlp_cmd(),
                "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
                "--merge-output-format", "mp4", "-o", str(dest), source]
         subprocess.run(cmd, check=True)

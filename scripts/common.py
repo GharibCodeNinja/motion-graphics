@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import shutil
 import json
 import re
 from pathlib import Path
@@ -32,3 +33,13 @@ def ref_dir(ref_id: str) -> Path:
 
 def video_path(ref_id: str) -> Path:
     return RAW / ref_id / "video.mp4"
+
+
+def ytdlp_cmd() -> str:
+    """Prefer a system yt-dlp (e.g. Homebrew, runs on a newer Python and tracks YouTube changes);
+    fall back to the one in the project venv (capped by Python 3.9, fine for Pinterest)."""
+    system = shutil.which("yt-dlp")
+    if system and ".venv" not in system:
+        return system
+    venv = ROOT / ".venv" / "bin" / "yt-dlp"
+    return str(venv) if venv.exists() else "yt-dlp"

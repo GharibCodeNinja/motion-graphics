@@ -1,0 +1,11 @@
+{
+  "answers": {
+    "client": "", "business": "", "goal": "", "audience": "",
+    "platform": "", "format": "9:16", "duration_s": 15,
+    "offer_or_message": "", "cta": "", "tone": [], "energy": 6,
+    "niches": [], "topic": "",
+    "voiceover": false, "music": "", "brand": {"colors": [], "fonts": [], "logo": "", "name_to_show": ""},
+    "assets_available": [], "references_liked": [], "must_include": [], "must_avoid": [],
+    "avoid_styles": []
+  }
+}

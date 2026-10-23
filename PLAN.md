@@ -86,6 +86,14 @@ Known issue: the venv's yt-dlp (2025.10.14, capped by Python 3.9) fails on YouTu
 
 - 2026-10-24 (later still): three more YouTube Shorts and seven Pinterest videos added (25 -> 32 references). The seven Pinterest pieces are all voiceover-led vertical pieces, each its own new style (7 new styles, total 27); new niches: motivation-and-mindset, ai-and-automation, e-commerce-and-retail. Observation: voiceover-driven vertical pieces are now the bulk of the library, so the style choice for a user's script will often be decided by the transcript's tone (opinion hot take, product explainer, motivation quote, agency promo).
 
+## Video creation flow (the `/video` skill)
+
+`/video` runs the agency flow with five gates: interview (brief) -> script (accept, regenerate or edit) -> storyboard prompts (only if the script needs generated images) -> style choice from the library (one reference or a named blend) -> build, mix and render. Several styles of one video are rendered at the same time only when the client asks (`render_variants.py --variants`, concurrency capped by free memory).
+
+Pieces (all in `scripts/` unless noted): `new_project.py` (a HyperFrames project plus spec files under `projects/<slug>/`), `project_state.py` (resumable stage), `script_check.py` (beat-table validator and asset needs), `storyboard_prompts.py` (writes prompts only when a beat needs `gen:` imagery), `rank_styles.py` (niche evidence, format, energy, tone, voiceover, duration; explains every score), `music_kit.py` (356 Mixkit tracks analysed for tempo and drop position), `sfx_kit.py` + `sfx/curated.json` (310 sound effects, role-tagged, with measured attack and peak times), `sfx_plan.py` (places each effect so its attack lands on the event frame; alternates files; layers), `mixdown.py` (one finished audio file: effects on exact samples, music ducked under strong hits and voiceover, levelled until edit-carrying effects clear the bed, two-pass loudness to -14 LUFS, limiter), `render_variants.py`, `verify_render.py` (sync by cross-correlation, loudness, peak, first frame, masked effects), `selftest_flow.py` (renders a small project and two parallel variants end to end).
+
+Lessons recorded while building it: HyperFrames refuses to render a mix whose summed peak clips, and per-clip volumes cannot be made safe when clips overlap, hence the single mixdown file. Title-based sound classification picked foley (punches, sword hits) for "slams", hence the curated list. A transient detector cannot judge audibility on a loud mix; comparing the mix with and without each effect can. The renderer places the audio file with +0.0 ms error, so sync depends only on the planned times.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

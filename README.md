@@ -32,3 +32,9 @@ npm run dev        # live preview in the browser
 npm run check      # lint, runtime, layout, contrast
 npm run render     # render index.html to MP4
 ```
+
+## Making a video: `/video`
+
+`/video` interviews you like an agency, writes a script you can accept, regenerate or edit, lists storyboard image prompts only if the script needs generated images, builds the video from one or more styles in the library with music and sound effects, and renders it. See `.claude/skills/video/SKILL.md`. Several styles of one video are rendered at once only if you ask.
+
+One-time setup for sound: `python scripts/sfx_kit.py build` (about 310 effects) and `python scripts/music_kit.py build` (about 350 tracks, several minutes). Check everything works: `python scripts/selftest_flow.py`.

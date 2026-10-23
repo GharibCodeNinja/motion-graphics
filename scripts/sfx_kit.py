@@ -1,0 +1,160 @@
+"""Build and query the sound-effects kit (Mixkit "Stock Sound Effects Free License").
+
+    python scripts/sfx_kit.py build     # fetch listings, download previews to sfx/files/, analyse, write sfx/catalog.json
+    python scripts/sfx_kit.py list [role]
+
+Each catalog entry carries what the SFX planner needs to place a sound on a frame:
+  role         whoosh | impact | riser | click | pop | typing | glitch | camera | notify | bass | other
+  dur_s        length of the file
+  onset_s      when the sound first becomes audible (envelope crosses 8 percent of peak)
+  attack_s     when the sound first reaches 50 percent of its peak: the moment the ear hears the hit
+  peak_s       when the loudest moment happens (where a whoosh or riser should "arrive")
+  tail_s       how long the sound keeps ringing after the peak (to the point it falls under 10 percent)
+  bright       spectral centroid in Hz (higher = sharper, lower = heavier)
+  loud_db      peak level, so the planner can balance volumes
+The audio files are third-party and not committed (sfx/files is git-ignored); the catalog is.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+from common import ROOT
+
+SFX_DIR = ROOT / "sfx"
+FILES = SFX_DIR / "files"
+CATALOG = SFX_DIR / "catalog.json"
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+PAGES = ["whoosh", "swoosh", "transition", "hit", "impact", "riser", "click", "ui", "pop", "glitch", "typing",
+         "camera", "notification", "bass", "cinematic"]
+LICENSE = "Mixkit Stock Sound Effects Free License (https://mixkit.co/license/#sfxFree): free for commercial video use, no attribution, not for redistribution on their own"
+
+# order matters: the first matching rule wins
+ROLE_RULES = [
+    ("riser", r"riser|rise|build.?up|tension|uplift|swell|ascend|rising"),
+    ("typing", r"typing|keyboard|typewriter|keys? "),
+    ("camera", r"camera|shutter|photo"),
+    ("glitch", r"glitch|static|distort|digital|error|malfunction|robot"),
+    ("notify", r"notification|alert|ding|bell|chime|message|success|reward|coin|cash|win|achievement|level|bonus|positive|correct|cha-?ching|register"),
+    ("pop", r"pop|bubble|blip|bloop|drip|plop"),
+    ("click", r"click|tap|button|switch|select|interface|ui |toggle|snap|tick|cursor"),
+    ("bass", r"bass|sub |808|drop|boom|deep"),
+    ("impact", r"impact|hit|punch|slam|thud|bang|explosion|strike|crash|stomp|knock|smash|thump"),
+    ("whoosh", r"whoosh|woosh|swoosh|sweep|swish|swipe|fast transition|wind|flyby|fly by|passing|transition|air"),
+]
+
+
+def _get(url: str) -> bytes:
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+
+
+def fetch_listing() -> dict:
+    items: dict = {}
+    for tag in PAGES:
+        h = _get(f"https://mixkit.co/free-sound-effects/{tag}/").decode("utf8", "ignore")
+        for blk in h.split('<div class="item-grid__item">')[1:]:
+            m = re.search(r'data-audio-player-preview-url-value="([^"]+)"', blk)
+            iid = re.search(r'data-audio-player-item-id-value="(\d+)"', blk)
+            if not (m and iid):
+                continue
+            t = (re.search(r'class="item-grid-card__title[^"]*"[^>]*>\s*(?:<a[^>]*>)?\s*([^<]+?)\s*<', blk)
+                 or re.search(r'aria-label="Play ([^"]+)"', blk))
+            items[iid.group(1)] = {"id": iid.group(1), "title": html.unescape(t.group(1)).strip() if t else iid.group(1),
+                                   "url": m.group(1), "listed_under": tag}
+    return items
+
+
+def classify(title: str, listed_under: str) -> str:
+    low = title.lower() + " "
+    for role, rx in ROLE_RULES:
+        if re.search(rx, low):
+            return role
+    return {"hit": "impact", "impact": "impact", "bass": "bass", "swoosh": "whoosh", "whoosh": "whoosh", "transition": "whoosh",
+            "click": "click", "ui": "click", "pop": "pop", "glitch": "glitch", "typing": "typing", "camera": "camera",
+            "notification": "notify", "riser": "riser"}.get(listed_under, "other")
+
+
+def analyse(path) -> dict | None:
+    sr = 22050
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    if len(x) < sr // 10:
+        return None
+    hop = sr // 200  # 5 ms
+    n = len(x) // hop
+    env = np.abs(x[: n * hop]).reshape(n, hop).max(axis=1)
+    peak = float(env.max())
+    if peak < 1e-4:
+        return None
+    onset = int(np.argmax(env > 0.08 * peak)) * 0.005
+    attack = int(np.argmax(env > 0.5 * peak)) * 0.005
+    peak_t = int(np.argmax(env)) * 0.005
+    after = env[int(peak_t / 0.005):]
+    below = np.where(after < 0.10 * peak)[0]
+    tail = (below[0] * 0.005) if len(below) else len(after) * 0.005
+    seg = x[int(peak_t * sr): int(peak_t * sr) + 4096]
+    if len(seg) < 512:
+        seg = x[:4096]
+    mag = np.abs(np.fft.rfft(seg * np.hanning(len(seg))))
+    freqs = np.fft.rfftfreq(len(seg), 1 / sr)
+    bright = float((mag * freqs).sum() / (mag.sum() + 1e-9))
+    return {"dur_s": round(len(x) / sr, 3), "onset_s": round(onset, 3), "attack_s": round(attack, 3), "peak_s": round(peak_t, 3), "tail_s": round(float(tail), 3),
+            "bright": round(bright), "loud_db": round(20 * np.log10(peak), 1)}
+
+
+def build() -> None:
+    FILES.mkdir(parents=True, exist_ok=True)
+    items = fetch_listing()
+    print(f"[sfx] {len(items)} effects listed")
+
+    def dl(it):
+        p = FILES / f"{it['id']}.mp3"
+        if not p.exists():
+            try:
+                p.write_bytes(_get(it["url"]))
+            except Exception:
+                return None
+        return it
+
+    with ThreadPoolExecutor(8) as ex:
+        got = [i for i in ex.map(dl, items.values()) if i]
+    cat = []
+    for it in got:
+        a = analyse(FILES / f"{it['id']}.mp3")
+        if not a:
+            continue
+        cat.append({"id": it["id"], "title": it["title"], "role": classify(it["title"], it["listed_under"]), "file": f"sfx/files/{it['id']}.mp3", **a})
+    cat.sort(key=lambda c: (c["role"], c["id"]))
+    CATALOG.write_text(json.dumps({"license": LICENSE, "source": "https://mixkit.co/free-sound-effects/", "effects": cat}, indent=1))
+    from collections import Counter
+    print(f"[sfx] catalog: {len(cat)} effects", dict(Counter(c["role"] for c in cat)))
+
+
+def load() -> list[dict]:
+    return json.loads(CATALOG.read_text())["effects"]
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
+    if cmd == "build":
+        build()
+    elif cmd == "reanalyse":  # recompute measurements from files already on disk (no network)
+        cat = json.loads(CATALOG.read_text())
+        for c in cat["effects"]:
+            a = analyse(ROOT / c["file"])
+            if a:
+                c.update(a)
+        CATALOG.write_text(json.dumps(cat, indent=1))
+        print(f"[sfx] re-analysed {len(cat['effects'])} effects")
+    else:
+        role = sys.argv[2] if len(sys.argv) > 2 else None
+        for c in load():
+            if role is None or c["role"] == role:
+                print(f"{c['id']:>5} {c['role']:8} dur {c['dur_s']:5.2f} onset {c['onset_s']:4.2f} peak {c['peak_s']:4.2f} tail {c['tail_s']:4.2f} bright {c['bright']:5} | {c['title']}")

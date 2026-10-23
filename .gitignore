@@ -26,3 +26,21 @@ studio/assets/audio/*
 studio/assets/footage/*
 studio/beats/
 studio/capture*/
+
+# third-party sound effects (catalog is committed, files are not)
+sfx/files/
+
+# video projects: specs are committed, heavy media is not
+projects/*/assets/footage/
+projects/*/assets/audio/
+projects/*/assets/sfx/
+projects/*/assets/images/
+projects/*/renders/
+projects/*/.hyperframes/
+projects/*/variants/*/renders/
+projects/*/variants/*/.hyperframes/
+projects/_selftest*/
+
+# third-party music (catalog is committed, tracks are not)
+music/files/
+music/clips/

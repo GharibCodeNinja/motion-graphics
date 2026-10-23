@@ -507,5 +507,75 @@
     "duration_s": 9.61,
     "summary": "Nine-second vertical kinetic-type Short: Hey! Stop scrolling, make your brand stand out, follow for creative ideas",
     "added": "2026-10-24"
+  },
+  "ref-efeab3": {
+    "source": "https://www.youtube.com/shorts/ljmyrbQ8hrI",
+    "title": "kinetic Typography In Motion #typographyanimation #motiongraphics",
+    "style_id": "mono-beat-flip-kinetic-type",
+    "niche_ids": [
+      "marketing-and-branding"
+    ],
+    "topics": [
+      "branding",
+      "brand experience",
+      "audience connection",
+      "kinetic typography",
+      "typeface per word"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "on-screen-text",
+    "niche_confidence": "high",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 12.39,
+    "summary": "Twelve-second vertical kinetic-type statement: branding is the overall experience you create so your brand stands out and connects with its audience on a deeper level",
+    "added": "2026-10-24"
+  },
+  "ref-13e642": {
+    "source": "https://www.youtube.com/shorts/HZamTBPkLCw",
+    "title": "Starbucks Spec Commercial ☕ | Brand Ad Editing & Motion Graphics #shorts",
+    "style_id": "product-cutout-circle-wipe-ad",
+    "niche_ids": [
+      "food-and-beverage"
+    ],
+    "topics": [
+      "Starbucks spec ad",
+      "coffee",
+      "competitor comparison",
+      "premium quality",
+      "price count-up",
+      "motion graphics"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "metadata",
+    "niche_confidence": "high",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 11.71,
+    "summary": "Silent spec commercial for Starbucks: cutout cups on ribbons with circle wipes, a Tim Hortons comparison, typed quality bullets, and a latte with a counting price",
+    "added": "2026-10-24"
+  },
+  "ref-9819b1": {
+    "source": "https://www.youtube.com/shorts/eXWbJaz0gow",
+    "title": "Animated Explainer Videos for E-commerce",
+    "style_id": "flat-icon-explainer-short",
+    "niche_ids": [
+      "e-commerce-and-retail"
+    ],
+    "topics": [
+      "e-commerce",
+      "easy payment",
+      "fast delivery",
+      "shop ratings",
+      "animated explainer"
+    ],
+    "content_kind": "product-promo",
+    "niche_source": "metadata",
+    "niche_confidence": "high",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 10.03,
+    "summary": "Ten-second vertical explainer for e-commerce: easy payment, fast delivery and shop ratings in teal and navy flat icons that morph into each other",
+    "added": "2026-10-24"
   }
 }

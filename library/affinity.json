@@ -87,11 +87,20 @@
     ],
     "heavy-type-food-brand-identity-film": [
       "ref-b217da"
+    ],
+    "product-cutout-circle-wipe-ad": [
+      "ref-13e642"
     ]
   },
   "marketing-and-branding": {
     "mono-beat-flip-kinetic-type": [
-      "ref-2d76f7"
+      "ref-2d76f7",
+      "ref-efeab3"
+    ]
+  },
+  "e-commerce-and-retail": {
+    "flat-icon-explainer-short": [
+      "ref-9819b1"
     ]
   }
 }

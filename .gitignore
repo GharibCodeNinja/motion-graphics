@@ -25,3 +25,4 @@ music/**/*.mp3
 studio/assets/audio/*
 studio/assets/footage/*
 studio/beats/
+studio/capture*/

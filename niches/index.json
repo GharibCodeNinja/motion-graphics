@@ -117,6 +117,36 @@
     ]
   },
   {
+    "name": "E-commerce and retail",
+    "description": "Online shops, product pages and retail brands: explaining payment, delivery and reviews, and showing storefronts and products",
+    "keywords": [
+      "e-commerce",
+      "online shop",
+      "store",
+      "checkout",
+      "delivery",
+      "payment",
+      "ratings",
+      "product page",
+      "retail",
+      "fashion",
+      "apparel",
+      "website"
+    ],
+    "audience": "shop owners, online shoppers, brands selling products online, agencies serving retailers",
+    "typical_formats": [
+      "explainer short",
+      "website showcase",
+      "product launch teaser",
+      "store promo"
+    ],
+    "id": "e-commerce-and-retail",
+    "ref_count": 1,
+    "styles_seen": [
+      "flat-icon-explainer-short"
+    ]
+  },
+  {
     "name": "Events and nightlife",
     "description": "Promos for parties, clubs, concerts and festivals: posters, flyers and teasers aimed at going-out audiences",
     "keywords": [
@@ -167,11 +197,12 @@
       "recipe clip"
     ],
     "id": "food-and-beverage",
-    "ref_count": 3,
+    "ref_count": 4,
     "styles_seen": [
       "flat-object-morph-journey",
       "geometric-shape-brand-launch",
-      "heavy-type-food-brand-identity-film"
+      "heavy-type-food-brand-identity-film",
+      "product-cutout-circle-wipe-ad"
     ]
   },
   {
@@ -223,7 +254,7 @@
       "brand intro"
     ],
     "id": "marketing-and-branding",
-    "ref_count": 1,
+    "ref_count": 2,
     "styles_seen": [
       "mono-beat-flip-kinetic-type"
     ]

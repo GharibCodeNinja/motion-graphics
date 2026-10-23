@@ -88,6 +88,50 @@
     ]
   },
   {
+    "name": "Flat icon explainer short",
+    "summary": "Vertical three-beat explainer in a teal and navy palette: one headline per scene, flat gradient icons that bounce in, and icons that morph into the next scene's icon",
+    "tags": [
+      "flat-icons",
+      "explainer",
+      "teal-navy",
+      "morph-transition",
+      "spring-bounce",
+      "confetti-burst",
+      "scene-headings",
+      "vertical-short"
+    ],
+    "best_for": [
+      "e-commerce and service explainers with 3 benefits",
+      "app or shop feature overviews",
+      "social explainer shorts",
+      "payment, delivery and rating style summaries"
+    ],
+    "worst_for": [
+      "people-centered stories",
+      "long scripts",
+      "photographic or cinematic moods"
+    ],
+    "mood": [
+      "friendly",
+      "clear",
+      "upbeat"
+    ],
+    "pace": "medium: three scenes in 10 s",
+    "energy": 5,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      8,
+      20
+    ],
+    "id": "flat-icon-explainer-short",
+    "ref_count": 1,
+    "niches_seen": [
+      "e-commerce-and-retail"
+    ]
+  },
+  {
     "name": "Flat object-morph journey",
     "summary": "Wordless illustrated journey where one object becomes the next: flat shapes in a limited palette, window zooms and match cuts instead of hard cuts, minimal text at the end",
     "tags": [
@@ -403,7 +447,7 @@
       45
     ],
     "id": "mono-beat-flip-kinetic-type",
-    "ref_count": 3,
+    "ref_count": 4,
     "niches_seen": [
       "consumer-tech-products",
       "marketing-and-branding",
@@ -635,6 +679,52 @@
     "ref_count": 1,
     "niches_seen": [
       "music-and-lyric-videos"
+    ]
+  },
+  {
+    "name": "Product cutout circle-wipe ad",
+    "summary": "Vertical product ad built from cutout packshots on flat pastel fields: curved ribbons carry the product in, circles grow to wipe scenes, a competitor is compared, copy types in with a tilt, and a price counts up",
+    "tags": [
+      "product-cutout",
+      "circle-wipe",
+      "ribbon-sweep",
+      "flat-pastel",
+      "competitor-comparison",
+      "price-count-up",
+      "typed-bullets",
+      "spec-ad",
+      "vertical-short"
+    ],
+    "best_for": [
+      "food and beverage product ads",
+      "spec commercials and portfolio ads",
+      "retail promos with a price call-out",
+      "short comparisons against a competitor"
+    ],
+    "worst_for": [
+      "narrative stories",
+      "text-heavy explainers",
+      "dark or gritty brands"
+    ],
+    "mood": [
+      "warm",
+      "appetizing",
+      "polished",
+      "friendly"
+    ],
+    "pace": "medium: three scenes in about 12 s",
+    "energy": 5,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      8,
+      20
+    ],
+    "id": "product-cutout-circle-wipe-ad",
+    "ref_count": 1,
+    "niches_seen": [
+      "food-and-beverage"
     ]
   },
   {

@@ -58,19 +58,26 @@ SRC = {  # file, crop x, y, w, h inside the source frame
     "b": ("design-b.mp4", 0, 405, 720, 460),
     "c": ("design-c.mp4", 0, 0, 1280, 960),
     "d": ("design-d.mp4", 24, 172, 672, 378),
+    "e": ("design-e.mp4", 0, 0, 1440, 900),      # recorded live scroll of the Veyrox Clothes site
 }
-PROBE = {"a": (720, 1280), "b": (720, 1280), "c": (1280, 960), "d": (720, 720)}
-MOMENTS = [  # source, media start (s): the strongest moments, in cutting order
-    ("d", 9.70), ("c", 4.00), ("a", 2.50), ("b", 58.20), ("d", 1.40), ("c", 6.90), ("a", 4.30),
-    ("b", 60.00), ("d", 6.00), ("c", 2.00), ("a", 0.20), ("b", 61.60), ("c", 8.20), ("a", 1.20),
+PROBE = {"a": (720, 1280), "b": (720, 1280), "c": (1280, 960), "d": (720, 720), "e": (1440, 900)}
+# Directed cut: the exploded watch opens on the drop; the Veyrox site returns three times as the one-beat
+# shots (hero, scroll through the collection, the black "fewer pieces" section) and closes the run with a
+# two-beat scroll down to the big VEYROX wordmark, right before the end card.
+FIRST = ("d", 9.70)
+SINGLES = [  # source, media start (s)
+    ("c", 4.00), ("e", 0.10), ("b", 58.20), ("d", 1.40), ("e", 2.30), ("a", 4.30), ("c", 6.90),
+    ("e", 3.60), ("b", 60.00), ("a", 2.50), ("c", 2.00), ("b", 61.60), ("d", 6.00), ("a", 0.20),
 ]
+LAST = ("e", 4.85)
 BGS = [YELLOW, BLACK, CYAN]
 
 N = int(6.0 / C + 1e-9)               # cut slots between the drop and the end card
-SHOTS = []
-for i in range(N - 1):                # the first shot holds for two slots
-    src, ms = MOMENTS[i % len(MOMENTS)]
-    SHOTS.append((src, ms, 2 if i == 0 else 1, BGS[i % 3]))
+SHOTS = [(FIRST[0], FIRST[1], 2, BGS[0])]
+for i in range(N - 4):
+    src, ms = SINGLES[i % len(SINGLES)]
+    SHOTS.append((src, ms, 1, BGS[(i + 1) % 3]))
+SHOTS.append((LAST[0], LAST[1], 2, BGS[(N - 4 + 1) % 3]))
 assert sum(s[2] for s in SHOTS) == N
 CUT_END = DROP + N * C                # the end card starts here
 END_DUR = END - CUT_END

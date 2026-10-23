@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "name": "Grunge paper kinetic type",
+    "summary": "Editorial serif typography on distressed paper, punched up with red brush strokes, hand-drawn doodles and black-and-white photo cutouts",
+    "tags": [
+      "kinetic-typography",
+      "paper-texture",
+      "brush-strokes",
+      "collage",
+      "serif",
+      "red-black",
+      "silent",
+      "template-preview"
+    ],
+    "best_for": [
+      "typography trailers",
+      "fashion and creative-agency promos",
+      "portfolio intros",
+      "editorial quote or title cards"
+    ],
+    "worst_for": [
+      "corporate presentations",
+      "medical or tutorial content",
+      "slow nature documentaries",
+      "talking-head content"
+    ],
+    "mood": [
+      "editorial",
+      "grunge",
+      "playful",
+      "stylish"
+    ],
+    "pace": "medium, with a fast burst",
+    "energy": 7,
+    "aspect": [
+      "9:16"
+    ],
+    "duration_range_s": [
+      15,
+      30
+    ],
+    "refs": [
+      "ref-ff0bac"
+    ],
+    "id": "grunge-paper-kinetic-type"
+  }
+]

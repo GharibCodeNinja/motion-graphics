@@ -14,7 +14,32 @@ DROP = 13 * BEAT            # 6.5 s
 END = 29 * BEAT             # 14.5 s
 W, H = 1080, 1920
 
-BLACK, CYAN, YELLOW, WHITE = "#0E0E0E", "#CBEEF6", "#FFD21F", "#FFFFFF"
+import os
+
+# Palette roles: dark (dark background + ink on light), light (second background), accent (highlight,
+# ring, end card), onaccent (ink on the accent). Pick with PALETTE=<name>.
+PALETTES = {
+    "original": dict(dark="#0E0E0E", light="#CBEEF6", accent="#FFD21F", onaccent="#0E0E0E"),
+    "electric": dict(dark="#0A0B14", light="#EEF1FF", accent="#2F4BFF", onaccent="#FFFFFF"),
+    "orange":   dict(dark="#121212", light="#FFF1E0", accent="#FF5A1F", onaccent="#121212"),
+    "lime":     dict(dark="#0A0A0A", light="#F4F4EE", accent="#C8FF00", onaccent="#0A0A0A"),
+    "pink":     dict(dark="#14052E", light="#F3E8FF", accent="#FF3D9A", onaccent="#14052E"),
+    "red":      dict(dark="#0A0A0A", light="#FFFFFF", accent="#FF2A2A", onaccent="#FFFFFF"),
+    "mint":     dict(dark="#07130F", light="#E9FFF7", accent="#1FE3AC", onaccent="#07130F"),
+}
+_P = PALETTES[os.environ.get("PALETTE", "original")]
+BLACK, CYAN, YELLOW, WHITE = _P["dark"], _P["light"], _P["accent"], "#FFFFFF"
+ON_ACCENT = _P["onaccent"]
+
+
+def _lum(hex_):
+    r, g, b = (int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+# ink for the faint background wall: light on dark or dark-ish accents, dark on light ones
+def wall_ink(bg):
+    return WHITE if (bg == BLACK or (bg == YELLOW and _lum(YELLOW) < 0.45)) else BLACK
 
 # Optional end-card line under "STAND OUT." (kept empty until the studio name / URL is provided)
 CTA_TEXT = ""
@@ -256,7 +281,7 @@ window.__timelines = window.__timelines || {};
 window.__timelines['main'] = tl;
 tl.seek(0);
 """ % (str([[round(t0, 3), round(dur, 3), n] for n, src, ms, t0, dur, bg, *_ in shot_meta]),
-   str([("#FFFFFF" if bg == BLACK else "#0E0E0E") for n, src, ms, t0, dur, bg, *_ in shot_meta]).replace("'", '"'))
+   str([wall_ink(bg) for n, src, ms, t0, dur, bg, *_ in shot_meta]).replace("'", '"'))
 )
 
 cta_css = ""
@@ -285,23 +310,23 @@ html = f"""<!doctype html>
       .word, #ringwrap, #end, #wall {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; inset: auto; }}
       .word {{ display: flex; align-items: center; justify-content: center; }}
       .wt {{ position: relative; display: inline-block; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }}
-      .hl {{ position: absolute; left: -24px; right: -24px; bottom: -10px; height: 34%; background: var(--yellow); z-index: 0; transform-origin: 0 50%; }}
+      .hl {{ position: absolute; left: -24px; right: -24px; bottom: -22px; height: 24%; background: var(--yellow); z-index: 0; transform-origin: 0 50%; }}
       .tx {{ position: relative; z-index: 1; font-weight: inherit; }}
-      .yo {{ color: var(--yellow); -webkit-text-stroke: 6px #0E0E0E; paint-order: stroke fill; }}
+      .yo {{ color: var(--yellow); -webkit-text-stroke: 6px {BLACK}; paint-order: stroke fill; }}
       #rows .row {{ position: absolute; left: 0; width: {W}px; height: {ROW_H}px; inset: auto; display: flex; align-items: center; justify-content: center; font-size: 104px; line-height: 1; white-space: nowrap; color: inherit; }}
       #rows .row.center {{ font-size: 124px; }}
       #rows {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; color: #fff; transform-origin: 50% 50%; }}
       #ringwrap {{ display: flex; align-items: center; justify-content: center; }}
       #ring {{ display: block; width: 260px; height: 260px; border-radius: 50%; border: 62px solid var(--yellow); }}
-      #wall {{ color: #0E0E0E; opacity: 1; }}
+      #wall {{ color: {BLACK}; opacity: 1; }}
       #wall .wr {{ position: absolute; left: 0; width: 5200px; height: 170px; font-size: 150px; line-height: 170px; white-space: nowrap; opacity: 0.16; }}
       .card {{ position: absolute; overflow: hidden; border-radius: 36px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.45); inset: auto; }}
       .card video {{ position: absolute; display: block; max-width: none; }}
-      #bar {{ position: absolute; left: 0; top: {H - 40}px; width: {W}px; height: 22px; inset: auto; top: {H - 40}px; background: rgba(0,0,0,.18); }}
-      #barfill {{ display: block; height: 22px; width: 0; background: #0E0E0E; }}
+      #bar {{ position: absolute; left: 0; top: {H - 40}px; width: {W}px; height: 22px; inset: auto; top: {H - 40}px; background: rgba(128,128,128,.25); }}
+      #barfill {{ display: block; height: 22px; width: 0; background: {BLACK}; }}
       #flash {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; background: #fff; opacity: 0; pointer-events: none; z-index: 50; }}
       #end {{ background: var(--yellow); display: flex; align-items: center; justify-content: center; }}
-      #endt {{ display: block; font-size: 250px; line-height: 0.9; color: var(--black); letter-spacing: -0.02em; white-space: nowrap; text-align: center; }}
+      #endt {{ display: block; font-size: 250px; line-height: 0.9; color: {ON_ACCENT}; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }}
       #endt b {{ display: block; font-weight: inherit; }}{cta_css}
     </style>
   </head>

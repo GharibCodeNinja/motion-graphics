@@ -17,3 +17,6 @@ out/
 studio/.hyperframes/
 studio/node_modules/
 studio/renders/
+
+# Licensed audio (do not redistribute)
+music/**/*.mp3

@@ -40,7 +40,7 @@ def fetch(source: str) -> str:
 
     if source.startswith("http"):
         cmd = [ytdlp_cmd(),
-               "-f", "bv*[height<=720]+ba/b[height<=720]/b",
+               "-f", "bv*[height<=1280][width<=1280]+ba/b[height<=1280][width<=1280]/b",
                "--merge-output-format", "mp4", "-o", str(dest), source]
         subprocess.run(cmd, check=True)
     else:

@@ -20,3 +20,8 @@ studio/renders/
 
 # Licensed audio (do not redistribute)
 music/**/*.mp3
+
+# licensed/third-party media
+studio/assets/audio/*
+studio/assets/footage/*
+studio/beats/

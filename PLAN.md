@@ -66,6 +66,12 @@ Limits read from the user's AI Studio rate-limit page (2026-10-23). Only free te
 
 The daily request limit is the real constraint (one reference = one request). `config.json` holds an ordered fallback chain, best first; when a model is out of daily quota or overloaded, the next is tried. About 16 references per day across the chain. 2.5-generation models are excluded. `raw/<id>/gemini_meta.json` records which model produced each analysis.
 
+### Test findings (synthetic motion-graphics clip, gemini-3.6-flash)
+
+- At 1 fps Gemini missed every animation (slide-in, wipe, pop, audio). The old fps rule keyed off cut rate, which is wrong for motion graphics. Now fps = min(8, token budget / duration).
+- At 8 fps it caught the wipe (direction and ~0.375s duration) but still called text entrances "instant pop" and reported no audio. Static facts (text, colors, layout) were right.
+- Implication: Gemini is reliable for structure/look and partly for transitions, not for text easing or audio on its own. Plan to have Claude inspect dense frame strips around text events, and add audio onset timestamps to `measure.py`. Re-test on a real reference.
+
 ## Phases
 
 ### Phase 0: Prerequisites (small)

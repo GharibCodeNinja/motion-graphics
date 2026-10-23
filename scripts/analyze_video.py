@@ -54,8 +54,9 @@ def analyze(ref_id: str, force: bool = False) -> dict:
         sys.exit("GEMINI_API_KEY is not set. Export it in your shell, then re-run.")
 
     measurements = json.loads((d / "measurements.json").read_text())
-    fast = measurements["avg_shot_length_s"] < cfg["fast_cut_threshold_s"]
-    fps = cfg["fps_fast_cut"] if fast else cfg["fps_default"]
+    # Animations last tenths of a second even when cuts are rare, so sample densely and
+    # only back off on long videos to stay inside the token budget (~300 tokens/frame).
+    fps = max(1, min(cfg["fps_max"], int(cfg["video_token_budget"] / (measurements["duration_s"] * 300))))
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options=types.HttpOptions(timeout=240_000))  # ms; fail instead of hanging

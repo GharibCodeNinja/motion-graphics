@@ -1,15 +1,14 @@
 {
   "gemini_models": [
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
     "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash"
   ],
   "gemini_temperature": 0.2,
-  "fps_default": 1,
-  "fps_fast_cut": 5,
-  "fast_cut_threshold_s": 1.5,
   "max_keyframes": 24,
-  "scene_threshold": 27.0
+  "scene_threshold": 27.0,
+  "fps_max": 8,
+  "video_token_budget": 120000
 }

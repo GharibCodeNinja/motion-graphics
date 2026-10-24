@@ -15,11 +15,14 @@ HERE = Path(__file__).parent
 SH = 9                                                # the reveal runs 9 beats longer than in script v2 (8 s instead of 3.5 s, about 1.5 s per step)
 P, A0, DROP = 0.4992, 0.238, 6.5
 W, H = 1080, 1920
-DUR = round(6.5 + 0.4992 * (22 + SH) + 2.5, 2)       # end card holds 2.5 s
+DUR = round(6.5 + 0.4992 * (25 + SH) + 2.5, 2)       # end card holds 2.5 s
 b = lambda k: round(A0 + P * k, 3)
 d = lambda k: round(DROP + P * k, 3)
 
 DARK, DARK2, LIGHT, INK = "#04141C", "#072734", "#CFF3FF", "#04141C"
+PAPER, PINK, REDINK, BLACKINK = "#EFE7D6", "#E2D6BD", "#D8321F", "#14110F"   # the grunge-paper beat
+YELLOW, CHAR = "#F8D90F", "#333333"                                           # the yellow flat infographic beat (library: yellow-flat-infographic-story)
+VIOLET, V_DEEP, V_MID, V_LAV = "#270442", "#0D001D", "#461A6C", "#C6B0D8"     # the duotone silhouette beat (library: duotone-silhouette-story-short)
 CYAN, AQUA, WHITE = "#19B6FF", "#2DEBD0", "#F2FBFF"
 
 # ---------------- timeline of scenes ----------------
@@ -27,13 +30,13 @@ HOOK_T = [0.0, b(0), b(1), b(2)]                       # four words
 SCENES = [  # id, start, end, bg
     ("hook", 0.0, b(3), DARK),
     ("p1", b(3), b(4), LIGHT), ("p2", b(4), b(5), DARK), ("p3", b(5), b(6), LIGHT), ("p4", b(6), b(7), DARK),
-    ("col", b(7), b(8), DARK),
-    ("turn", b(8), DROP, DARK),
+    ("q", b(7), b(9), LIGHT),
+    ("turn", b(9), DROP, PAPER),
     ("rev", DROP, d(7 + SH), DARK),
-    ("b1", d(7 + SH), d(9 + SH), DARK), ("b2", d(9 + SH), d(11 + SH), LIGHT), ("b3", d(11 + SH), d(13 + SH), DARK), ("b4", d(13 + SH), d(15 + SH), LIGHT),
-    ("b5", d(15 + SH), d(18 + SH), DARK),
-    ("cta", d(18 + SH), d(22 + SH), DARK),
-    ("end", d(22 + SH), DUR, DARK),
+    ("b1", d(7 + SH), d(9 + SH), DARK), ("b2", d(9 + SH), d(11 + SH), LIGHT), ("b3", d(11 + SH), d(13 + SH), DARK), ("b4", d(13 + SH), d(17 + SH), YELLOW),
+    ("b5", d(17 + SH), d(21 + SH), VIOLET),
+    ("cta", d(21 + SH), d(25 + SH), DARK),
+    ("end", d(25 + SH), DUR, DARK),
 ]
 S = {s[0]: s for s in SCENES}
 EV = []  # sound events: written to timeline.json
@@ -57,26 +60,29 @@ WCACHE = HERE / "text_widths.json"
 _W = json.loads(WCACHE.read_text()) if WCACHE.exists() else {}
 
 
-def width100(text):
-    """Rendered width of the text at 100px Alexandria 800, measured in headless Chrome."""
-    if text not in _W:
-        out = subprocess.run(["node", str(HERE / "measure_text.mjs"), json.dumps([text], ensure_ascii=False)], capture_output=True, text=True, check=True).stdout
-        _W.update(json.loads(out.strip().splitlines()[-1]))
+def width100(text, font="Alexandria", weight="800"):
+    """Rendered width of the text at 100px in the given font, measured in headless Chrome (cached)."""
+    key = text if font == "Alexandria" else f"{font}|{weight}|{text}"
+    if key not in _W:
+        out = subprocess.run(["node", str(HERE / "measure_text.mjs"), json.dumps([text], ensure_ascii=False), font, weight], capture_output=True, text=True, check=True).stdout
+        _W[key] = json.loads(out.strip().splitlines()[-1])[text]
         WCACHE.write_text(json.dumps(_W, ensure_ascii=False, indent=0))
-    return _W[text]
+    return _W[key]
 
 
 MAXW = 920  # keeps every word inside the 1080 frame with a 80px margin each side, also while it scales up during a slam
 
 
-def fit(text, size, maxw=MAXW):
-    return min(size, int(maxw / width100(text) * 100))
+def fit(text, size, maxw=MAXW, font="Alexandria", weight="800"):
+    return min(size, int(maxw / width100(text, font, weight) * 100))
 
 
 # ---------------- html helpers ----------------
-def wd(id_, text, size, color, echo=True, extra="", maxw=MAXW):
+def wd(id_, text, size, color, echo=True, extra="", maxw=MAXW, font="Alexandria", weight="800"):
     """An Arabic word or phrase with its faded mirrored echo underneath (the reference's signature)."""
-    size = fit(text, size, maxw)
+    size = fit(text, size, maxw, font, weight)
+    if font != "Alexandria":
+        extra += f"font-family:'{font}',serif;font-weight:{weight};"
     e = f'<span class="e" aria-hidden="true" data-layout-ignore>{text}</span>' if echo else ""
     return f'<div class="wd" id="{id_}" style="font-size:{size}px;color:{color};{extra}"><span class="m">{text}</span>{e}</div>'
 
@@ -143,32 +149,55 @@ for pid, l1, l2, frag in pain:
     ev(S[pid][1], "cut", 2, label=l1 + " " + l2, sound={"p1": "message_in", "p2": "wrong", "p3": "paper", "p4": "clock"}[pid])
 ev(S["p3"][1], "glitch", 1, label="files a mess", sound="glitch")
 
-# ---- COLLAPSE: everything pulls into one point ----
-cl = ""
-BITS = []
-for i in range(10):
-    ang = math.radians(i * 36 + 12)
-    sx, sy = round(math.cos(ang) * 470), round(math.sin(ang) * 470)
-    BITS.append([sx, sy])
-    cl += f'<i class="bit" id="bit{i}" style="left:{sx - 40}px;top:{sy - 40}px"></i>'
-parts.append(scene("col", f'<div class="ctr">{cl}<i class="dot" id="cdot"></i></div>'))
-ev(S["col"][1] + 0.3, "transition", 2, label="collapse", sound="suck")
+# ---- QUESTION: one word, "مزهقتش؟" (haven't you had enough?) ----
+QS = fit("مزهقتش؟", 330, 940)
+parts.append(scene("q", f'''
+  <div class="stack" style="top:770px"><div class="line">{wd("qw", "مزهقتش؟", 330, INK, True, maxw=940)}</div></div>'''))
+ev(b(7), "slam", 2, label="مزهقتش؟", sound="hit_m")
+ev(b(8), "cut", 2, label="question flips", sound="wrong")
 
-# ---- TURN: فيه طريقة أذكى  + riser into the drop ----
+# ---- SOLUTION LEAD-IN: «تعالى أقولك الحل», grunge-paper editorial style (a deliberate break from the rest of the video) ----
+RK = "Rakkas"
+TS = min(fit("تعالى", 262, 880, RK, "400"), fit("أقولك", 262, 880, RK, "400"), fit("الحل", 262, 880, RK, "400"))
+LH = int(TS * 1.28)
+STACK_TOP = 400
+dust = "".join(f'<i class="dust" style="left:{(i * 197) % 1040}px;top:{(i * 331) % 1880}px;width:{2 + i % 4}px;height:{2 + i % 3}px;opacity:{0.25 + (i % 5) / 12:.2f}"></i>' for i in range(46))
+jag = lambda n, seed: ",".join(f"{100 - (seed * (i + 3) * 7) % 9}% {int(100 * i / n)}%" for i in range(n + 1))
+left_edge = ",".join(f"{(i * 5 + 3) % 8}% {int(100 * i / 10)}%" for i in range(11))
+right_edge = ",".join(f"{100 - (i * 7 + 2) % 9}% {int(100 - 100 * i / 10)}%" for i in range(11))
+matte_clip = f"polygon({left_edge},{right_edge})"
+bx0, bx1, by0, by1 = 80, 1000, STACK_TOP - 30, STACK_TOP + 3 * LH + 10
+bracket = lambda cls, x, y: f'<i class="bkt {cls}" style="left:{x}px;top:{y}px"></i>'
 parts.append(scene("turn", f'''
-  <div class="glow" id="tglow"></div>
-  <div class="stack" id="tword" style="top:560px">
-    <div class="line">{wd("t0", "فيه طريقة", 170, WHITE, False)}</div>
-    <div class="line">{wd("t1", "أذكى", 330, CYAN, True)}</div>
+  <svg class="grain" width="1080" height="1920" viewBox="0 0 1080 1920"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0.9 0"/></filter><rect width="1080" height="1920" filter="url(#nz)" opacity="0.28"/></svg>
+  <div class="vig"></div>{dust}
+  <div class="stack" style="top:{STACK_TOP}px">
+    <div class="line">{wd("t0", "تعالى", TS, BLACKINK, False, font=RK, weight="400", maxw=880)}</div>
+    <div class="line">{wd("t1", "أقولك", TS, BLACKINK, False, font=RK, weight="400", maxw=880)}</div>
+    <div class="line"><div class="mwrap"><i class="matte" id="matte" style="clip-path:{matte_clip}"></i>{wd("t2", "الحل", TS, PAPER, False, font=RK, weight="400", maxw=880)}</div></div>
   </div>
-  <i class="hline" id="thl"></i>
-  <div class="ringwrap"><i class="ring" id="ring"></i></div>'''))
-ev(b(8), "notify", 1, label="فيه طريقة", sound="ping", note=0)
-ev(b(8) + 0.2, "riser", 2, label="riser", t_end=DROP)
-ev(b(10), "slam", 2, label="أذكى", sound="hit_m")
-ev(b(10) + 0.01, "notify", 1, label="أذكى ping", sound="ping", note=2)
-ev(b(11), "click", 1, label="ring pulse 1", sound="tick_note", note=3)
-ev(b(12), "click", 1, label="ring pulse 2", sound="tick_note", note=4)
+  <svg class="doodle" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="scr" d="M250 {STACK_TOP + LH + int(LH*0.92)} C 330 {STACK_TOP + LH + int(LH*0.98)}, 410 {STACK_TOP + LH + int(LH*0.86)}, 500 {STACK_TOP + LH + int(LH*0.95)} S 700 {STACK_TOP + LH + int(LH*0.88)}, 830 {STACK_TOP + LH + int(LH*0.94)}" stroke="{REDINK}" stroke-width="14"/>
+    <path id="arw" d="M300 {by1 + 130} C 330 {by1 + 330}, 560 {by1 + 260}, 640 {by1 + 470}" stroke="{BLACKINK}" stroke-width="12"/>
+    <path id="arh" d="M590 {by1 + 420} L 645 {by1 + 490} L 700 {by1 + 410}" stroke="{BLACKINK}" stroke-width="12"/>
+    <g id="st1" stroke="{REDINK}" stroke-width="9"><path d="M140 300 v70 M105 335 h70 M115 310 l50 50 M165 310 l-50 50"/></g>
+    <g id="st2" stroke="{BLACKINK}" stroke-width="8"><path d="M930 {by1 + 120} v60 M900 {by1 + 150} h60 M908 {by1 + 128} l44 44 M952 {by1 + 128} l-44 44"/></g>
+  </svg>
+  {bracket("tl", bx0, by0)}{bracket("tr", bx1 - 70, by0)}{bracket("bl", bx0, by1 - 70)}{bracket("br", bx1 - 70, by1 - 70)}
+  <i class="wipe" id="wipe" style="clip-path:polygon({left_edge},{right_edge})"></i>
+  <i class="ink" id="ink"></i>'''))
+# sounds: brush wipe, three words, scribble, matte swish, arrow, and the ink circle that swallows the paper into the drop
+ev(b(9), "transition", 2, label="brush wipe", sound="brush")
+ev(b(9) + 0.25, "cut", 2, label="تعالى", sound="paper")
+ev(b(10), "cut", 2, label="أقولك", sound="paper")
+ev(b(10) + 0.2, "type", 1, label="underline scribble", t_end=b(10) + 0.45, sound="scribble")
+ev(b(11) - 0.1, "transition", 1, label="red matte", sound="whoosh_s")
+ev(b(11), "slam", 2, label="الحل", sound="hit_m")
+ev(b(11) + 0.05, "pop", 1, label="brackets", sound="card_in")
+ev(b(12), "type", 1, label="arrow", t_end=b(12) + 0.26, sound="scribble")
+ev(b(12), "notify", 1, label="doodle star", sound="ping", note=1)
+ev(b(9) + 0.1, "riser", 2, label="riser", t_end=DROP)
+ev(DROP - 0.05, "transition", 2, label="ink swallows the page", sound="suck")
 
 # ---- REVEAL on the drop: AI + CRM demo ----
 chat = f'''
@@ -244,25 +273,67 @@ gl = f'''
   <polyline id="b3line" points="80,560 200,470 300,500 420,330 530,260 640,110" stroke="{AQUA}" stroke-width="22"/>
   <path id="b3arrow" d="M590 100 L650 100 L650 160" stroke="{AQUA}" stroke-width="22"/>'''
 parts.append(benefit("b3", "مبيعات أكتر", svg(gl) + '<div class="badge" id="b3badge"><i class="tick on"></i><span class="ar">تم البيع</span></div>', WHITE, CYAN))
-# b4: network
-nodes = ""
-import math
-for i in range(6):
-    a = math.radians(i * 60 - 90)
-    x, y = 350 + 245 * math.cos(a), 350 + 245 * math.sin(a)
-    nodes += f'<line id="b4l{i}" x1="350" y1="350" x2="{x:.0f}" y2="{y:.0f}" stroke="{INK}" stroke-width="8" opacity=".55"/><circle id="b4n{i}" cx="{x:.0f}" cy="{y:.0f}" r="48" fill="{CYAN}" stroke="{INK}" stroke-width="8"/>'
-nodes += f'<circle id="b4c" cx="350" cy="350" r="78" fill="{INK}" stroke="none"/><circle cx="350" cy="350" r="34" fill="{AQUA}" stroke="none"/>'
-parts.append(benefit("b4", "كبّر شغلك", svg(nodes), INK, INK))
-# b5: tangle snaps into a line
-tangle = "M40 360 C140 60 240 660 340 340 S520 40 660 350 M40 330 C200 640 300 40 420 360 S580 600 660 380 M40 390 C180 150 330 560 400 300 S560 120 660 330"
-b5 = f'''<path id="b5t" d="{tangle}" stroke="{CYAN}" stroke-width="14" opacity=".9"/>
-  <line id="b5l" x1="40" y1="350" x2="660" y2="350" stroke="{AQUA}" stroke-width="26"/>
-  <circle id="b5d" cx="660" cy="350" r="34" fill="{AQUA}" stroke="none"/>'''
-parts.append(benefit("b5", "من غير وجع دماغ", svg(b5), WHITE, AQUA))
+# b4 «كبّر شغلك»: yellow flat infographic. Coin stacks grow like a bar chart, shops multiply, a dashed trend line climbs.
+COLX = [190, 360, 530, 700, 870]
+NCOIN = [1, 2, 4, 6, 9]
+BASE, STEP = 1640, 34
+coin_svg, tops = "", []
+for i, (cx, n) in enumerate(zip(COLX, NCOIN)):
+    for k in range(n):
+        y = BASE - 30 - k * STEP
+        coin_svg += (f'<g transform="translate({cx},{y})"><g id="cn{i}_{k}"><path d="M-70 0 v30 a70 20 0 0 0 140 0 v-30" fill="{YELLOW}" stroke="{CHAR}" stroke-width="6" stroke-linejoin="round"/>'
+                     f'<ellipse cx="0" cy="0" rx="70" ry="20" fill="{YELLOW}" stroke="{CHAR}" stroke-width="6"/><ellipse cx="0" cy="0" rx="38" ry="10" fill="none" stroke="{CHAR}" stroke-width="4"/></g></g>')
+    tops.append((cx, BASE - 30 - (n - 1) * STEP))
+trend = "M" + " L".join(f"{x} {y - 95}" for x, y in tops)
+YLEN = int(sum(math.dist((tops[i][0], tops[i][1] - 95), (tops[i + 1][0], tops[i + 1][1] - 95)) for i in range(len(tops) - 1))) + 10
+shop = lambda i, x: (f'<svg class="shop" id="sh{i}" style="left:{x}px;top:540px" width="190" height="200" viewBox="0 0 190 200" fill="none" stroke="{CHAR}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+                     f'<path d="M20 70 L35 20 H155 L170 70 Z" fill="#fff"/><path d="M20 70 q18 24 37 0 q19 24 38 0 q19 24 38 0 q19 24 37 0" fill="{CHAR}"/><rect x="30" y="86" width="130" height="96" fill="#fff"/>'
+                     f'<rect x="78" y="116" width="40" height="66" fill="{YELLOW}"/><rect x="42" y="102" width="26" height="26" fill="{YELLOW}"/><rect x="126" y="102" width="26" height="26" fill="{YELLOW}"/></svg>')
+parts.append(scene("b4", f'''
+  <div class="yw" id="yw">
+    <svg class="ylines" width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M0 150 H1080 M0 1790 H1080" stroke="{CHAR}" stroke-width="5" stroke-dasharray="26 18"/><path id="ydiag" d="M0 853 L1080 760" stroke="{CHAR}" stroke-width="5" stroke-dasharray="26 18"/></svg>
+    <div class="ypanel"></div>
+    <div class="stack" style="top:250px"><div class="line">{wd("b4w", "كبّر شغلك", 215, CHAR, False)}</div></div>
+    {shop(0, 150)}{shop(1, 445)}{shop(2, 740)}
+    <svg class="ychart" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 {BASE} H990" stroke="{CHAR}" stroke-width="8"/>{coin_svg}
+      <path id="ytrend" d="{trend}" stroke="{CHAR}" stroke-width="9"/>
+      <path id="yarr" d="M{tops[-1][0] - 52} {tops[-1][1] - 95 + 6} L{tops[-1][0] + 16} {tops[-1][1] - 140} L{tops[-1][0] + 26} {tops[-1][1] - 62}" stroke="{CHAR}" stroke-width="11"/>
+    </svg>
+  </div>'''))
+
+# b5 «من غير وجع دماغ»: duotone silhouette story. A stressed figure under a storm scribble relaxes as the scribble straightens into a line.
+# The whole figure is drawn by one function of the scene-local time (render5), so it is exact under any seek.
+parts.append(scene("b5", f'''
+  <div class="vw" id="vw">
+    <div class="vbg"></div><div class="vvig"></div>
+    <div class="vcap" id="vcap">{wd("b5w", "من غير وجع دماغ", 150, "#EDE3F7", False)}</div>
+    <svg class="vfig" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(540 1330) scale(1.3) translate(-540 -1330)">
+      <defs><radialGradient id="halog"><stop offset="0" stop-color="{V_LAV}" stop-opacity=".75"/><stop offset="1" stop-color="{V_LAV}" stop-opacity="0"/></radialGradient></defs>
+      <circle id="halo" cx="540" cy="1060" r="420" fill="url(#halog)" opacity="0"/>
+      <path id="tangle" d="M390 900 C 440 780, 570 980, 630 840 S 740 760, 700 890 S 520 780, 470 910 S 610 990, 680 905 S 560 830, 430 850" stroke="{V_LAV}" stroke-width="11"/>
+      <path id="calmline" d="M360 880 H720" stroke="#2DEBD0" stroke-width="16"/><circle id="calmdot" cx="720" cy="880" r="22" fill="#2DEBD0" stroke="none" opacity="0"/>
+      <g id="drops" fill="{V_LAV}" stroke="none"><path id="d0" d="M0 0 q-14 22 0 32 q14 -10 0 -32z"/><path id="d1" d="M0 0 q-14 22 0 32 q14 -10 0 -32z"/><path id="d2" d="M0 0 q-14 22 0 32 q14 -10 0 -32z"/></g>
+      <rect x="395" y="1160" width="290" height="300" rx="46" fill="#1a0838" stroke="none"/>
+      <path id="torso" d="" fill="#0B0420" stroke="{V_LAV}" stroke-width="3"/>
+      <rect id="neck" x="512" y="1120" width="56" height="80" fill="#0B0420" stroke="none"/>
+      <circle id="head" cx="540" cy="1085" r="60" fill="#0B0420" stroke="{V_LAV}" stroke-width="3"/>
+      <path id="armL" d="" stroke="#0B0420" stroke-width="46"/><path id="armR" d="" stroke="#0B0420" stroke-width="46"/>
+      <circle id="handL" r="30" fill="#0B0420" stroke="none"/><circle id="handR" r="30" fill="#0B0420" stroke="none"/>
+      <rect x="130" y="1440" width="820" height="46" rx="6" fill="#0B0420" stroke="{V_LAV}" stroke-width="3"/><rect x="190" y="1486" width="40" height="330" fill="#0B0420" stroke="none"/><rect x="850" y="1486" width="40" height="330" fill="#0B0420" stroke="none"/>
+      <path d="M410 1440 L430 1330 H650 L670 1440 Z" fill="#0B0420" stroke="{V_LAV}" stroke-width="3"/><circle cx="540" cy="1385" r="13" fill="{V_LAV}" stroke="none"/>
+      <g id="cup" opacity="0"><rect x="716" y="1384" width="62" height="56" rx="8" fill="#0B0420" stroke="{V_LAV}" stroke-width="3"/><path d="M778 1396 q28 4 0 34" stroke="{V_LAV}" stroke-width="6"/>
+        <path id="st0" d="M734 1366 q-14 -22 0 -42 q14 -20 0 -40" stroke="{V_LAV}" stroke-width="5"/><path id="st1" d="M760 1366 q-14 -22 0 -42 q14 -20 0 -40" stroke="{V_LAV}" stroke-width="5"/></g>
+      </g>
+    </svg>
+  </div>'''))
 benefit_words = ["وفّر وقتك", "إنتاجية أعلى", "مبيعات أكتر", "كبّر شغلك", "من غير وجع دماغ"]
 B = [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")]
-for i, t in enumerate(B):
+for i, t in enumerate(B[:3]):
     ev(t, "slam", 2, label=benefit_words[i], sound="hit_m")
+ev(B[3] + 0.05, "slam", 1, label=benefit_words[3], sound="hit_s")
+ev(B[4] + 0.2, "slam", 1, label=benefit_words[4], sound="hit_s")
 ev(B[0] + 0.2, "click", 1, label="clock ticks", sound="clock")
 ev(B[0] + 0.7, "click", 1, label="clock ticks", sound="clock")
 for i in range(4):
@@ -270,10 +341,24 @@ for i in range(4):
 ev(B[1] + 0.05, "riser", 1, label="bar fills", t_end=B[1] + 0.95, sound="grow")
 ev(B[2] + 0.05, "riser", 1, label="growth line", t_end=B[2] + 0.7, sound="grow")
 ev(B[2] + 0.62, "notify", 2, label="won badge", sound="chime_big")
-for i in range(6):
-    ev(B[3] + 0.1 + i * 0.1, "pop", 1, label=f"node {i + 1}", sound="bubble_note", note=i)
-ev(B[4] + 0.6, "transition", 2, label="tangle snaps shut", sound="snap_shut")
-ev(B[4] + 0.95, "notify", 1, label="clean line", sound="ping", note=4)
+# b4: yellow infographic. A panel slides in, shops appear one by one, coin stacks land column by column (rising notes), the trend line climbs
+ev(B[3] - 0.0, "transition", 1, label="yellow panel slides in", sound="card_in")
+for i in range(3):
+    ev(B[3] + 0.3 + i * 0.22, "pop", 1, label=f"shop {i + 1}", sound="card_in" if i == 0 else "bubble_note", note=i + 2)
+for i in range(5):
+    ev(B[3] + 0.28 + i * 0.15 + NCOIN[i] * 0.026, "pop", 1, label=f"coin stack {i + 1}", sound="coin_note", note=i)
+ev(B[3] + 1.1, "riser", 1, label="trend line climbs", t_end=B[3] + 1.6, sound="grow")
+ev(B[3] + 1.62, "notify", 2, label="arrow lands", sound="ping", note=6)
+# b5: duotone silhouette. Stress: heartbeat thumps and a glitchy stutter; calm: the scribble snaps into a line, an exhale, a soft note
+ev(B[4] + 0.0, "transition", 2, label="violet scene slides in", sound="whoosh_m")
+for i, tt in enumerate((0.15, 0.42, 0.66)):
+    ev(B[4] + tt, "slam", 1, label=f"heartbeat {i + 1}", sound="heartbeat")
+ev(B[4] + 0.3, "glitch", 1, label="stress stutter", sound="glitch")
+ev(B[4] + 0.58, "glitch", 1, label="stress stutter", sound="glitch")
+ev(B[4] + 0.9, "transition", 2, label="scribble snaps into a line", sound="snap_shut")
+ev(B[4] + 1.0, "air", 1, label="exhale", sound="exhale")
+ev(B[4] + 1.35, "notify", 2, label="calm", sound="chime_big")
+ev(B[4] + 1.5, "notify", 1, label="steam note", sound="ping", note=3)
 
 # ---- CTA ----
 parts.append(scene("cta", f'''
@@ -336,14 +421,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:@DARK@}
 .frag.row i{display:block;width:38px;height:38px;border:7px solid @CYAN@;border-radius:10px}
 .frag.row b{display:block;height:16px;border-radius:8px;background:@CYAN@;flex:1}
 #sc_p1 .frag,#sc_p3 .frag{filter:none}
-/* collapse */
-.ctr{position:absolute;left:540px;top:960px;width:0;height:0}
-.bit{position:absolute;width:80px;height:80px;border-radius:22px;border:8px solid @CYAN@;opacity:.9}
-.dot{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:@CYAN@;box-shadow:0 0 90px 30px rgba(25,182,255,.55)}
-/* turn */
-.hline{position:absolute;left:0;top:556px;width:1080px;height:8px;background:@CYAN@;transform-origin:100% 50%;box-shadow:0 0 30px 6px rgba(25,182,255,.5)}
-.ringwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center}
-.ring{display:block;width:260px;height:260px;border-radius:50%;border:62px solid @CYAN@}
+/* question */
+/* grunge-paper beat */
+.grain{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
+.vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(60,40,15,.28) 100%)}
+.dust{position:absolute;border-radius:50%;background:#2a2118}
+.mwrap{position:relative;padding:0 70px}
+.matte{position:absolute;left:0;right:0;top:6%;bottom:2%;background:@REDINK@;transform-origin:100% 50%}
+.mwrap .wd{position:relative}
+.doodle{position:absolute;left:0;top:0;pointer-events:none}
+.bkt{position:absolute;width:70px;height:70px;border:0 solid @BLACKINK@}
+.bkt.tl{border-left-width:9px;border-top-width:9px}.bkt.tr{border-right-width:9px;border-top-width:9px}
+.bkt.bl{border-left-width:9px;border-bottom-width:9px}.bkt.br{border-right-width:9px;border-bottom-width:9px}
+.wipe{position:absolute;left:0;top:0;width:1300px;height:1920px;background:@REDINK@}
+.ink{position:absolute;left:480px;top:900px;width:120px;height:120px;border-radius:50%;background:@DARK@;opacity:0}
 /* reveal */
 .head{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .chip{display:block;direction:ltr;font-weight:800;font-size:76px;color:@DARK@;background:@AQUA@;border-radius:60px;padding:6px 40px 10px;margin-top:6px;font-family:'Alexandria',sans-serif}
@@ -390,19 +481,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:@DARK@}
 .e2{opacity:.28;transform:scaleY(-1);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
 .lw.e2{top:1018px}
 .kwpill{position:absolute;left:0;top:1360px;width:1080px;display:flex;justify-content:center}
+.yw,.vw{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ylines,.ychart,.vfig{position:absolute;left:0;top:0}
+.ypanel{position:absolute;left:0;top:760px;width:1080px;height:1160px;background:#fff;clip-path:polygon(0 8%,100% 0,100% 100%,0 100%)}
+.shop{position:absolute}
+.vbg{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#461A6C 0%,#270442 45%,#0D001D 100%)}
+.vvig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 40%,rgba(5,0,15,.55) 100%)}
+.vcap{position:absolute;left:0;top:250px;width:1080px;display:flex;justify-content:center}
 .kwpill span{display:block;font-size:84px;font-weight:800;color:@CYAN@;border:6px solid @CYAN@;border-radius:80px;padding:6px 76px 14px;box-shadow:0 0 50px rgba(25,182,255,.4)}
 #flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none;z-index:50}
 """
-for k, v in {"DARK": DARK, "CYAN": CYAN, "AQUA": AQUA, "WHITE": WHITE, "INK": INK}.items():
+for k, v in {"DARK": DARK, "CYAN": CYAN, "AQUA": AQUA, "WHITE": WHITE, "INK": INK, "REDINK": REDINK, "BLACKINK": BLACKINK, "PAPER": PAPER}.items():
     CSS = CSS.replace(f"@{k}@", v)
 
 # ---------------- js ----------------
 T = {
-    "hook": HOOK_T, "hook_end": b(3), "pain": [S[p][1] for p in ("p1", "p2", "p3", "p4")], "col": [b(7), b(8)], "turn": b(8), "turn2": b(10),
-    "ring": [b(11), b(12)], "drop": DROP, "d": [d(k) for k in range(0, 36)], "ben": [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")],
+    "hook": HOOK_T, "hook_end": b(3), "pain": [S[p][1] for p in ("p1", "p2", "p3", "p4")], "q": [b(7), b(8)], "turn": b(9), "tb": [b(9), b(10), b(11), b(12)],
+    "drop": DROP, "d": [d(k) for k in range(0, 36)], "ben": [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")],
     "cta": S["cta"][1], "key": S["cta"][1] + 0.5, "trial": S["cta"][1] + 1.0, "end": S["end"][1], "rev_end": S["rev"][2],
 }
 BG = [[0.0, DARK]] + [[s[1], s[3]] for s in SCENES[1:]]
+BG.append([b(8), DARK])                       # the question word flips from light to dark on the second beat
+BG.sort(key=lambda x: x[0])
 JS = """
 const T = @T@;
 const BG = @BG@;
@@ -429,24 +529,32 @@ tl.fromTo('#h3',{scale:1},{scale:1.06,duration:T.hook_end-T.hook[3]-0.02,ease:'n
   kick(t,14,i+1);
 });
 
-// COLLAPSE: fragments are pulled into one point, then the point lights up
-const BITS = @BITS@;
-BITS.forEach((v,i) => tl.fromTo('#bit'+i,{x:0,y:0,scale:1,opacity:0.9},{x:-v[0],y:-v[1],scale:0.25,opacity:0,duration:0.4,ease:'power3.in'},T.col[0]+i*0.012));
-tl.fromTo('#cdot',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:'back.out(3)'},T.col[0]+0.2);
+// QUESTION: one giant word, flips from light to dark on the second beat
+slam('#qw',T.q[0],1.7,0.1); kick(T.q[0],18,0); flash(T.q[0],0.4,0.1);
+tl.set('#qw',{color:'@INK@'},0);
+tl.set('#qw',{color:'@CYAN@'},T.q[1]);
+tl.fromTo('#qw',{scale:1},{scale:1.05,duration:T.q[1]-T.q[0]-0.03,ease:'none'},T.q[0]+0.1);
+tl.fromTo('#qw',{rotation:-3,scale:1.12},{rotation:0,scale:1,duration:0.28,ease:'elastic.out(1,0.45)'},T.q[1]);
+kick(T.q[1],16,1);
 
-// TURN: line draws, phrase builds, word 2 slams, ring pulses then zooms through the drop
-slam('#t0',T.turn,1.3,0.12);
-tl.fromTo('#thl',{scaleX:0,opacity:1},{scaleX:1,opacity:1,duration:0.45,ease:'power3.out'},T.turn);
-tl.fromTo('#tglow',{opacity:0.3},{opacity:1,duration:@DROPMINUS@,ease:'power2.in'},T.turn);
-slam('#t1',T.turn2,1.7,0.12); kick(T.turn2,16,1);
-tl.set('#tword',{opacity:1,scale:1},0);
-tl.fromTo('#tword',{opacity:1,scale:1},{opacity:0,scale:0.86,duration:0.1,ease:'power2.in'},T.ring[0]-0.06);
-tl.fromTo('#thl',{opacity:1},{opacity:0,duration:0.1},T.ring[0]-0.06);
-tl.set('#ring',{scale:1,opacity:0},0);
-tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[0]);
-tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[1]);
-tl.fromTo('#ring',{scale:1,opacity:1},{scale:16,opacity:1,duration:@RINGZ@,ease:'power3.in'},T.ring[1]+0.16);
-[T.ring[0],T.ring[1]].forEach((t,k) => { flash(t,0.25,0.08); kick(t,10,k); });
+// SOLUTION LEAD-IN (grunge paper): a red brush covers the frame and sweeps away; ink words land; a red matte brushes in behind the last word;
+// doodles are drawn by hand; an ink circle swallows the page into the drop
+tl.set('#wipe',{x:0},0);
+tl.fromTo('#wipe',{x:0},{x:-1500,duration:0.3,ease:'power3.in'},T.tb[0]);
+['#t0','#t1'].forEach((s,i) => { tl.set(s,{opacity:0},0); tl.fromTo(s,{scale:1.35,opacity:0,rotation:i?2:-2},{scale:1,opacity:1,rotation:0,duration:0.14,ease:'power4.out'},T.tb[0]+0.25+i*(T.tb[1]-T.tb[0]-0.25)); });
+tl.set('#scr',{strokeDasharray:700,strokeDashoffset:700},0);
+tl.fromTo('#scr',{strokeDashoffset:700},{strokeDashoffset:0,duration:0.25,ease:'power2.out'},T.tb[1]+0.2);
+tl.set('#matte',{scaleX:0},0); tl.set('#t2',{opacity:0},0);
+tl.fromTo('#matte',{scaleX:0},{scaleX:1,duration:0.2,ease:'power3.out'},T.tb[2]-0.1);
+tl.fromTo('#t2',{scale:1.4,opacity:0,rotation:-3},{scale:1,opacity:1,rotation:0,duration:0.13,ease:'power4.out'},T.tb[2]);
+kick(T.tb[2],14,2);
+['tl','tr','bl','br'].forEach((c,i) => { tl.set('.bkt.'+c,{scale:0,opacity:0},0); tl.fromTo('.bkt.'+c,{scale:0,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'back.out(3)'},T.tb[2]+0.05+i*0.04); });
+tl.set('#arw',{strokeDasharray:600,strokeDashoffset:600},0); tl.set('#arh',{strokeDasharray:200,strokeDashoffset:200},0);
+tl.fromTo('#arw',{strokeDashoffset:600},{strokeDashoffset:0,duration:0.18,ease:'power2.out'},T.tb[3]);
+tl.fromTo('#arh',{strokeDashoffset:200},{strokeDashoffset:0,duration:0.08,ease:'power2.out'},T.tb[3]+0.18);
+['#st1','#st2'].forEach((s,i) => { tl.set(s,{opacity:0,scale:0.2,svgOrigin:i?'930 1500':'140 335'},0); tl.fromTo(s,{opacity:0,scale:0.2},{opacity:1,scale:1,duration:0.2,ease:'back.out(3)'},T.tb[3]-0.2+i*0.12); });
+tl.set('#ink',{scale:0.3,opacity:0},0);
+tl.fromTo('#ink',{scale:0.3,opacity:1},{scale:22,opacity:1,duration:@INKZ@,ease:'power3.in'},T.tb[3]+0.06);
 
 // REVEAL on the drop
 flash(T.drop,0.95,0.14); kick(T.drop,20,0);
@@ -515,14 +623,54 @@ tl.set('#b3line',{strokeDasharray:len3,strokeDashoffset:len3},0); tl.set('#b3arr
 tl.fromTo('#b3line',{strokeDashoffset:len3},{strokeDashoffset:0,duration:0.65,ease:'power2.out'},T.ben[2]+0.05);
 tl.fromTo('#b3arrow',{opacity:0},{opacity:1,duration:0.05},T.ben[2]+0.62);
 tl.fromTo('#b3badge',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.ben[2]+0.6);
-// b4 network grows
-[0,1,2,3,4,5].forEach(i => { tl.fromTo('#b4l'+i,{opacity:0},{opacity:0.55,duration:0.05},T.ben[3]+0.1+i*0.1); tl.fromTo('#b4n'+i,{scale:0,svgOrigin:'350 350',opacity:0},{scale:1,svgOrigin:'350 350',opacity:1,duration:0.2,ease:'back.out(3)'},T.ben[3]+0.1+i*0.1); });
-tl.fromTo('#b4c',{scale:0.6,svgOrigin:'350 350'},{scale:1,svgOrigin:'350 350',duration:0.25,ease:'back.out(3)'},T.ben[3]);
-// b5 tangle collapses, a clean line is drawn
-tl.set('#b5l',{strokeDasharray:620,strokeDashoffset:620},0); tl.set('#b5d',{opacity:0},0);
-tl.fromTo('#b5t',{opacity:0.95,scale:1,svgOrigin:'350 350'},{opacity:0,scale:0.3,svgOrigin:'350 350',duration:0.4,ease:'power3.in'},T.ben[4]+0.35);
-tl.fromTo('#b5l',{strokeDashoffset:620},{strokeDashoffset:0,duration:0.35,ease:'power3.out'},T.ben[4]+0.6);
-tl.fromTo('#b5d',{opacity:0},{opacity:1,duration:0.05},T.ben[4]+0.9);
+// b4 (yellow flat infographic): the panel slides in, shops appear, coin stacks land column by column, the trend line climbs
+const B4 = T.ben[3];
+tl.fromTo('#yw',{x:700,opacity:0},{x:0,opacity:1,duration:0.26,ease:'power3.out'},B4);
+[0,1,2].forEach(i => { tl.set('#sh'+i,{scale:0,opacity:0,transformOrigin:'50% 100%'},0); tl.fromTo('#sh'+i,{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(2.5)'},B4+0.3+i*0.22); });
+const NC = @NCOIN@;
+NC.forEach((n,i) => { for (let k=0;k<n;k++) tl.fromTo('#cn'+i+'_'+k,{y:-300,opacity:0},{y:0,opacity:1,duration:0.16,ease:'power2.in'},B4+0.28+i*0.15+k*0.026); });
+tl.set('#ytrend',{strokeDasharray:@YLEN@,strokeDashoffset:@YLEN@},0);
+tl.fromTo('#ytrend',{strokeDashoffset:@YLEN@},{strokeDashoffset:0,duration:0.45,ease:'power1.inOut'},B4+1.15);
+tl.set('#yarr',{strokeDasharray:200,strokeDashoffset:200},0);
+tl.fromTo('#yarr',{strokeDashoffset:200},{strokeDashoffset:0,duration:0.12,ease:'power2.out'},B4+1.6);
+
+// b5 (duotone silhouette): the whole figure is a function of the scene's own time, so it is exact under any seek
+const B5 = T.ben[4];
+tl.fromTo('#vw',{x:600,opacity:0},{x:0,opacity:1,duration:0.26,ease:'power3.out'},B5);
+tl.fromTo('#vcap',{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0px)',duration:0.35,ease:'power2.out'},B5+0.15);
+const P5 = {tt:0};
+const lerp = (a,b,t) => a+(b-a)*t;
+const sm = (a,b,x) => { const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+const hsh = (k,sd) => { const v=Math.sin(k*12.9898+sd*78.233)*43758.5453; return v-Math.floor(v)-0.5; };
+const $ = (id) => document.getElementById(id);
+const EC = {L:[410,1345],R:[670,1345]}, HC = {L:[392,1416],R:[690,1416]};     // calm: forearms resting on the desk, one hand by the cup
+const ES = {L:[385,1195],R:[695,1195]}, HS = {L:[468,1112],R:[612,1112]};      // stressed: hands pressed to the head
+const DROPS = [[470,1040],[618,1030],[648,1112]];
+function render5(tt) {
+  const s = 1 - sm(0.85,1.25,tt);                  // 1 = stressed, 0 = calm
+  const fr = Math.floor(tt*14);                    // low frame rate: the stress jitters in steps
+  const j = (k,amp) => hsh(fr,k)*2*amp*s;
+  const up = 16*s;
+  $('head').setAttribute('cx',540+j(2,3)); $('head').setAttribute('cy',1085+30*s+j(1,3));
+  $('torso').setAttribute('d',`M428 ${1285-up} Q438 ${1196-up} 540 ${1186-up+20*s} Q642 ${1196-up} 652 ${1285-up} L662 1445 L418 1445 Z`);
+  const SL=[447,1262-up], SR=[633,1262-up];
+  [['L',SL,'armL','handL',4],['R',SR,'armR','handR',7]].forEach(([k,S0,arm,hand,sd]) => {
+    const E=[lerp(EC[k][0],ES[k][0],s)+j(sd,3), lerp(EC[k][1],ES[k][1],s)+j(sd+1,3)];
+    const H=[lerp(HC[k][0],HS[k][0],s)+j(sd+2,4), lerp(HC[k][1],HS[k][1],s)+j(sd+3,4)];
+    $(arm).setAttribute('d',`M${S0[0]} ${S0[1]} L${E[0]} ${E[1]} L${H[0]} ${H[1]}`);
+    $(hand).setAttribute('cx',H[0]); $(hand).setAttribute('cy',H[1]);
+  });
+  DROPS.forEach((d,i) => { const f=((tt*2.2+i*0.33)%1)*46; $('d'+i).setAttribute('transform',`translate(${d[0]} ${d[1]+f})`); $('d'+i).setAttribute('opacity',Math.max(0,s*(1-f/46))); });
+  $('tangle').setAttribute('transform',`translate(540 880) rotate(${j(3,6)}) scale(${0.3+0.7*s}) translate(-540 -880)`);
+  $('tangle').setAttribute('opacity',Math.min(1,s*1.5));
+  $('calmline').setAttribute('stroke-dasharray',380); $('calmline').setAttribute('stroke-dashoffset',380*s);
+  $('calmdot').setAttribute('opacity',s<0.12?1:0);
+  $('halo').setAttribute('opacity',0.9*(1-s));
+  $('cup').setAttribute('opacity',Math.min(1,(1-s)*1.5));
+  [0,1].forEach(i => { const f=((tt*0.9+i*0.5)%1); $('st'+i).setAttribute('transform',`translate(0 ${-f*26})`); $('st'+i).setAttribute('opacity',(1-s)*(1-f)); });
+}
+tl.fromTo(P5,{tt:0},{tt:@B5DUR@,duration:@B5DUR@,ease:'none',onUpdate:() => render5(P5.tt)},B5);
+render5(0);
 
 // CTA
 slam('#c0',T.cta,1.45,0.1); kick(T.cta,12,1);
@@ -546,8 +694,8 @@ window.__timelines = window.__timelines || {};
 window.__timelines['main'] = tl;
 tl.seek(0);
 """
-JS = (JS.replace("@BITS@", json.dumps(BITS)).replace("@T@", json.dumps(T)).replace("@BG@", json.dumps(BG))
-      .replace("@DROPMINUS@", f"{round(DROP - S['turn'][1], 3)}").replace("@RINGZ@", f"{round(DROP - (b(12) + 0.16), 3)}"))
+JS = (JS.replace("@T@", json.dumps(T)).replace("@BG@", json.dumps(BG))
+      .replace("@NCOIN@", json.dumps(NCOIN)).replace("@YLEN@", str(YLEN)).replace("@B5DUR@", f"{S['b5'][2] - S['b5'][1]:.3f}").replace("@INKZ@", f"{round(DROP - (b(12) + 0.06), 3)}").replace("@INK@", BLACKINK).replace("@CYAN@", CYAN))
 
 HTML = f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -555,7 +703,7 @@ HTML = f"""<!doctype html>
 <meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
 <title>Veyrox AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=Rakkas&display=block" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>{CSS}</style>
 </head>

@@ -57,6 +57,7 @@ KINDS = {
     "shutter": ("camera", {1: "pop", 2: "pop", 3: "pop"}),
     "notify": ("notify", {1: "chime", 2: "chime", 3: "chime_big"}),
     "bass": ("bass", {1: "hit_s", 2: "bass_hit", 3: "bass_hit"}),
+    "air": ("whoosh", {1: "whoosh_s", 2: "whoosh_s", 3: "whoosh_m"}),     # soft ambience (exhales, stirs): never judged as edit-carrying
 }
 
 # layer = (pool, peak dBFS before mixdown levelling, delay vs the event in s (negative = before), pitch, pan, align)
@@ -101,11 +102,16 @@ RECIPES = {
     "clock":       [("clock_tick", -11, 0, (-1, 1), None, "attack"), ("clock_tick", -15, 0.25, (-1, 2), None, "attack")],
     "tick_note":   [("tick_hit", -12, 0, "note", (-0.25, 0.25), "attack")],
     "bubble_note": [("bubble", -12, 0, "note", (-0.4, 0.4), "attack")],
-    "grow":        [("riser", -17, 0, (2, 4), None, "peak_end"), ("sparkle_hit", -20, 0.0, "tune", None, "attack")],
+    "grow":        [("riser", -12, 0, (2, 4), None, "peak_end"), ("sparkle_hit", -19, 0.0, "tune", None, "attack")],
     "snap_shut":   [("whoosh_long", -10, -0.2, (-1, 1), None, "peak"), ("tick_hit", -11, 0, (-2, 0), None, "attack"), ("sparkle_hit", -22, 0.06, "tune", None, "attack")],
     "logo":        [("sub_big", -5, 0, (-2, 0), None, "attack"), ("logo", -12, 0, (0, 0), None, "attack"), ("snap_hit", -9, 0, (-2, 0), None, "attack"),
                     ("sparkle_hit", -15, 0.05, "tune", None, "attack")],
     "ping":        [("sparkle_hit", -14, 0, "note", (0.0, 0.0), "attack")],
+    "brush":       [("whoosh_short", -9, -0.04, (-3, 0), "alt", "peak"), ("paper", -12, 0.0, (-2, 1), None, "attack"), ("thump_small", -16, 0.0, (-4, -1), None, "attack")],
+    "scribble":    [("scribble", -13, 0, (-1, 1), None, "onset")],
+    "coin_note":   [("coin", -11, 0, "note", (-0.4, 0.4), "attack"), ("thump_small", -19, 0.0, (-3, 0), None, "attack")],
+    "heartbeat":   [("sub_short", -9, 0, (-5, -2), None, "attack"), ("thump_small", -15, 0.14, (-6, -3), None, "attack")],
+    "exhale":      [("whoosh_long", -15, 0, (-7, -4), None, "peak")],
 }
 
 PROFILE_PITCH = {"clean": 0.0, "punchy": 0.0, "cinematic": -1.0, "glitchy": 1.0, "soft": -1.0}

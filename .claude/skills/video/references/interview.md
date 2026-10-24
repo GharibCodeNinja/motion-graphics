@@ -47,3 +47,6 @@ free-text topic so `rank_styles.py` can match keywords.
 
 ## After the first render
 Ask the client to watch once WITHOUT explanation and tell you (a) the first thing they could not follow and (b) any sound that felt repetitive or out of place. These two questions found the biggest problems on the first real project. Offer to retime or re-draw sounds for those moments only.
+
+## When the client writes Arabic in Latin letters ("mazhe2tsh?")
+Clients often type Arabic phrases in transliteration (Arabizi, with digits for letters: 2 = ء/أ, 3 = ع, 5/7 = خ/ح). Convert to Arabic script yourself, restate the Arabic and its English meaning in your next message, and let the client correct it; never leave a guess unannounced. Example from the Veyrox project: "mazhe2tsh?" = «مزهقتش؟» (haven't you had enough?), "t3ala a'olk el hal" = «تعالى أقولك الحل» (come, I'll tell you the solution).

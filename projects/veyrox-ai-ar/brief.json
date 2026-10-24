@@ -6,7 +6,7 @@
     "audience": "Owners of small and mid-size businesses in the Arab world, overwhelmed by manual follow-ups and scattered tools.",
     "platform": "Instagram Reels / TikTok / YouTube Shorts",
     "format": "9:16",
-    "duration_s": 24.5,
+    "duration_s": 26,
     "language": "ar",
     "dialect": "Egyptian",
     "direction": "rtl",
@@ -59,6 +59,6 @@
       "per-letter animation of Arabic text (it breaks the joined letters)"
     ],
     "avoid_styles": [],
-    "script_edits": "v2: hook changed to «كل يوم نفس الشغل؟»; beat 10 CTA changed to leave a comment for the free trial (was: free audit). v3: AI + CRM reveal extended from 3.5 s to 8 s with step captions (client could not follow it); video 24.5 s."
+    "script_edits": "v2: hook changed to «كل يوم نفس الشغل؟»; beat 10 CTA changed to leave a comment for the free trial (was: free audit). v3: AI + CRM reveal extended from 3.5 s to 8 s with step captions (client could not follow it); video 24.5 s. v4: question beat «مزهقتش؟» added; «فيه طريقة أذكى» replaced by «تعالى أقولك الحل» in a different style (grunge paper), top line removed. v5: «كبّر شغلك» and «من غير وجع دماغ» got new relevant visuals in their own styles (yellow flat infographic, duotone silhouette)."
   }
 }

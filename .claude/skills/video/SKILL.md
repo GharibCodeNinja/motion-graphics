@@ -112,3 +112,6 @@ Ask which styles (propose two or three from the ranking, each with what makes it
 - No style fits the brief: say which part does not fit, propose the closest, and offer `/add-style <link>` for a reference the client likes.
 - A niche has no references: rank on format, energy and tone only and say that the niche evidence is empty.
 - A script, audio or render check fails: fix and re-run, do not present a failing result as finished.
+
+## Revision requests on a finished video
+A client's note usually names a beat ("the second one", "kabar shoghlak"). Treat each note as a script edit: write the next script version, say what changed, rebuild only that beat if possible, keep sound events tied to the new timings (everything is derived from `SCENES`), re-run `sfx_plan.py`, `mixdown.py`, `check`, a snapshot of the changed frames, the render and `verify_render.py`. Never present a version whose verification fails; fix the cause (here: a 0.35 s riser, and a mix that did not duck under whooshes).

@@ -1,0 +1,584 @@
+"""Generates index.html and timeline.json for the Veyrox AI Arabic reel (script v3, beat-flip type + glass UI blend).
+
+Timing comes from the measured track (Let's Move, 120.2 BPM):
+  * build-up pulses  b(k) = 0.238 + 0.4992 k   (hook, pain flips, turn)
+  * drop pulses      d(k) = 6.5   + 0.4992 k   (reveal, benefits, CTA, end card); the drop's first hit lands at 6.5 s
+Arabic is animated per WORD only (never per letter) so the joined letters stay intact.
+Run:  python3 build.py   then  python3 ../../scripts/sfx_plan.py . --profile punchy ; python3 ../../scripts/mixdown.py .
+"""
+import json
+import math
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SH = 9                                                # the reveal runs 9 beats longer than in script v2 (8 s instead of 3.5 s, about 1.5 s per step)
+P, A0, DROP = 0.4992, 0.238, 6.5
+W, H = 1080, 1920
+DUR = round(6.5 + 0.4992 * (22 + SH) + 2.5, 2)       # end card holds 2.5 s
+b = lambda k: round(A0 + P * k, 3)
+d = lambda k: round(DROP + P * k, 3)
+
+DARK, DARK2, LIGHT, INK = "#04141C", "#072734", "#CFF3FF", "#04141C"
+CYAN, AQUA, WHITE = "#19B6FF", "#2DEBD0", "#F2FBFF"
+
+# ---------------- timeline of scenes ----------------
+HOOK_T = [0.0, b(0), b(1), b(2)]                       # four words
+SCENES = [  # id, start, end, bg
+    ("hook", 0.0, b(3), DARK),
+    ("p1", b(3), b(4), LIGHT), ("p2", b(4), b(5), DARK), ("p3", b(5), b(6), LIGHT), ("p4", b(6), b(7), DARK),
+    ("col", b(7), b(8), DARK),
+    ("turn", b(8), DROP, DARK),
+    ("rev", DROP, d(7 + SH), DARK),
+    ("b1", d(7 + SH), d(9 + SH), DARK), ("b2", d(9 + SH), d(11 + SH), LIGHT), ("b3", d(11 + SH), d(13 + SH), DARK), ("b4", d(13 + SH), d(15 + SH), LIGHT),
+    ("b5", d(15 + SH), d(18 + SH), DARK),
+    ("cta", d(18 + SH), d(22 + SH), DARK),
+    ("end", d(22 + SH), DUR, DARK),
+]
+S = {s[0]: s for s in SCENES}
+EV = []  # sound events: written to timeline.json
+
+
+def ev(t, kind, intensity=2, label=None, t_end=None, sound=None, note=None):
+    e = {"t": round(t, 3), "kind": kind, "intensity": intensity}
+    if sound:
+        e["sound"] = sound
+    if note is not None:
+        e["note"] = note
+    if label:
+        e["label"] = label
+    if t_end is not None:
+        e["t_end"] = round(t_end, 3)
+    EV.append(e)
+
+
+# ---------------- text fitting (real browser measurements, cached) ----------------
+WCACHE = HERE / "text_widths.json"
+_W = json.loads(WCACHE.read_text()) if WCACHE.exists() else {}
+
+
+def width100(text):
+    """Rendered width of the text at 100px Alexandria 800, measured in headless Chrome."""
+    if text not in _W:
+        out = subprocess.run(["node", str(HERE / "measure_text.mjs"), json.dumps([text], ensure_ascii=False)], capture_output=True, text=True, check=True).stdout
+        _W.update(json.loads(out.strip().splitlines()[-1]))
+        WCACHE.write_text(json.dumps(_W, ensure_ascii=False, indent=0))
+    return _W[text]
+
+
+MAXW = 920  # keeps every word inside the 1080 frame with a 80px margin each side, also while it scales up during a slam
+
+
+def fit(text, size, maxw=MAXW):
+    return min(size, int(maxw / width100(text) * 100))
+
+
+# ---------------- html helpers ----------------
+def wd(id_, text, size, color, echo=True, extra="", maxw=MAXW):
+    """An Arabic word or phrase with its faded mirrored echo underneath (the reference's signature)."""
+    size = fit(text, size, maxw)
+    e = f'<span class="e" aria-hidden="true" data-layout-ignore>{text}</span>' if echo else ""
+    return f'<div class="wd" id="{id_}" style="font-size:{size}px;color:{color};{extra}"><span class="m">{text}</span>{e}</div>'
+
+
+def scene(id_, inner):
+    _, s0, s1, _ = S[id_]
+    return f'<div class="clip sc" id="sc_{id_}" data-start="{s0}" data-duration="{round(s1 - s0, 3)}" data-track-index="1">{inner}</div>'
+
+
+def box(cls, x, y, w, h, style="", inner=""):
+    return f'<div class="{cls}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style}">{inner}</div>'
+
+
+parts = []
+
+# ---- HOOK: كل يوم نفس الشغل؟ ----
+hook_words = ["كل", "يوم", "نفس", "الشغل؟"]
+HS = int(min(250, (MAXW - 44) / ((width100("كل") + width100("يوم")) / 100)))   # "كل يوم" shares one line
+parts.append(scene("hook", f'''
+  <div class="stack" style="top:470px">
+    <div class="line">{wd("h0", "كل", HS, CYAN, echo=False)}{wd("h1", "يوم", HS, CYAN, echo=False)}</div>
+    <div class="line">{wd("h2", "نفس", 250, CYAN, echo=False)}</div>
+    <div class="line">{wd("h3", "الشغل؟", 250, AQUA, echo=True)}</div>
+  </div>'''))
+for i, (t, snd, inten) in enumerate(zip(HOOK_T, ["hit_s", "hit_s", "hit_m", "hit_l"], [1, 1, 2, 3])):
+    ev(t, "slam", inten, label=hook_words[i], sound=snd)          # the hook builds: light, light, medium, heavy
+
+# ---- PAIN: four hard flips with a UI fragment behind each ----
+def bubbles():
+    r = ""
+    for i, (x, y, w, rot, side) in enumerate([(90, 250, 520, -4, 0), (380, 420, 600, 3, 1), (140, 1280, 640, 2, 0), (330, 1460, 560, -3, 1), (110, 1630, 480, 4, 0)]):
+        r += box("frag bub", x, y, w, 110, f"transform:rotate({rot}deg);border-radius:{50 if side else 50}px;", "")
+    return r
+
+
+def cards():
+    r = ""
+    for i, (x, y, rot) in enumerate([(70, 190, -6), (400, 340, 5), (740, 230, -3), (160, 1330, 4), (520, 1480, -5), (800, 1300, 6)]):
+        r += box("frag card", x, y, 250, 150, f"transform:rotate({rot}deg);", '<i class="av"></i><b></b><b class="s"></b>')
+    return r
+
+
+def files():
+    r = ""
+    for i, (x, y, rot) in enumerate([(80, 230, -18), (420, 150, 14), (770, 300, -8), (130, 1350, 12), (480, 1540, -15), (790, 1400, 20), (300, 1230, 7)]):
+        r += box("frag file", x, y, 170, 215, f"transform:rotate({rot}deg);", "<b></b><b class='s'></b><b class='s'></b>")
+    return r
+
+
+def rows():
+    r = ""
+    for i in range(6):
+        y = 1270 + i * 100
+        r += box("frag row", 150, y, 780, 78, "", "<i></i><b></b>")
+    r += box("frag row", 150, 240, 780, 78, "", "<i></i><b></b>") + box("frag row", 150, 345, 780, 78, "", "<i></i><b></b>")
+    return r
+
+
+pain = [("p1", "رسايل", "بتضيع", bubbles()), ("p2", "عملاء", "بتتنسي", cards()), ("p3", "ملفات", "متلخبطة", files()), ("p4", "شغل", "بيتكرر", rows())]
+for pid, l1, l2, frag in pain:
+    ink = INK if S[pid][3] == LIGHT else WHITE
+    parts.append(scene(pid, f'<div class="fr">{frag}</div><div class="stack" style="top:640px"><div class="line">{wd(pid + "a", l1, 215, ink, False)}</div><div class="line">{wd(pid + "b", l2, 215, ink, False)}</div></div>'))
+    # each flip sounds like what it says: a message ping, a wrong-answer buzz, shuffled paper, a ticking clock
+    ev(S[pid][1], "cut", 2, label=l1 + " " + l2, sound={"p1": "message_in", "p2": "wrong", "p3": "paper", "p4": "clock"}[pid])
+ev(S["p3"][1], "glitch", 1, label="files a mess", sound="glitch")
+
+# ---- COLLAPSE: everything pulls into one point ----
+cl = ""
+BITS = []
+for i in range(10):
+    ang = math.radians(i * 36 + 12)
+    sx, sy = round(math.cos(ang) * 470), round(math.sin(ang) * 470)
+    BITS.append([sx, sy])
+    cl += f'<i class="bit" id="bit{i}" style="left:{sx - 40}px;top:{sy - 40}px"></i>'
+parts.append(scene("col", f'<div class="ctr">{cl}<i class="dot" id="cdot"></i></div>'))
+ev(S["col"][1] + 0.3, "transition", 2, label="collapse", sound="suck")
+
+# ---- TURN: فيه طريقة أذكى  + riser into the drop ----
+parts.append(scene("turn", f'''
+  <div class="glow" id="tglow"></div>
+  <div class="stack" id="tword" style="top:560px">
+    <div class="line">{wd("t0", "فيه طريقة", 170, WHITE, False)}</div>
+    <div class="line">{wd("t1", "أذكى", 330, CYAN, True)}</div>
+  </div>
+  <i class="hline" id="thl"></i>
+  <div class="ringwrap"><i class="ring" id="ring"></i></div>'''))
+ev(b(8), "notify", 1, label="فيه طريقة", sound="ping", note=0)
+ev(b(8) + 0.2, "riser", 2, label="riser", t_end=DROP)
+ev(b(10), "slam", 2, label="أذكى", sound="hit_m")
+ev(b(10) + 0.01, "notify", 1, label="أذكى ping", sound="ping", note=2)
+ev(b(11), "click", 1, label="ring pulse 1", sound="tick_note", note=3)
+ev(b(12), "click", 1, label="ring pulse 2", sound="tick_note", note=4)
+
+# ---- REVEAL on the drop: AI + CRM demo ----
+chat = f'''
+  <div class="glass" id="chat" style="left:110px;top:455px;width:860px;height:470px">
+    <div class="ch-h"><i class="av"></i><span class="ar">عميل جديد</span><span class="live">LIVE</span></div>
+    <div class="bub user" id="bu"><span class="ar">ممكن أعرف الأسعار؟</span></div>
+    <div class="typing" id="typ"><i></i><i></i><i></i></div>
+    <div class="bub ai" id="ba"><i class="spark"></i><span class="ar">أكيد! هبعتلك التفاصيل دلوقتي</span></div>
+  </div>'''
+crm = f'''
+  <div class="glass" id="crm" style="left:110px;top:1010px;width:860px;height:430px">
+    <div class="cr-h"><span class="ar">خط المبيعات</span><span class="pill">CRM</span></div>
+    <div class="cols"><div class="col"><span class="ar">جديد</span></div><div class="col"><span class="ar">متابعة</span></div><div class="col won"><span class="ar">تم البيع</span></div></div>
+    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i>
+      <div class="auto" id="auto"><i class="spark"></i><span class="ar">متابعة تلقائية</span></div></div>
+  </div>'''
+parts.append(scene("rev", f'''
+  <div class="glow"></div>
+  <div class="head" style="top:150px">{wd("r0", "ذكاء اصطناعي", 112, CYAN, False)}<span class="chip" id="rchip">+ CRM</span></div>
+  <i class="sweep" id="sweep"></i>
+  {chat}
+  <i class="conn" id="conn"><i class="pk" id="pk"></i></i>
+  {crm}
+  <div class="steps" id="steps"><i id="st1"></i><i id="st2"></i><i id="st3"></i><i id="st4"></i></div>
+  <div class="cap">
+    <div class="capw" id="cap1">{wd("k1", "عميل بيسأل", 100, WHITE, False)}</div>
+    <div class="capw" id="cap2">{wd("k2", "الـ AI بيرد فورًا", 100, AQUA, False)}</div>
+    <div class="capw" id="cap3">{wd("k3", "بيتسجل في الـ CRM", 100, WHITE, False)}</div>
+    <div class="capw" id="cap4">{wd("k4", "ويتابعه أوتوماتيك", 100, AQUA, False)}</div>
+    <div class="capw" id="cap5">{wd("k5", "شغلك بيمشي لوحده", 100, CYAN, True)}</div>
+  </div>'''))
+ev(DROP, "drop", 3, label="reveal", sound="drop")
+ev(d(1), "pop", 2, label="chat card", sound="card_in")
+ev(d(2), "pop", 2, label="customer message", sound="message_in")
+for i, dt in enumerate((0.0, 0.17, 0.34)):
+    ev(d(3) + dt, "pop", 1, label="typing dot", sound="typing_dot", note=i)
+ev(d(4), "notify", 2, label="AI reply", sound="ai_reply")
+ev(d(6), "click", 2, label="send to CRM", sound="connect")
+ev(d(7), "pop", 2, label="CRM card", sound="card_in")
+ev(d(7) + 0.28, "pop", 2, label="lead appears", sound="bubble_note", note=4)
+ev(d(10), "click", 2, label="lead moves to follow-up", sound="stage_move", note=1)
+ev(d(11), "notify", 1, label="auto follow-up chip", sound="ping", note=3)
+ev(d(13), "click", 2, label="lead moves to won", sound="stage_move", note=3)
+ev(d(13) + 0.3, "notify", 3, label="won", sound="won")
+
+# ---- BENEFITS (one per 2 beats) ----
+def svg(inner, w=700, h=700):
+    return f'<svg class="ic" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>'
+
+
+def benefit(bid, text, icon, color_ink, accent):
+    return scene(bid, f'<div class="stack" style="top:300px"><div class="line">{wd(bid + "w", text, 215, accent, True)}</div></div><div class="icwrap">{icon}</div>')
+
+
+# b1: clock winding back + tasks ticking
+clock = svg(f'''
+  <circle cx="350" cy="350" r="250" stroke="{CYAN}" stroke-width="16" opacity=".95"/>
+  <g id="b1ticks" stroke="{CYAN}" stroke-width="10">{"".join(f'<line x1="350" y1="120" x2="350" y2="145" transform="rotate({a} 350 350)"/>' for a in range(0, 360, 30))}</g>
+  <line id="b1hand" x1="350" y1="350" x2="350" y2="170" stroke="{AQUA}" stroke-width="18"/>
+  <line id="b1hand2" x1="350" y1="350" x2="350" y2="235" stroke="{WHITE}" stroke-width="16"/>
+  <circle cx="350" cy="350" r="22" fill="{AQUA}" stroke="none"/>''')
+parts.append(benefit("b1", "وفّر وقتك", clock, WHITE, CYAN))
+# b2: checklist filling + progress
+ck = ""
+for i in range(4):
+    y = 60 + i * 130
+    ck += f'<rect x="60" y="{y}" width="580" height="96" rx="26" stroke="{INK}" stroke-width="8" fill="none"/><circle id="b2c{i}" cx="570" cy="{y + 48}" r="30" stroke="{INK}" stroke-width="8"/><path id="b2k{i}" d="M552 {y + 48} l14 14 l26 -30" stroke="{INK}" stroke-width="10" opacity="0"/><rect x="110" y="{y + 38}" width="{300 - i * 30}" height="20" rx="10" fill="{INK}" opacity=".35" stroke="none"/>'
+ck += f'<rect x="60" y="610" width="580" height="30" rx="15" stroke="{INK}" stroke-width="6" fill="none"/><rect id="b2bar" x="64" y="614" width="572" height="22" rx="11" fill="{CYAN}" stroke="none"/>'
+parts.append(benefit("b2", "إنتاجية أعلى", svg(ck), INK, INK))
+# b3: growth line + won badge
+gl = f'''
+  <path d="M60 620 H640" stroke="{CYAN}" stroke-width="6" opacity=".35"/><path d="M60 60 V620" stroke="{CYAN}" stroke-width="6" opacity=".35"/>
+  <polyline id="b3line" points="80,560 200,470 300,500 420,330 530,260 640,110" stroke="{AQUA}" stroke-width="22"/>
+  <path id="b3arrow" d="M590 100 L650 100 L650 160" stroke="{AQUA}" stroke-width="22"/>'''
+parts.append(benefit("b3", "مبيعات أكتر", svg(gl) + '<div class="badge" id="b3badge"><i class="tick on"></i><span class="ar">تم البيع</span></div>', WHITE, CYAN))
+# b4: network
+nodes = ""
+import math
+for i in range(6):
+    a = math.radians(i * 60 - 90)
+    x, y = 350 + 245 * math.cos(a), 350 + 245 * math.sin(a)
+    nodes += f'<line id="b4l{i}" x1="350" y1="350" x2="{x:.0f}" y2="{y:.0f}" stroke="{INK}" stroke-width="8" opacity=".55"/><circle id="b4n{i}" cx="{x:.0f}" cy="{y:.0f}" r="48" fill="{CYAN}" stroke="{INK}" stroke-width="8"/>'
+nodes += f'<circle id="b4c" cx="350" cy="350" r="78" fill="{INK}" stroke="none"/><circle cx="350" cy="350" r="34" fill="{AQUA}" stroke="none"/>'
+parts.append(benefit("b4", "كبّر شغلك", svg(nodes), INK, INK))
+# b5: tangle snaps into a line
+tangle = "M40 360 C140 60 240 660 340 340 S520 40 660 350 M40 330 C200 640 300 40 420 360 S580 600 660 380 M40 390 C180 150 330 560 400 300 S560 120 660 330"
+b5 = f'''<path id="b5t" d="{tangle}" stroke="{CYAN}" stroke-width="14" opacity=".9"/>
+  <line id="b5l" x1="40" y1="350" x2="660" y2="350" stroke="{AQUA}" stroke-width="26"/>
+  <circle id="b5d" cx="660" cy="350" r="34" fill="{AQUA}" stroke="none"/>'''
+parts.append(benefit("b5", "من غير وجع دماغ", svg(b5), WHITE, AQUA))
+benefit_words = ["وفّر وقتك", "إنتاجية أعلى", "مبيعات أكتر", "كبّر شغلك", "من غير وجع دماغ"]
+B = [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")]
+for i, t in enumerate(B):
+    ev(t, "slam", 2, label=benefit_words[i], sound="hit_m")
+ev(B[0] + 0.2, "click", 1, label="clock ticks", sound="clock")
+ev(B[0] + 0.7, "click", 1, label="clock ticks", sound="clock")
+for i in range(4):
+    ev(B[1] + 0.15 + i * 0.2, "click", 1, label=f"check {i + 1}", sound="tick_note", note=i)
+ev(B[1] + 0.05, "riser", 1, label="bar fills", t_end=B[1] + 0.95, sound="grow")
+ev(B[2] + 0.05, "riser", 1, label="growth line", t_end=B[2] + 0.7, sound="grow")
+ev(B[2] + 0.62, "notify", 2, label="won badge", sound="chime_big")
+for i in range(6):
+    ev(B[3] + 0.1 + i * 0.1, "pop", 1, label=f"node {i + 1}", sound="bubble_note", note=i)
+ev(B[4] + 0.6, "transition", 2, label="tangle snaps shut", sound="snap_shut")
+ev(B[4] + 0.95, "notify", 1, label="clean line", sound="ping", note=4)
+
+# ---- CTA ----
+parts.append(scene("cta", f'''
+  <div class="glow"></div>
+  <div class="stack" style="top:330px"><div class="line">{wd("c0", "سيب كومنت", 190, WHITE, False)}</div></div>
+  <div class="glass cbox" id="cbox" style="left:110px;top:770px;width:860px;height:150px">
+    <i class="av"></i><div class="field"><span class="kw ar" id="kw">ابدأ</span><i class="caret" id="caret"></i></div><span class="post ar" id="post">نشر</span>
+  </div>
+  <div class="stack" style="top:1040px"><div class="line">{wd("c1", "وخد", 130, WHITE, False)}</div><div class="line">{wd("c2", "تجربتك المجانية", 150, AQUA, True)}</div></div>'''))
+C = S["cta"][1]
+ev(C, "transition", 2, label="cta in", sound="whoosh_m")
+ev(C + 0.02, "slam", 2, label="سيب كومنت", sound="hit_m")
+ev(C + 0.15, "pop", 1, label="comment box", sound="card_in")
+ev(C + 0.5, "type", 1, label="ابدأ", t_end=C + 0.92)
+ev(C + 0.93, "click", 2, label="post", sound="send")
+ev(C + 1.0, "notify", 3, label="trial", sound="chime_big")
+ev(C + 1.0, "slam", 2, label="تجربتك المجانية", sound="hit_m")
+
+# ---- END CARD ----
+parts.append(scene("end", f'''
+  <div class="glow big"></div>
+  <img class="lm" id="lm" src="assets/images/logo-mark.png" alt=""/>
+  <img class="lw" id="lw" src="assets/images/logo-wordmark.png" alt=""/>
+  <div class="lw e2" id="lwe" style="background:url(assets/images/logo-wordmark.png) center/100% 100% no-repeat;height:123px"></div>
+  <div class="kwpill" id="kwp"><span class="ar">ابدأ</span></div>'''))
+E = S["end"][1]
+ev(E, "slam", 3, label="logo", sound="logo")
+ev(E + 0.3, "transition", 1, label="wordmark", sound="whoosh_s")
+ev(E + 0.45, "notify", 1, label="keyword pill", sound="ping", note=2)
+
+# ---------------- css ----------------
+CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:@DARK@}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:@DARK@;font-family:'Alexandria',sans-serif;letter-spacing:0;direction:rtl}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;background:@DARK@}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.glow{position:absolute;left:-200px;top:300px;width:1480px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(25,182,255,.28),rgba(25,182,255,0));pointer-events:none}
+.glow.big{top:200px;background:radial-gradient(closest-side,rgba(45,235,208,.28),rgba(25,182,255,0))}
+.stack{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:0}
+.line{display:flex;flex-direction:row;justify-content:center;align-items:flex-start;gap:44px;width:1080px}
+.wd{position:relative;font-weight:800;line-height:1.28;white-space:nowrap;text-align:center}
+.wd .m{display:block}
+.wd .e{display:block;position:absolute;left:0;right:0;top:calc(100% - .34em);transform:scaleY(-1);opacity:.42;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0) 62%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0) 62%)}
+.ar{font-family:'Alexandria',sans-serif}
+/* pain fragments */
+.fr{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.frag{position:absolute;opacity:.30}
+.bub{}
+.frag.bub{background:@CYAN@;opacity:.33}
+.frag.card{border:7px solid @CYAN@;border-radius:26px;display:flex;flex-direction:column;gap:16px;padding:22px;opacity:.5}
+.frag.card .av,.av{display:block;width:46px;height:46px;border-radius:50%;background:@CYAN@}
+.frag.card b{display:block;height:14px;border-radius:7px;background:@CYAN@;width:80%}
+.frag.card b.s{width:50%}
+.frag.file{border:7px solid @CYAN@;border-radius:14px;padding:30px 24px;display:flex;flex-direction:column;gap:18px;opacity:.5}
+.frag.file b{display:block;height:14px;border-radius:7px;background:@CYAN@;width:90%}
+.frag.file b.s{width:60%}
+.frag.row{border:7px solid @CYAN@;border-radius:22px;display:flex;align-items:center;gap:24px;padding:0 26px;opacity:.5}
+.frag.row i{display:block;width:38px;height:38px;border:7px solid @CYAN@;border-radius:10px}
+.frag.row b{display:block;height:16px;border-radius:8px;background:@CYAN@;flex:1}
+#sc_p1 .frag,#sc_p3 .frag{filter:none}
+/* collapse */
+.ctr{position:absolute;left:540px;top:960px;width:0;height:0}
+.bit{position:absolute;width:80px;height:80px;border-radius:22px;border:8px solid @CYAN@;opacity:.9}
+.dot{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:@CYAN@;box-shadow:0 0 90px 30px rgba(25,182,255,.55)}
+/* turn */
+.hline{position:absolute;left:0;top:556px;width:1080px;height:8px;background:@CYAN@;transform-origin:100% 50%;box-shadow:0 0 30px 6px rgba(25,182,255,.5)}
+.ringwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center}
+.ring{display:block;width:260px;height:260px;border-radius:50%;border:62px solid @CYAN@}
+/* reveal */
+.head{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chip{display:block;direction:ltr;font-weight:800;font-size:76px;color:@DARK@;background:@AQUA@;border-radius:60px;padding:6px 40px 10px;margin-top:6px;font-family:'Alexandria',sans-serif}
+.sweep{position:absolute;left:-700px;top:120px;width:560px;height:360px;background:linear-gradient(90deg,rgba(25,182,255,0),rgba(120,230,255,.9),rgba(25,182,255,0));filter:blur(18px);transform:skewX(-14deg);opacity:0}
+.glass{position:absolute;border-radius:40px;border:3px solid rgba(25,182,255,.7);background:linear-gradient(160deg,rgba(25,182,255,.20),rgba(7,39,52,.88));box-shadow:0 0 70px rgba(25,182,255,.30),inset 0 0 50px rgba(25,182,255,.10);overflow:hidden}
+.ch-h,.cr-h{position:absolute;left:34px;right:34px;top:26px;height:70px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;color:@WHITE@}
+.live{margin-right:auto;direction:ltr;font-size:28px;font-weight:800;color:@DARK@;background:@AQUA@;border-radius:30px;padding:2px 16px}
+.pill{margin-right:auto;direction:ltr;font-size:30px;font-weight:800;color:@DARK@;background:@AQUA@;border-radius:30px;padding:2px 20px}
+.bub.user,.bub.ai{position:absolute;display:flex;align-items:center;gap:16px;border-radius:34px;padding:0 34px;height:100px;font-size:42px;font-weight:600;color:@WHITE@;white-space:nowrap}
+.bub.user{right:34px;top:130px;background:rgba(25,182,255,.28);border:3px solid rgba(25,182,255,.7)}
+.bub.ai{left:34px;top:270px;background:rgba(45,235,208,.16);border:3px solid @AQUA@}
+.spark{display:block;width:34px;height:34px;background:@AQUA@;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.conn{position:absolute;left:538px;top:925px;width:6px;height:85px;background:linear-gradient(@AQUA@,@CYAN@);box-shadow:0 0 24px 6px rgba(45,235,208,.5);transform-origin:50% 0}
+.pk{position:absolute;left:-9px;top:-12px;width:24px;height:24px;border-radius:50%;background:@WHITE@;box-shadow:0 0 24px 8px rgba(242,251,255,.8)}
+.cols{position:absolute;left:34px;right:34px;top:116px;bottom:34px;display:flex;flex-direction:row;gap:18px}
+.col{flex:1;border-radius:26px;background:rgba(4,20,28,.55);border:2px dashed rgba(25,182,255,.55);display:flex;justify-content:center;padding-top:16px;font-size:34px;font-weight:700;color:rgba(242,251,255,.85)}
+.col.won{border-color:@AQUA@;background:rgba(45,235,208,.10)}
+.lead{position:absolute;right:56px;top:226px;width:230px;height:104px;border-radius:26px;background:@CYAN@;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:38px;font-weight:800;color:@DARK@;box-shadow:0 0 40px rgba(25,182,255,.6)}
+.lead .av{background:@DARK@;width:44px;height:44px}
+.tick{display:block;width:44px;height:44px;border-radius:50%;background:@AQUA@;position:relative;margin-right:auto}
+.tick:after{content:"";position:absolute;left:12px;top:8px;width:12px;height:22px;border:solid @DARK@;border-width:0 6px 6px 0;transform:rotate(40deg)}
+.cap{position:absolute;left:0;top:1560px;width:1080px;height:200px}
+.capw{position:absolute;left:0;top:0;width:1080px;display:flex;justify-content:center;opacity:0}
+.steps{position:absolute;left:0;top:1498px;width:1080px;display:flex;justify-content:center;gap:22px}
+.steps i{display:block;width:22px;height:22px;border-radius:50%;border:4px solid rgba(25,182,255,.55);background:transparent}
+.typing{position:absolute;left:34px;top:290px;display:flex;gap:12px;padding:20px 28px;border-radius:34px;border:3px solid @AQUA@;background:rgba(45,235,208,.16);opacity:0}
+.typing i{display:block;width:18px;height:18px;border-radius:50%;background:@AQUA@}
+.lead .auto{position:absolute;right:-20px;top:116px;display:flex;align-items:center;gap:10px;white-space:nowrap;border-radius:30px;padding:8px 20px;background:rgba(45,235,208,.18);border:3px solid @AQUA@;font-size:30px;font-weight:700;color:@WHITE@;opacity:0}
+.lead .auto .spark{width:26px;height:26px}
+/* benefits */
+.icwrap{position:absolute;left:0;top:760px;width:1080px;display:flex;justify-content:center;align-items:center}
+.badge{position:absolute;right:140px;top:1240px;display:flex;align-items:center;gap:16px;background:@AQUA@;border-radius:50px;padding:14px 34px;font-size:48px;font-weight:800;color:@DARK@}
+.badge .tick{background:@DARK@;margin:0;width:50px;height:50px}.badge .tick:after{border-color:@AQUA@;left:14px;top:9px}
+/* cta */
+.cbox{padding:0}
+.cbox .av{position:absolute;right:36px;top:52px;width:46px;height:46px;background:@CYAN@}
+.field{position:absolute;right:112px;left:190px;top:34px;height:82px;border-radius:44px;background:rgba(4,20,28,.7);border:2px solid rgba(25,182,255,.5);display:flex;align-items:center;padding:0 28px;gap:6px}
+.kw{font-size:54px;font-weight:800;color:@CYAN@}
+.caret{display:block;width:5px;height:50px;background:@WHITE@;border-radius:3px}
+.post{position:absolute;left:34px;top:46px;font-size:36px;font-weight:800;color:@CYAN@}
+/* end */
+.lm{position:absolute;left:360px;top:520px;width:360px;height:auto}
+.lw{position:absolute;left:190px;top:900px;width:700px;height:auto}
+.e2{opacity:.28;transform:scaleY(-1);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
+.lw.e2{top:1018px}
+.kwpill{position:absolute;left:0;top:1360px;width:1080px;display:flex;justify-content:center}
+.kwpill span{display:block;font-size:84px;font-weight:800;color:@CYAN@;border:6px solid @CYAN@;border-radius:80px;padding:6px 76px 14px;box-shadow:0 0 50px rgba(25,182,255,.4)}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none;z-index:50}
+"""
+for k, v in {"DARK": DARK, "CYAN": CYAN, "AQUA": AQUA, "WHITE": WHITE, "INK": INK}.items():
+    CSS = CSS.replace(f"@{k}@", v)
+
+# ---------------- js ----------------
+T = {
+    "hook": HOOK_T, "hook_end": b(3), "pain": [S[p][1] for p in ("p1", "p2", "p3", "p4")], "col": [b(7), b(8)], "turn": b(8), "turn2": b(10),
+    "ring": [b(11), b(12)], "drop": DROP, "d": [d(k) for k in range(0, 36)], "ben": [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")],
+    "cta": S["cta"][1], "key": S["cta"][1] + 0.5, "trial": S["cta"][1] + 1.0, "end": S["end"][1], "rev_end": S["rev"][2],
+}
+BG = [[0.0, DARK]] + [[s[1], s[3]] for s in SCENES[1:]]
+JS = """
+const T = @T@;
+const BG = @BG@;
+const tl = gsap.timeline({paused:true});
+const q = (s) => document.querySelector(s);
+tl.set('#cam',{x:0,y:0},0); tl.set('#flash',{opacity:0},0);
+BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
+const slam = (sel,t,from=1.4,dur=0.1) => tl.fromTo(sel,{scale:from,opacity:0},{scale:1,opacity:1,duration:dur,ease:'power4.out'},t);
+const kick = (t,a=10,k=0) => tl.fromTo('#cam',{x:(k%2?1:-1)*a,y:((k%3)-1)*a*0.5},{x:0,y:0,duration:0.14,ease:'power3.out'},t);
+const flash = (t,a=0.5,d=0.1) => tl.fromTo('#flash',{opacity:a},{opacity:0,duration:d,ease:'power2.out'},t);
+
+// HOOK: four words, per word (never per letter)
+tl.fromTo('#h0',{scale:1.5,opacity:1},{scale:1,opacity:1,duration:0.1,ease:'power4.out'},0);
+['#h1','#h2','#h3'].forEach((s,i) => slam(s,T.hook[i+1],1.5,0.1));
+T.hook.forEach((t,i) => kick(t,12,i));
+flash(T.hook[3],0.35,0.1);
+tl.fromTo('#h3',{scale:1},{scale:1.06,duration:T.hook_end-T.hook[3]-0.02,ease:'none'},T.hook[3]+0.1);
+
+// PAIN: hard flips; fragments pop with a tiny stagger
+['p1','p2','p3','p4'].forEach((p,i) => {
+  const t = T.pain[i];
+  slam('#'+p+'a',t,1.35,0.09); slam('#'+p+'b',t+0.06,1.35,0.09);
+  tl.fromTo('#sc_'+p+' .frag',{scale:0.4,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(2)',stagger:0.03},t+0.02);
+  kick(t,14,i+1);
+});
+
+// COLLAPSE: fragments are pulled into one point, then the point lights up
+const BITS = @BITS@;
+BITS.forEach((v,i) => tl.fromTo('#bit'+i,{x:0,y:0,scale:1,opacity:0.9},{x:-v[0],y:-v[1],scale:0.25,opacity:0,duration:0.4,ease:'power3.in'},T.col[0]+i*0.012));
+tl.fromTo('#cdot',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:'back.out(3)'},T.col[0]+0.2);
+
+// TURN: line draws, phrase builds, word 2 slams, ring pulses then zooms through the drop
+slam('#t0',T.turn,1.3,0.12);
+tl.fromTo('#thl',{scaleX:0,opacity:1},{scaleX:1,opacity:1,duration:0.45,ease:'power3.out'},T.turn);
+tl.fromTo('#tglow',{opacity:0.3},{opacity:1,duration:@DROPMINUS@,ease:'power2.in'},T.turn);
+slam('#t1',T.turn2,1.7,0.12); kick(T.turn2,16,1);
+tl.set('#tword',{opacity:1,scale:1},0);
+tl.fromTo('#tword',{opacity:1,scale:1},{opacity:0,scale:0.86,duration:0.1,ease:'power2.in'},T.ring[0]-0.06);
+tl.fromTo('#thl',{opacity:1},{opacity:0,duration:0.1},T.ring[0]-0.06);
+tl.set('#ring',{scale:1,opacity:0},0);
+tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[0]);
+tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[1]);
+tl.fromTo('#ring',{scale:1,opacity:1},{scale:16,opacity:1,duration:@RINGZ@,ease:'power3.in'},T.ring[1]+0.16);
+[T.ring[0],T.ring[1]].forEach((t,k) => { flash(t,0.25,0.08); kick(t,10,k); });
+
+// REVEAL on the drop
+flash(T.drop,0.95,0.14); kick(T.drop,20,0);
+slam('#r0',T.drop,1.5,0.1);
+tl.fromTo('#sweep',{x:0,opacity:1},{x:1900,opacity:1,duration:0.45,ease:'power2.inOut'},T.drop);
+tl.fromTo('#rchip',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.2,ease:'back.out(3)'},T.d[1]);
+tl.set('#chat',{opacity:0},0); tl.set('#crm',{opacity:0},0); tl.set('#steps',{opacity:1},0);
+// 1. the customer writes
+tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[1]);
+tl.set('#bu',{opacity:0},0); tl.set('#ba',{opacity:0},0); tl.set('#typ',{opacity:0},0);
+tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[2]);
+// 2. the AI types, then answers
+tl.fromTo('#typ',{opacity:0,y:10},{opacity:1,y:0,duration:0.12},T.d[3]);
+[0,1,2].forEach(i => tl.fromTo('#typ i:nth-child('+(i+1)+')',{scale:0.6,opacity:0.5},{scale:1.2,opacity:1,duration:0.14,yoyo:true,repeat:1},T.d[3]+i*0.17));
+tl.fromTo('#typ',{opacity:1},{opacity:0,duration:0.06},T.d[4]-0.02);
+tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[4]);
+tl.fromTo('#chat',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[4]);
+// 3. the answer travels into the CRM, where the lead appears
+tl.set('#conn',{scaleY:0,opacity:1},0);
+tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.4,ease:'power2.out'},T.d[6]);
+tl.set('#pk',{y:0,opacity:0},0);
+tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.3,ease:'none'},T.d[6]+0.05);
+tl.fromTo('#chat',{opacity:1},{opacity:0.45,duration:0.35},T.d[6]+0.1);
+tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[7]);
+tl.set('#lead',{x:0,scale:0,opacity:0},0);
+tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.24,ease:'back.out(3)'},T.d[7]+0.28);
+// 4. the lead moves one stage at a time (columns run right to left in RTL); an automatic follow-up fires in the middle
+tl.fromTo('#lead',{x:0},{x:-268,duration:0.3,ease:'power3.out'},T.d[10]);
+tl.set('#auto',{opacity:0,scale:0.7},0);
+tl.fromTo('#auto',{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.2,ease:'back.out(3)'},T.d[11]);
+tl.fromTo('#auto',{opacity:1},{opacity:0,duration:0.12},T.d[13]-0.08);
+tl.fromTo('#lead',{x:-268},{x:-536,duration:0.3,ease:'power3.out'},T.d[13]);
+tl.set('#tick',{scale:0},0);
+tl.fromTo('#tick',{scale:0},{scale:1,duration:0.26,ease:'back.out(4)'},T.d[13]+0.3);
+tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[13]+0.3);
+tl.fromTo('#chat',{opacity:0.45},{opacity:0.7,duration:0.3},T.d[13]);
+// step captions and progress dots: one caption per step, always one on screen
+const caps = [[T.d[2],T.d[4]],[T.d[4],T.d[7]],[T.d[7],T.d[10]],[T.d[10],T.d[13]],[T.d[13],T.rev_end]];
+caps.forEach(([a,b],i) => {
+  const id = '#cap'+(i+1);
+  tl.set(id,{opacity:0},0);
+  tl.fromTo(id,{opacity:0,y:30,scale:1.18},{opacity:1,y:0,scale:1,duration:0.16,ease:'power4.out'},a);
+  if (i<4) tl.fromTo(id,{opacity:1},{opacity:0,duration:0.08},b-0.08);
+});
+kick(T.d[13],10,2);
+tl.fromTo('#cap5',{scale:1},{scale:1.04,duration:T.rev_end-T.d[13]-0.2,ease:'none'},T.d[13]+0.18);
+[1,2,3,4].forEach(i => { tl.set('#st'+i,{backgroundColor:'rgba(25,182,255,0)',borderColor:'rgba(25,182,255,.55)',scale:1},0); });
+[[1,T.d[2]],[2,T.d[4]],[3,T.d[7]],[4,T.d[10]]].forEach(([i,t]) => {
+  tl.fromTo('#st'+i,{backgroundColor:'rgba(25,182,255,0)',scale:1},{backgroundColor:'#19B6FF',borderColor:'#19B6FF',scale:1.35,duration:0.16,ease:'back.out(3)'},t);
+  tl.fromTo('#st'+i,{backgroundColor:'#19B6FF'},{backgroundColor:'#2DEBD0',borderColor:'#2DEBD0',scale:1,duration:0.2},t+1.2);
+});
+
+// BENEFITS
+const bw = ['#b1w','#b2w','#b3w','#b4w','#b5w'];
+bw.forEach((s,i) => { slam(s,T.ben[i],1.45,0.1); kick(T.ben[i],14,i); flash(T.ben[i],0.18,0.07); });
+// b1 clock winds back; tasks tick
+tl.fromTo('#b1hand',{rotation:0,svgOrigin:'350 350'},{rotation:-720,svgOrigin:'350 350',duration:0.95,ease:'power2.inOut'},T.ben[0]);
+tl.fromTo('#b1hand2',{rotation:0,svgOrigin:'350 350'},{rotation:-60,svgOrigin:'350 350',duration:0.95,ease:'power2.inOut'},T.ben[0]);
+tl.fromTo('#b1ticks',{opacity:0.2},{opacity:1,duration:0.3},T.ben[0]);
+// b2 rows check one by one, bar fills
+[0,1,2,3].forEach(i => { tl.fromTo('#b2k'+i,{opacity:0},{opacity:1,duration:0.01},T.ben[1]+0.15+i*0.2); tl.fromTo('#b2c'+i,{fill:'rgba(25,182,255,0)'},{fill:'#19B6FF',duration:0.12},T.ben[1]+0.15+i*0.2); });
+tl.fromTo('#b2bar',{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,transformOrigin:'100% 50%',duration:0.9,ease:'power2.out'},T.ben[1]+0.05);
+// b3 line draws, badge pops
+const l3 = q('#b3line'); const len3 = 760;
+tl.set('#b3line',{strokeDasharray:len3,strokeDashoffset:len3},0); tl.set('#b3arrow',{opacity:0},0);
+tl.fromTo('#b3line',{strokeDashoffset:len3},{strokeDashoffset:0,duration:0.65,ease:'power2.out'},T.ben[2]+0.05);
+tl.fromTo('#b3arrow',{opacity:0},{opacity:1,duration:0.05},T.ben[2]+0.62);
+tl.fromTo('#b3badge',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.ben[2]+0.6);
+// b4 network grows
+[0,1,2,3,4,5].forEach(i => { tl.fromTo('#b4l'+i,{opacity:0},{opacity:0.55,duration:0.05},T.ben[3]+0.1+i*0.1); tl.fromTo('#b4n'+i,{scale:0,svgOrigin:'350 350',opacity:0},{scale:1,svgOrigin:'350 350',opacity:1,duration:0.2,ease:'back.out(3)'},T.ben[3]+0.1+i*0.1); });
+tl.fromTo('#b4c',{scale:0.6,svgOrigin:'350 350'},{scale:1,svgOrigin:'350 350',duration:0.25,ease:'back.out(3)'},T.ben[3]);
+// b5 tangle collapses, a clean line is drawn
+tl.set('#b5l',{strokeDasharray:620,strokeDashoffset:620},0); tl.set('#b5d',{opacity:0},0);
+tl.fromTo('#b5t',{opacity:0.95,scale:1,svgOrigin:'350 350'},{opacity:0,scale:0.3,svgOrigin:'350 350',duration:0.4,ease:'power3.in'},T.ben[4]+0.35);
+tl.fromTo('#b5l',{strokeDashoffset:620},{strokeDashoffset:0,duration:0.35,ease:'power3.out'},T.ben[4]+0.6);
+tl.fromTo('#b5d',{opacity:0},{opacity:1,duration:0.05},T.ben[4]+0.9);
+
+// CTA
+slam('#c0',T.cta,1.45,0.1); kick(T.cta,12,1);
+tl.fromTo('#cbox',{y:70,opacity:0},{y:0,opacity:1,duration:0.3,ease:'power3.out'},T.cta+0.15);
+tl.set('#kw',{clipPath:'inset(0 0 0 100%)'},0);
+tl.fromTo('#kw',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:0.4,ease:'steps(4)'},T.key);
+tl.fromTo('#caret',{opacity:1},{opacity:0,duration:0.01},T.key+0.43);
+tl.fromTo('#post',{scale:1},{scale:1.3,duration:0.1,yoyo:true,repeat:1},T.key+0.55);
+slam('#c1',T.trial-0.12,1.3,0.1); slam('#c2',T.trial,1.5,0.1); kick(T.trial,14,2); flash(T.trial,0.3,0.1);
+
+// END CARD
+flash(T.end,0.9,0.14); kick(T.end,16,0);
+tl.fromTo('#lm',{scale:0.5,opacity:0},{scale:1,opacity:1,duration:0.18,ease:'back.out(2.2)'},T.end);
+tl.fromTo('#lw',{y:30,opacity:0},{y:0,opacity:1,duration:0.3,ease:'power3.out'},T.end+0.3);
+tl.fromTo('#lwe',{y:-30,opacity:0},{y:0,opacity:0.28,duration:0.3,ease:'power3.out'},T.end+0.3);
+tl.set('#kwp',{scale:0.6,opacity:0},0);
+tl.fromTo('#kwp',{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.25,ease:'back.out(3)'},T.end+0.45);
+tl.fromTo('#kwp',{scale:1},{scale:1.06,duration:0.5,yoyo:true,repeat:3,ease:'sine.inOut'},T.end+0.8);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+tl.seek(0);
+"""
+JS = (JS.replace("@BITS@", json.dumps(BITS)).replace("@T@", json.dumps(T)).replace("@BG@", json.dumps(BG))
+      .replace("@DROPMINUS@", f"{round(DROP - S['turn'][1], 3)}").replace("@RINGZ@", f"{round(DROP - (b(12) + 0.16), 3)}"))
+
+HTML = f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
+<title>Veyrox AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&display=block" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>{CSS}</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:g}" data-width="{W}" data-height="{H}">
+{(HERE / 'mix_audio.html').read_text() if (HERE / 'mix_audio.html').exists() else ''}
+<div id="bg"></div>
+<div id="cam">
+{chr(10).join(parts)}
+</div>
+<div id="flash"></div>
+</div>
+<script>
+{JS}
+</script>
+</body>
+</html>
+"""
+(HERE / "index.html").write_text(HTML)
+(HERE / "timeline.json").write_text(json.dumps({"duration_s": DUR, "vo_segments": [], "events": sorted(EV, key=lambda e: (e["t"], e["kind"]))}, ensure_ascii=False, indent=1))
+aj = HERE / "audio.json"
+if aj.exists():
+    _a = json.loads(aj.read_text())
+    _a["duration_s"] = DUR
+    aj.write_text(json.dumps(_a))
+print(f"wrote index.html and timeline.json: {len(SCENES)} scenes, {len(EV)} sound events, {DUR}s, drop at {DROP}s, reveal {S['rev'][2] - DROP:.1f}s, end card at {S['end'][1]:.2f}s")

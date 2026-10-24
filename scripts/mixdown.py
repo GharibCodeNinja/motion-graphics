@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-DUCK_KINDS = {"slam", "drop", "bass", "glitch"}
+DUCK_KINDS = {"slam", "drop", "bass", "glitch", "transition"}
 
 
 def run(cmd):
@@ -54,7 +54,12 @@ def build_graph(spec: dict, plan: list[dict], proj: Path, dur: float) -> tuple[l
         idx += 1
         d = int(round(e["start"] * SR))
         r = 2 ** (float(e.get("pitch_st", 0.0)) / 12)
-        pitch = f"asetrate={SR * r:.2f},aresample={SR},atempo={1 / r:.5f}," if abs(r - 1) > 0.004 else ""
+        tempo, stages = 1 / r, []
+        while tempo < 0.5:                                    # atempo accepts 0.5 to 100 per stage; chain stages for shifts beyond an octave
+            stages.append("atempo=0.5")
+            tempo /= 0.5
+        stages.append(f"atempo={tempo:.5f}")
+        pitch = f"asetrate={SR * r:.2f},aresample={SR}," + ",".join(stages) + "," if abs(r - 1) > 0.004 else ""
         pan = float(e.get("pan", 0.0))
         gl, gr = math.cos((pan + 1) * math.pi / 4) * math.sqrt(2), math.sin((pan + 1) * math.pi / 4) * math.sqrt(2)   # constant-power pan (1 at centre)
         panf = f"pan=stereo|c0={gl:.4f}*c0|c1={gr:.4f}*c1," if abs(pan) > 0.02 else ""
@@ -108,7 +113,7 @@ def peak_db(x: np.ndarray, t0: float) -> float:
 
 
 def level_db(x: np.ndarray, e: dict) -> float:
-    return rms_db(x, e["hit_at"]) if e["kind"] in SWELLS else peak_db(x, e["hit_at"])
+    return rms_db(x, max(0.0, e["hit_at"] - 0.12), 0.24) if e["kind"] in SWELLS else peak_db(x, e["hit_at"])   # swells: around their peak, not only after it
 
 
 def rms_db(x: np.ndarray, t0: float, dur: float = 0.15) -> float:
@@ -152,7 +157,7 @@ def main() -> None:
     premix({**spec}, [], proj, dur, bed)                    # music and voiceover only: the reference for audibility
     bed_x = load_wav(bed)
     report = []
-    for attempt in range(4):                                # level up events that disappear under the bed
+    for attempt in range(5):                                # level up events that disappear under the bed
         premix(spec, plan, proj, dur, tmp)
         mix_x = load_wav(tmp)
         report, weak = [], 0
@@ -162,11 +167,11 @@ def main() -> None:
             d = float(level_db(mix_x, e) - level_db(bed_x, e))
             need = MIN_DELTA.get(e["kind"], 1.5)
             report.append({"t": e["t"], "kind": e["kind"], "title": e["title"], "added_db": round(d, 1), "needed_db": need, "gain": round(e["gain"], 3), "strict": e["kind"] in STRICT and not e.get("layer"), "layer": bool(e.get("layer"))})
-            if d < need and e["gain"] < 3.0 and attempt < 3:
+            if d < need and e["gain"] < 4.0 and attempt < 4:
                 f = 10 ** (min(10.0, need - d + 1.5) / 20)
                 for o in plan:                                  # raise the whole event together so its layers keep their balance
                     if (o["t"], o["kind"], o.get("label")) == (e["t"], e["kind"], e.get("label")):
-                        o["gain"] = min(3.0, o["gain"] * f)
+                        o["gain"] = min(4.0, o["gain"] * f)
                 weak += 1
         if not weak:
             break

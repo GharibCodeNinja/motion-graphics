@@ -1,5 +1,5 @@
 {
- "duration_s": 24.48,
+ "duration_s": 25.97,
  "vo_segments": [],
  "events": [
   {
@@ -66,57 +66,98 @@
    "label": "شغل بيتكرر"
   },
   {
-   "t": 4.032,
-   "kind": "transition",
+   "t": 3.732,
+   "kind": "slam",
    "intensity": 2,
-   "sound": "suck",
-   "label": "collapse"
+   "sound": "hit_m",
+   "label": "مزهقتش؟"
   },
   {
    "t": 4.232,
-   "kind": "notify",
-   "intensity": 1,
-   "sound": "ping",
-   "note": 0,
-   "label": "فيه طريقة"
+   "kind": "cut",
+   "intensity": 2,
+   "sound": "wrong",
+   "label": "question flips"
   },
   {
-   "t": 4.432,
+   "t": 4.731,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "brush",
+   "label": "brush wipe"
+  },
+  {
+   "t": 4.831,
    "kind": "riser",
    "intensity": 2,
    "label": "riser",
    "t_end": 6.5
   },
   {
-   "t": 5.23,
-   "kind": "slam",
+   "t": 4.981,
+   "kind": "cut",
    "intensity": 2,
-   "sound": "hit_m",
-   "label": "أذكى"
+   "sound": "paper",
+   "label": "تعالى"
   },
   {
-   "t": 5.24,
-   "kind": "notify",
+   "t": 5.23,
+   "kind": "cut",
+   "intensity": 2,
+   "sound": "paper",
+   "label": "أقولك"
+  },
+  {
+   "t": 5.43,
+   "kind": "type",
    "intensity": 1,
-   "sound": "ping",
-   "note": 2,
-   "label": "أذكى ping"
+   "sound": "scribble",
+   "label": "underline scribble",
+   "t_end": 5.68
+  },
+  {
+   "t": 5.629,
+   "kind": "transition",
+   "intensity": 1,
+   "sound": "whoosh_s",
+   "label": "red matte"
   },
   {
    "t": 5.729,
-   "kind": "click",
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "الحل"
+  },
+  {
+   "t": 5.779,
+   "kind": "pop",
    "intensity": 1,
-   "sound": "tick_note",
-   "note": 3,
-   "label": "ring pulse 1"
+   "sound": "card_in",
+   "label": "brackets"
   },
   {
    "t": 6.228,
-   "kind": "click",
+   "kind": "notify",
    "intensity": 1,
-   "sound": "tick_note",
-   "note": 4,
-   "label": "ring pulse 2"
+   "sound": "ping",
+   "note": 1,
+   "label": "doodle star"
+  },
+  {
+   "t": 6.228,
+   "kind": "type",
+   "intensity": 1,
+   "sound": "scribble",
+   "label": "arrow",
+   "t_end": 6.488
+  },
+  {
+   "t": 6.45,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "suck",
+   "label": "ink swallows the page"
   },
   {
    "t": 6.5,
@@ -315,146 +356,241 @@
   },
   {
    "t": 17.482,
+   "kind": "transition",
+   "intensity": 1,
+   "sound": "card_in",
+   "label": "yellow panel slides in"
+  },
+  {
+   "t": 17.532,
    "kind": "slam",
-   "intensity": 2,
-   "sound": "hit_m",
+   "intensity": 1,
+   "sound": "hit_s",
    "label": "كبّر شغلك"
-  },
-  {
-   "t": 17.582,
-   "kind": "pop",
-   "intensity": 1,
-   "sound": "bubble_note",
-   "note": 0,
-   "label": "node 1"
-  },
-  {
-   "t": 17.682,
-   "kind": "pop",
-   "intensity": 1,
-   "sound": "bubble_note",
-   "note": 1,
-   "label": "node 2"
   },
   {
    "t": 17.782,
    "kind": "pop",
    "intensity": 1,
-   "sound": "bubble_note",
+   "sound": "card_in",
    "note": 2,
-   "label": "node 3"
+   "label": "shop 1"
   },
   {
-   "t": 17.882,
+   "t": 17.788,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "coin_note",
+   "note": 0,
+   "label": "coin stack 1"
+  },
+  {
+   "t": 17.964,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "coin_note",
+   "note": 1,
+   "label": "coin stack 2"
+  },
+  {
+   "t": 18.002,
    "kind": "pop",
    "intensity": 1,
    "sound": "bubble_note",
    "note": 3,
-   "label": "node 4"
+   "label": "shop 2"
   },
   {
-   "t": 17.982,
+   "t": 18.166,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "coin_note",
+   "note": 2,
+   "label": "coin stack 3"
+  },
+  {
+   "t": 18.222,
    "kind": "pop",
    "intensity": 1,
    "sound": "bubble_note",
    "note": 4,
-   "label": "node 5"
+   "label": "shop 3"
   },
   {
-   "t": 18.082,
+   "t": 18.368,
    "kind": "pop",
    "intensity": 1,
-   "sound": "bubble_note",
-   "note": 5,
-   "label": "node 6"
+   "sound": "coin_note",
+   "note": 3,
+   "label": "coin stack 4"
   },
   {
-   "t": 18.481,
-   "kind": "slam",
+   "t": 18.582,
+   "kind": "riser",
+   "intensity": 1,
+   "sound": "grow",
+   "label": "trend line climbs",
+   "t_end": 19.082
+  },
+  {
+   "t": 18.596,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "coin_note",
+   "note": 4,
+   "label": "coin stack 5"
+  },
+  {
+   "t": 19.102,
+   "kind": "notify",
    "intensity": 2,
-   "sound": "hit_m",
+   "sound": "ping",
+   "note": 6,
+   "label": "arrow lands"
+  },
+  {
+   "t": 19.479,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "violet scene slides in"
+  },
+  {
+   "t": 19.629,
+   "kind": "slam",
+   "intensity": 1,
+   "sound": "heartbeat",
+   "label": "heartbeat 1"
+  },
+  {
+   "t": 19.679,
+   "kind": "slam",
+   "intensity": 1,
+   "sound": "hit_s",
    "label": "من غير وجع دماغ"
   },
   {
-   "t": 19.081,
+   "t": 19.779,
+   "kind": "glitch",
+   "intensity": 1,
+   "sound": "glitch",
+   "label": "stress stutter"
+  },
+  {
+   "t": 19.899,
+   "kind": "slam",
+   "intensity": 1,
+   "sound": "heartbeat",
+   "label": "heartbeat 2"
+  },
+  {
+   "t": 20.059,
+   "kind": "glitch",
+   "intensity": 1,
+   "sound": "glitch",
+   "label": "stress stutter"
+  },
+  {
+   "t": 20.139,
+   "kind": "slam",
+   "intensity": 1,
+   "sound": "heartbeat",
+   "label": "heartbeat 3"
+  },
+  {
+   "t": 20.379,
    "kind": "transition",
    "intensity": 2,
    "sound": "snap_shut",
-   "label": "tangle snaps shut"
+   "label": "scribble snaps into a line"
   },
   {
-   "t": 19.431,
+   "t": 20.479,
+   "kind": "air",
+   "intensity": 1,
+   "sound": "exhale",
+   "label": "exhale"
+  },
+  {
+   "t": 20.829,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime_big",
+   "label": "calm"
+  },
+  {
+   "t": 20.979,
    "kind": "notify",
    "intensity": 1,
    "sound": "ping",
-   "note": 4,
-   "label": "clean line"
+   "note": 3,
+   "label": "steam note"
   },
   {
-   "t": 19.978,
+   "t": 21.476,
    "kind": "transition",
    "intensity": 2,
    "sound": "whoosh_m",
    "label": "cta in"
   },
   {
-   "t": 19.998,
+   "t": 21.496,
    "kind": "slam",
    "intensity": 2,
    "sound": "hit_m",
    "label": "سيب كومنت"
   },
   {
-   "t": 20.128,
+   "t": 21.626,
    "kind": "pop",
    "intensity": 1,
    "sound": "card_in",
    "label": "comment box"
   },
   {
-   "t": 20.478,
+   "t": 21.976,
    "kind": "type",
    "intensity": 1,
    "label": "ابدأ",
-   "t_end": 20.898
+   "t_end": 22.396
   },
   {
-   "t": 20.908,
+   "t": 22.406,
    "kind": "click",
    "intensity": 2,
    "sound": "send",
    "label": "post"
   },
   {
-   "t": 20.978,
+   "t": 22.476,
    "kind": "notify",
    "intensity": 3,
    "sound": "chime_big",
    "label": "trial"
   },
   {
-   "t": 20.978,
+   "t": 22.476,
    "kind": "slam",
    "intensity": 2,
    "sound": "hit_m",
    "label": "تجربتك المجانية"
   },
   {
-   "t": 21.975,
+   "t": 23.473,
    "kind": "slam",
    "intensity": 3,
    "sound": "logo",
    "label": "logo"
   },
   {
-   "t": 22.275,
+   "t": 23.773,
    "kind": "transition",
    "intensity": 1,
    "sound": "whoosh_s",
    "label": "wordmark"
   },
   {
-   "t": 22.425,
+   "t": 23.923,
    "kind": "notify",
    "intensity": 1,
    "sound": "ping",

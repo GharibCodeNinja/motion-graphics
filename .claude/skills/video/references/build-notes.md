@@ -52,3 +52,11 @@ A passing check does not show how it looks; the snapshots do.
 - Mirror echo under a word (a reference's signature) is a flipped, masked copy marked `data-layout-ignore`, so the overlap check ignores it.
 - Have a native speaker read all on-screen Arabic and name the dialect in the brief (Egyptian, Gulf, Levantine, or simple Modern Standard).
 - Columns and flows run right to left: a lead moving "forward" in a pipeline moves LEFT.
+
+## Style-break beats (borrowing a different library style for one beat)
+- A beat can use a completely different style from the rest when the client asks for it or the story needs a break (a "solution" beat in paper and brush after dark UI beats; a benefit beat in a flat yellow infographic). Read the donor card's Transitions, Typography, Graphics and Color sections, pick its palette and its signature moves, and give the beat its own scene with its own background colour set by the BG list.
+- Return to the main look with a deliberate transition (an ink circle that grows to cover the page, a hard flip) so the break feels designed.
+- Donor styles built for Latin letters use per-letter effects; translate them to per-word moves for Arabic (see the Arabic section). Choose an Arabic face that matches the donor's mood: Rakkas for hand-brushed, Amiri or Noto Naskh for editorial serif, Alexandria for geometric.
+- Relevance first: an icon or picture must show the idea in the words (scale = shops multiplying and coins piling up; "without hassle" = a stressed figure relaxing). If it could sit under any heading, it is decoration; redraw it.
+- Illustration in code: figures and props can be drawn as SVG and animated as a pure function of scene time (`render5(tt)` in the Veyrox project), which stays exact under seeks and lets jitter run at a low frame rate. No image assets are needed for flat or silhouette styles; say so to the client, and offer image prompts only if they prefer photographic or 3D art.
+- Rows of repeated shapes (coins, shops) read faster when they build in a rising rhythm of 0.03 to 0.15 s between items, with a sound note climbing the scale per column.

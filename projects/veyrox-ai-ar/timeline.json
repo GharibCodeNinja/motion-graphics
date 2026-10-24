@@ -1,0 +1,298 @@
+{
+ "duration_s": 20.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "كل"
+  },
+  {
+   "t": 0.238,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "يوم"
+  },
+  {
+   "t": 0.737,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "نفس"
+  },
+  {
+   "t": 1.236,
+   "kind": "slam",
+   "intensity": 3,
+   "label": "الشغل؟"
+  },
+  {
+   "t": 1.736,
+   "kind": "cut",
+   "intensity": 2,
+   "label": "رسايل بتضيع"
+  },
+  {
+   "t": 2.235,
+   "kind": "cut",
+   "intensity": 2,
+   "label": "عملاء بتتنسي"
+  },
+  {
+   "t": 2.734,
+   "kind": "cut",
+   "intensity": 2,
+   "label": "ملفات متلخبطة"
+  },
+  {
+   "t": 2.734,
+   "kind": "glitch",
+   "intensity": 2,
+   "label": "files a mess"
+  },
+  {
+   "t": 3.233,
+   "kind": "cut",
+   "intensity": 2,
+   "label": "شغل بيتكرر"
+  },
+  {
+   "t": 3.732,
+   "kind": "transition",
+   "intensity": 2,
+   "label": "collapse"
+  },
+  {
+   "t": 4.232,
+   "kind": "pop",
+   "intensity": 2,
+   "label": "فيه طريقة"
+  },
+  {
+   "t": 4.232,
+   "kind": "riser",
+   "intensity": 2,
+   "label": "riser",
+   "t_end": 6.5
+  },
+  {
+   "t": 5.23,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "أذكى"
+  },
+  {
+   "t": 6.5,
+   "kind": "drop",
+   "intensity": 3,
+   "label": "reveal"
+  },
+  {
+   "t": 6.5,
+   "kind": "slam",
+   "intensity": 3,
+   "label": "ذكاء اصطناعي"
+  },
+  {
+   "t": 6.999,
+   "kind": "pop",
+   "intensity": 2,
+   "label": "chat card"
+  },
+  {
+   "t": 7.498,
+   "kind": "click",
+   "intensity": 2,
+   "label": "AI reply"
+  },
+  {
+   "t": 7.998,
+   "kind": "pop",
+   "intensity": 2,
+   "label": "lead card"
+  },
+  {
+   "t": 8.497,
+   "kind": "click",
+   "intensity": 2,
+   "label": "stage 2"
+  },
+  {
+   "t": 8.497,
+   "kind": "slam",
+   "intensity": 1,
+   "label": "شغلك بيمشي لوحده"
+  },
+  {
+   "t": 8.996,
+   "kind": "click",
+   "intensity": 2,
+   "label": "stage 3"
+  },
+  {
+   "t": 9.495,
+   "kind": "notify",
+   "intensity": 2,
+   "label": "won"
+  },
+  {
+   "t": 9.994,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "وفّر وقتك"
+  },
+  {
+   "t": 10.214,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 10.374,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 10.494,
+   "kind": "pop",
+   "intensity": 1
+  },
+  {
+   "t": 10.534,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 10.694,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 10.993,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "إنتاجية أعلى"
+  },
+  {
+   "t": 11.243,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 11.443,
+   "kind": "click",
+   "intensity": 1
+  },
+  {
+   "t": 11.991,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "مبيعات أكتر"
+  },
+  {
+   "t": 12.541,
+   "kind": "notify",
+   "intensity": 2,
+   "label": "won badge"
+  },
+  {
+   "t": 12.99,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "كبّر شغلك"
+  },
+  {
+   "t": 13.19,
+   "kind": "pop",
+   "intensity": 1
+  },
+  {
+   "t": 13.39,
+   "kind": "pop",
+   "intensity": 1
+  },
+  {
+   "t": 13.59,
+   "kind": "pop",
+   "intensity": 1
+  },
+  {
+   "t": 13.988,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "من غير وجع دماغ"
+  },
+  {
+   "t": 14.388,
+   "kind": "transition",
+   "intensity": 2,
+   "label": "tangle snaps"
+  },
+  {
+   "t": 15.038,
+   "kind": "notify",
+   "intensity": 1,
+   "label": "clean line"
+  },
+  {
+   "t": 15.486,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "سيب كومنت"
+  },
+  {
+   "t": 15.486,
+   "kind": "transition",
+   "intensity": 2,
+   "label": "cta in"
+  },
+  {
+   "t": 15.985,
+   "kind": "type",
+   "intensity": 1,
+   "label": "ابدأ",
+   "t_end": 16.405
+  },
+  {
+   "t": 16.484,
+   "kind": "notify",
+   "intensity": 2,
+   "label": "trial"
+  },
+  {
+   "t": 16.484,
+   "kind": "slam",
+   "intensity": 2,
+   "label": "تجربتك المجانية"
+  },
+  {
+   "t": 16.535,
+   "kind": "click",
+   "intensity": 2,
+   "label": "post"
+  },
+  {
+   "t": 17.482,
+   "kind": "bass",
+   "intensity": 2,
+   "label": "logo weight"
+  },
+  {
+   "t": 17.482,
+   "kind": "slam",
+   "intensity": 3,
+   "label": "logo"
+  },
+  {
+   "t": 17.782,
+   "kind": "pop",
+   "intensity": 1,
+   "label": "wordmark"
+  },
+  {
+   "t": 17.932,
+   "kind": "notify",
+   "intensity": 1,
+   "label": "keyword pill"
+  }
+ ]
+}

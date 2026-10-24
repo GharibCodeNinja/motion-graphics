@@ -116,6 +116,12 @@ def place(ev: dict, c: dict, kind: str, vol_scale: float) -> dict:
     hit = {"onset": c["onset_s"] + 0.005, "attack": c.get("attack_s", c["peak_s"]), "peak": c["peak_s"], "peak_end": c["peak_s"]}[spec["align"]]
     start = anchor - hit
     media_start = 0.0
+    if kind == "riser" and t_end > t:
+        span = t_end - t
+        if hit > span:                       # the file builds for longer than the window: use only its last `span` seconds before the peak
+            start, media_start = t, hit - span
+        else:
+            start = max(t, anchor - hit)
     if start < 0:
         media_start = -start
         start = 0.0

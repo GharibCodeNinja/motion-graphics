@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Veyrox AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&display=block" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#04141C;font-family:'Alexandria',sans-serif;letter-spacing:0;direction:rtl}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#04141C}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.glow{position:absolute;left:-200px;top:300px;width:1480px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(25,182,255,.28),rgba(25,182,255,0));pointer-events:none}
+.glow.big{top:200px;background:radial-gradient(closest-side,rgba(45,235,208,.28),rgba(25,182,255,0))}
+.stack{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:0}
+.line{display:flex;flex-direction:row;justify-content:center;align-items:flex-start;gap:44px;width:1080px}
+.wd{position:relative;font-weight:800;line-height:1.28;white-space:nowrap;text-align:center}
+.wd .m{display:block}
+.wd .e{display:block;position:absolute;left:0;right:0;top:calc(100% - .34em);transform:scaleY(-1);opacity:.42;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0) 62%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0) 62%)}
+.ar{font-family:'Alexandria',sans-serif}
+/* pain fragments */
+.fr{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.frag{position:absolute;opacity:.30}
+.bub{}
+.frag.bub{background:#19B6FF;opacity:.33}
+.frag.card{border:7px solid #19B6FF;border-radius:26px;display:flex;flex-direction:column;gap:16px;padding:22px;opacity:.5}
+.frag.card .av,.av{display:block;width:46px;height:46px;border-radius:50%;background:#19B6FF}
+.frag.card b{display:block;height:14px;border-radius:7px;background:#19B6FF;width:80%}
+.frag.card b.s{width:50%}
+.frag.file{border:7px solid #19B6FF;border-radius:14px;padding:30px 24px;display:flex;flex-direction:column;gap:18px;opacity:.5}
+.frag.file b{display:block;height:14px;border-radius:7px;background:#19B6FF;width:90%}
+.frag.file b.s{width:60%}
+.frag.row{border:7px solid #19B6FF;border-radius:22px;display:flex;align-items:center;gap:24px;padding:0 26px;opacity:.5}
+.frag.row i{display:block;width:38px;height:38px;border:7px solid #19B6FF;border-radius:10px}
+.frag.row b{display:block;height:16px;border-radius:8px;background:#19B6FF;flex:1}
+#sc_p1 .frag,#sc_p3 .frag{filter:none}
+/* collapse */
+.ctr{position:absolute;left:540px;top:960px;width:0;height:0}
+.bit{position:absolute;width:80px;height:80px;border-radius:22px;border:8px solid #19B6FF;opacity:.9}
+.dot{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:#19B6FF;box-shadow:0 0 90px 30px rgba(25,182,255,.55)}
+/* turn */
+.hline{position:absolute;left:0;top:556px;width:1080px;height:8px;background:#19B6FF;transform-origin:100% 50%;box-shadow:0 0 30px 6px rgba(25,182,255,.5)}
+.ringwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center}
+.ring{display:block;width:260px;height:260px;border-radius:50%;border:62px solid #19B6FF}
+/* reveal */
+.head{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chip{display:block;direction:ltr;font-weight:800;font-size:76px;color:#04141C;background:#2DEBD0;border-radius:60px;padding:6px 40px 10px;margin-top:6px;font-family:'Alexandria',sans-serif}
+.sweep{position:absolute;left:-700px;top:120px;width:560px;height:360px;background:linear-gradient(90deg,rgba(25,182,255,0),rgba(120,230,255,.9),rgba(25,182,255,0));filter:blur(18px);transform:skewX(-14deg);opacity:0}
+.glass{position:absolute;border-radius:40px;border:3px solid rgba(25,182,255,.7);background:linear-gradient(160deg,rgba(25,182,255,.20),rgba(7,39,52,.88));box-shadow:0 0 70px rgba(25,182,255,.30),inset 0 0 50px rgba(25,182,255,.10);overflow:hidden}
+.ch-h,.cr-h{position:absolute;left:34px;right:34px;top:26px;height:70px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;color:#F2FBFF}
+.live{margin-right:auto;direction:ltr;font-size:28px;font-weight:800;color:#04141C;background:#2DEBD0;border-radius:30px;padding:2px 16px}
+.pill{margin-right:auto;direction:ltr;font-size:30px;font-weight:800;color:#04141C;background:#2DEBD0;border-radius:30px;padding:2px 20px}
+.bub.user,.bub.ai{position:absolute;display:flex;align-items:center;gap:16px;border-radius:34px;padding:0 34px;height:100px;font-size:42px;font-weight:600;color:#F2FBFF;white-space:nowrap}
+.bub.user{right:34px;top:130px;background:rgba(25,182,255,.28);border:3px solid rgba(25,182,255,.7)}
+.bub.ai{left:34px;top:270px;background:rgba(45,235,208,.16);border:3px solid #2DEBD0}
+.spark{display:block;width:34px;height:34px;background:#2DEBD0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.conn{position:absolute;left:538px;top:925px;width:6px;height:85px;background:linear-gradient(#2DEBD0,#19B6FF);box-shadow:0 0 24px 6px rgba(45,235,208,.5);transform-origin:50% 0}
+.pk{position:absolute;left:-9px;top:-12px;width:24px;height:24px;border-radius:50%;background:#F2FBFF;box-shadow:0 0 24px 8px rgba(242,251,255,.8)}
+.cols{position:absolute;left:34px;right:34px;top:116px;bottom:34px;display:flex;flex-direction:row;gap:18px}
+.col{flex:1;border-radius:26px;background:rgba(4,20,28,.55);border:2px dashed rgba(25,182,255,.55);display:flex;justify-content:center;padding-top:16px;font-size:34px;font-weight:700;color:rgba(242,251,255,.85)}
+.col.won{border-color:#2DEBD0;background:rgba(45,235,208,.10)}
+.lead{position:absolute;right:56px;top:226px;width:230px;height:104px;border-radius:26px;background:#19B6FF;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:38px;font-weight:800;color:#04141C;box-shadow:0 0 40px rgba(25,182,255,.6)}
+.lead .av{background:#04141C;width:44px;height:44px}
+.tick{display:block;width:44px;height:44px;border-radius:50%;background:#2DEBD0;position:relative;margin-right:auto}
+.tick:after{content:"";position:absolute;left:12px;top:8px;width:12px;height:22px;border:solid #04141C;border-width:0 6px 6px 0;transform:rotate(40deg)}
+.cap{position:absolute;left:0;top:1520px;width:1080px;display:flex;justify-content:center}
+/* benefits */
+.icwrap{position:absolute;left:0;top:760px;width:1080px;display:flex;justify-content:center;align-items:center}
+.badge{position:absolute;right:140px;top:1240px;display:flex;align-items:center;gap:16px;background:#2DEBD0;border-radius:50px;padding:14px 34px;font-size:48px;font-weight:800;color:#04141C}
+.badge .tick{background:#04141C;margin:0;width:50px;height:50px}.badge .tick:after{border-color:#2DEBD0;left:14px;top:9px}
+/* cta */
+.cbox{padding:0}
+.cbox .av{position:absolute;right:36px;top:52px;width:46px;height:46px;background:#19B6FF}
+.field{position:absolute;right:112px;left:190px;top:34px;height:82px;border-radius:44px;background:rgba(4,20,28,.7);border:2px solid rgba(25,182,255,.5);display:flex;align-items:center;padding:0 28px;gap:6px}
+.kw{font-size:54px;font-weight:800;color:#19B6FF}
+.caret{display:block;width:5px;height:50px;background:#F2FBFF;border-radius:3px}
+.post{position:absolute;left:34px;top:46px;font-size:36px;font-weight:800;color:#19B6FF}
+/* end */
+.lm{position:absolute;left:360px;top:520px;width:360px;height:auto}
+.lw{position:absolute;left:190px;top:900px;width:700px;height:auto}
+.e2{opacity:.28;transform:scaleY(-1);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
+.lw.e2{top:1018px}
+.kwpill{position:absolute;left:0;top:1360px;width:1080px;display:flex;justify-content:center}
+.kwpill span{display:block;font-size:84px;font-weight:800;color:#19B6FF;border:6px solid #19B6FF;border-radius:80px;padding:6px 76px 14px;box-shadow:0 0 50px rgba(25,182,255,.4)}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="20" data-volume="1" data-track-index="9"></audio>
+
+<div id="bg"></div>
+<div id="cam">
+<div class="clip sc" id="sc_hook" data-start="0.0" data-duration="1.736" data-track-index="1">
+  <div class="stack" style="top:470px">
+    <div class="line"><div class="wd" id="h0" style="font-size:250px;color:#19B6FF;"><span class="m">كل</span></div><div class="wd" id="h1" style="font-size:250px;color:#19B6FF;"><span class="m">يوم</span></div></div>
+    <div class="line"><div class="wd" id="h2" style="font-size:250px;color:#19B6FF;"><span class="m">نفس</span></div></div>
+    <div class="line"><div class="wd" id="h3" style="font-size:232px;color:#2DEBD0;"><span class="m">الشغل؟</span><span class="e" aria-hidden="true" data-layout-ignore>الشغل؟</span></div></div>
+  </div></div>
+<div class="clip sc" id="sc_p1" data-start="1.736" data-duration="0.499" data-track-index="1"><div class="fr"><div class="frag bub" style="left:90px;top:250px;width:520px;height:110px;transform:rotate(-4deg);border-radius:50px;"></div><div class="frag bub" style="left:380px;top:420px;width:600px;height:110px;transform:rotate(3deg);border-radius:50px;"></div><div class="frag bub" style="left:140px;top:1280px;width:640px;height:110px;transform:rotate(2deg);border-radius:50px;"></div><div class="frag bub" style="left:330px;top:1460px;width:560px;height:110px;transform:rotate(-3deg);border-radius:50px;"></div><div class="frag bub" style="left:110px;top:1630px;width:480px;height:110px;transform:rotate(4deg);border-radius:50px;"></div></div><div class="stack" style="top:640px"><div class="line"><div class="wd" id="p1a" style="font-size:215px;color:#04141C;"><span class="m">رسايل</span></div></div><div class="line"><div class="wd" id="p1b" style="font-size:215px;color:#04141C;"><span class="m">بتضيع</span></div></div></div></div>
+<div class="clip sc" id="sc_p2" data-start="2.235" data-duration="0.499" data-track-index="1"><div class="fr"><div class="frag card" style="left:70px;top:190px;width:250px;height:150px;transform:rotate(-6deg);"><i class="av"></i><b></b><b class="s"></b></div><div class="frag card" style="left:400px;top:340px;width:250px;height:150px;transform:rotate(5deg);"><i class="av"></i><b></b><b class="s"></b></div><div class="frag card" style="left:740px;top:230px;width:250px;height:150px;transform:rotate(-3deg);"><i class="av"></i><b></b><b class="s"></b></div><div class="frag card" style="left:160px;top:1330px;width:250px;height:150px;transform:rotate(4deg);"><i class="av"></i><b></b><b class="s"></b></div><div class="frag card" style="left:520px;top:1480px;width:250px;height:150px;transform:rotate(-5deg);"><i class="av"></i><b></b><b class="s"></b></div><div class="frag card" style="left:800px;top:1300px;width:250px;height:150px;transform:rotate(6deg);"><i class="av"></i><b></b><b class="s"></b></div></div><div class="stack" style="top:640px"><div class="line"><div class="wd" id="p2a" style="font-size:215px;color:#F2FBFF;"><span class="m">عملاء</span></div></div><div class="line"><div class="wd" id="p2b" style="font-size:215px;color:#F2FBFF;"><span class="m">بتتنسي</span></div></div></div></div>
+<div class="clip sc" id="sc_p3" data-start="2.734" data-duration="0.499" data-track-index="1"><div class="fr"><div class="frag file" style="left:80px;top:230px;width:170px;height:215px;transform:rotate(-18deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:420px;top:150px;width:170px;height:215px;transform:rotate(14deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:770px;top:300px;width:170px;height:215px;transform:rotate(-8deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:130px;top:1350px;width:170px;height:215px;transform:rotate(12deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:480px;top:1540px;width:170px;height:215px;transform:rotate(-15deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:790px;top:1400px;width:170px;height:215px;transform:rotate(20deg);"><b></b><b class='s'></b><b class='s'></b></div><div class="frag file" style="left:300px;top:1230px;width:170px;height:215px;transform:rotate(7deg);"><b></b><b class='s'></b><b class='s'></b></div></div><div class="stack" style="top:640px"><div class="line"><div class="wd" id="p3a" style="font-size:215px;color:#04141C;"><span class="m">ملفات</span></div></div><div class="line"><div class="wd" id="p3b" style="font-size:199px;color:#04141C;"><span class="m">متلخبطة</span></div></div></div></div>
+<div class="clip sc" id="sc_p4" data-start="3.233" data-duration="0.499" data-track-index="1"><div class="fr"><div class="frag row" style="left:150px;top:1270px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:1370px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:1470px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:1570px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:1670px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:1770px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:240px;width:780px;height:78px;"><i></i><b></b></div><div class="frag row" style="left:150px;top:345px;width:780px;height:78px;"><i></i><b></b></div></div><div class="stack" style="top:640px"><div class="line"><div class="wd" id="p4a" style="font-size:215px;color:#F2FBFF;"><span class="m">شغل</span></div></div><div class="line"><div class="wd" id="p4b" style="font-size:215px;color:#F2FBFF;"><span class="m">بيتكرر</span></div></div></div></div>
+<div class="clip sc" id="sc_col" data-start="3.732" data-duration="0.5" data-track-index="1"><div class="ctr"><i class="bit" id="bit0" style="left:420px;top:58px"></i><i class="bit" id="bit1" style="left:274px;top:309px"></i><i class="bit" id="bit2" style="left:9px;top:427px"></i><i class="bit" id="bit3" style="left:-275px;top:367px"></i><i class="bit" id="bit4" style="left:-469px;top:151px"></i><i class="bit" id="bit5" style="left:-500px;top:-138px"></i><i class="bit" id="bit6" style="left:-354px;top:-389px"></i><i class="bit" id="bit7" style="left:-89px;top:-507px"></i><i class="bit" id="bit8" style="left:195px;top:-447px"></i><i class="bit" id="bit9" style="left:389px;top:-231px"></i><i class="dot" id="cdot"></i></div></div>
+<div class="clip sc" id="sc_turn" data-start="4.232" data-duration="2.268" data-track-index="1">
+  <div class="glow" id="tglow"></div>
+  <div class="stack" id="tword" style="top:560px">
+    <div class="line"><div class="wd" id="t0" style="font-size:169px;color:#F2FBFF;"><span class="m">فيه طريقة</span></div></div>
+    <div class="line"><div class="wd" id="t1" style="font-size:330px;color:#19B6FF;"><span class="m">أذكى</span><span class="e" aria-hidden="true" data-layout-ignore>أذكى</span></div></div>
+  </div>
+  <i class="hline" id="thl"></i>
+  <div class="ringwrap"><i class="ring" id="ring"></i></div></div>
+<div class="clip sc" id="sc_rev" data-start="6.5" data-duration="3.494" data-track-index="1">
+  <div class="glow"></div>
+  <div class="head" style="top:150px"><div class="wd" id="r0" style="font-size:112px;color:#19B6FF;"><span class="m">ذكاء اصطناعي</span></div><span class="chip" id="rchip">+ CRM</span></div>
+  <i class="sweep" id="sweep"></i>
+  
+  <div class="glass" id="chat" style="left:110px;top:455px;width:860px;height:470px">
+    <div class="ch-h"><i class="av"></i><span class="ar">عميل جديد</span><span class="live">LIVE</span></div>
+    <div class="bub user" id="bu"><span class="ar">ممكن أعرف الأسعار؟</span></div>
+    <div class="bub ai" id="ba"><i class="spark"></i><span class="ar">أكيد! هبعتلك التفاصيل دلوقتي</span></div>
+  </div>
+  <i class="conn" id="conn"><i class="pk" id="pk"></i></i>
+  
+  <div class="glass" id="crm" style="left:110px;top:1010px;width:860px;height:430px">
+    <div class="cr-h"><span class="ar">خط المبيعات</span><span class="pill">CRM</span></div>
+    <div class="cols"><div class="col"><span class="ar">جديد</span></div><div class="col"><span class="ar">متابعة</span></div><div class="col won"><span class="ar">تم البيع</span></div></div>
+    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i></div>
+  </div>
+  <div class="cap" id="rcap"><div class="wd" id="r1" style="font-size:78px;color:#F2FBFF;"><span class="m">شغلك بيمشي لوحده</span><span class="e" aria-hidden="true" data-layout-ignore>شغلك بيمشي لوحده</span></div></div></div>
+<div class="clip sc" id="sc_b1" data-start="9.994" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b1w" style="font-size:189px;color:#19B6FF;"><span class="m">وفّر وقتك</span><span class="e" aria-hidden="true" data-layout-ignore>وفّر وقتك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="350" cy="350" r="250" stroke="#19B6FF" stroke-width="16" opacity=".95"/>
+  <g id="b1ticks" stroke="#19B6FF" stroke-width="10"><line x1="350" y1="120" x2="350" y2="145" transform="rotate(0 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(30 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(60 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(90 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(120 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(150 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(180 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(210 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(240 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(270 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(300 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(330 350 350)"/></g>
+  <line id="b1hand" x1="350" y1="350" x2="350" y2="170" stroke="#2DEBD0" stroke-width="18"/>
+  <line id="b1hand2" x1="350" y1="350" x2="350" y2="235" stroke="#F2FBFF" stroke-width="16"/>
+  <circle cx="350" cy="350" r="22" fill="#2DEBD0" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_b2" data-start="10.993" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b2w" style="font-size:153px;color:#04141C;"><span class="m">إنتاجية أعلى</span><span class="e" aria-hidden="true" data-layout-ignore>إنتاجية أعلى</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="60" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c0" cx="570" cy="108" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k0" d="M552 108 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="98" width="300" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="190" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c1" cx="570" cy="238" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k1" d="M552 238 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="228" width="270" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="320" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c2" cx="570" cy="368" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k2" d="M552 368 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="358" width="240" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="450" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c3" cx="570" cy="498" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k3" d="M552 498 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="488" width="210" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="610" width="580" height="30" rx="15" stroke="#04141C" stroke-width="6" fill="none"/><rect id="b2bar" x="64" y="614" width="572" height="22" rx="11" fill="#19B6FF" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_b3" data-start="11.991" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b3w" style="font-size:157px;color:#19B6FF;"><span class="m">مبيعات أكتر</span><span class="e" aria-hidden="true" data-layout-ignore>مبيعات أكتر</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M60 620 H640" stroke="#19B6FF" stroke-width="6" opacity=".35"/><path d="M60 60 V620" stroke="#19B6FF" stroke-width="6" opacity=".35"/>
+  <polyline id="b3line" points="80,560 200,470 300,500 420,330 530,260 640,110" stroke="#2DEBD0" stroke-width="22"/>
+  <path id="b3arrow" d="M590 100 L650 100 L650 160" stroke="#2DEBD0" stroke-width="22"/></svg><div class="badge" id="b3badge"><i class="tick on"></i><span class="ar">تم البيع</span></div></div></div>
+<div class="clip sc" id="sc_b4" data-start="12.99" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b4w" style="font-size:182px;color:#04141C;"><span class="m">كبّر شغلك</span><span class="e" aria-hidden="true" data-layout-ignore>كبّر شغلك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><line id="b4l0" x1="350" y1="350" x2="350" y2="105" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n0" cx="350" cy="105" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l1" x1="350" y1="350" x2="562" y2="228" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n1" cx="562" cy="228" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l2" x1="350" y1="350" x2="562" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n2" cx="562" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l3" x1="350" y1="350" x2="350" y2="595" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n3" cx="350" cy="595" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l4" x1="350" y1="350" x2="138" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n4" cx="138" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l5" x1="350" y1="350" x2="138" y2="227" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n5" cx="138" cy="227" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><circle id="b4c" cx="350" cy="350" r="78" fill="#04141C" stroke="none"/><circle cx="350" cy="350" r="34" fill="#2DEBD0" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_b5" data-start="13.988" data-duration="1.498" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b5w" style="font-size:107px;color:#2DEBD0;"><span class="m">من غير وجع دماغ</span><span class="e" aria-hidden="true" data-layout-ignore>من غير وجع دماغ</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="b5t" d="M40 360 C140 60 240 660 340 340 S520 40 660 350 M40 330 C200 640 300 40 420 360 S580 600 660 380 M40 390 C180 150 330 560 400 300 S560 120 660 330" stroke="#19B6FF" stroke-width="14" opacity=".9"/>
+  <line id="b5l" x1="40" y1="350" x2="660" y2="350" stroke="#2DEBD0" stroke-width="26"/>
+  <circle id="b5d" cx="660" cy="350" r="34" fill="#2DEBD0" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_cta" data-start="15.486" data-duration="1.996" data-track-index="1">
+  <div class="glow"></div>
+  <div class="stack" style="top:330px"><div class="line"><div class="wd" id="c0" style="font-size:142px;color:#F2FBFF;"><span class="m">سيب كومنت</span></div></div></div>
+  <div class="glass cbox" id="cbox" style="left:110px;top:770px;width:860px;height:150px">
+    <i class="av"></i><div class="field"><span class="kw ar" id="kw">ابدأ</span><i class="caret" id="caret"></i></div><span class="post ar" id="post">نشر</span>
+  </div>
+  <div class="stack" style="top:1040px"><div class="line"><div class="wd" id="c1" style="font-size:130px;color:#F2FBFF;"><span class="m">وخد</span></div></div><div class="line"><div class="wd" id="c2" style="font-size:115px;color:#2DEBD0;"><span class="m">تجربتك المجانية</span><span class="e" aria-hidden="true" data-layout-ignore>تجربتك المجانية</span></div></div></div></div>
+<div class="clip sc" id="sc_end" data-start="17.482" data-duration="2.518" data-track-index="1">
+  <div class="glow big"></div>
+  <img class="lm" id="lm" src="assets/images/logo-mark.png" alt=""/>
+  <img class="lw" id="lw" src="assets/images/logo-wordmark.png" alt=""/>
+  <div class="lw e2" id="lwe" style="background:url(assets/images/logo-wordmark.png) center/100% 100% no-repeat;height:123px"></div>
+  <div class="kwpill" id="kwp"><span class="ar">ابدأ</span></div></div>
+</div>
+<div id="flash"></div>
+</div>
+<script>
+
+const T = {"hook": [0.0, 0.238, 0.737, 1.236], "hook_end": 1.736, "pain": [1.736, 2.235, 2.734, 3.233], "col": [3.732, 4.232], "turn": 4.232, "turn2": 5.23, "ring": [5.729, 6.228], "drop": 6.5, "d": [6.5, 6.999, 7.498, 7.998, 8.497, 8.996, 9.495, 9.994, 10.494, 10.993, 11.492, 11.991, 12.49, 12.99, 13.489, 13.988, 14.487, 14.986, 15.486, 15.985, 16.484, 16.983, 17.482, 17.982], "ben": [9.994, 10.993, 11.991, 12.99, 13.988], "cta": 15.486, "key": 15.985, "trial": 16.484, "end": 17.482};
+const BG = [[0.0, "#04141C"], [1.736, "#CFF3FF"], [2.235, "#04141C"], [2.734, "#CFF3FF"], [3.233, "#04141C"], [3.732, "#04141C"], [4.232, "#04141C"], [6.5, "#04141C"], [9.994, "#04141C"], [10.993, "#CFF3FF"], [11.991, "#04141C"], [12.99, "#CFF3FF"], [13.988, "#04141C"], [15.486, "#04141C"], [17.482, "#04141C"]];
+const tl = gsap.timeline({paused:true});
+const q = (s) => document.querySelector(s);
+tl.set('#cam',{x:0,y:0},0); tl.set('#flash',{opacity:0},0);
+BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
+const slam = (sel,t,from=1.4,dur=0.1) => tl.fromTo(sel,{scale:from,opacity:0},{scale:1,opacity:1,duration:dur,ease:'power4.out'},t);
+const kick = (t,a=10,k=0) => tl.fromTo('#cam',{x:(k%2?1:-1)*a,y:((k%3)-1)*a*0.5},{x:0,y:0,duration:0.14,ease:'power3.out'},t);
+const flash = (t,a=0.5,d=0.1) => tl.fromTo('#flash',{opacity:a},{opacity:0,duration:d,ease:'power2.out'},t);
+
+// HOOK: four words, per word (never per letter)
+tl.fromTo('#h0',{scale:1.5,opacity:1},{scale:1,opacity:1,duration:0.1,ease:'power4.out'},0);
+['#h1','#h2','#h3'].forEach((s,i) => slam(s,T.hook[i+1],1.5,0.1));
+T.hook.forEach((t,i) => kick(t,12,i));
+flash(T.hook[3],0.35,0.1);
+tl.fromTo('#h3',{scale:1},{scale:1.06,duration:T.hook_end-T.hook[3]-0.02,ease:'none'},T.hook[3]+0.1);
+
+// PAIN: hard flips; fragments pop with a tiny stagger
+['p1','p2','p3','p4'].forEach((p,i) => {
+  const t = T.pain[i];
+  slam('#'+p+'a',t,1.35,0.09); slam('#'+p+'b',t+0.06,1.35,0.09);
+  tl.fromTo('#sc_'+p+' .frag',{scale:0.4,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(2)',stagger:0.03},t+0.02);
+  kick(t,14,i+1);
+});
+
+// COLLAPSE: fragments are pulled into one point, then the point lights up
+const BITS = [[460, 98], [314, 349], [49, 467], [-235, 407], [-429, 191], [-460, -98], [-314, -349], [-49, -467], [235, -407], [429, -191]];
+BITS.forEach((v,i) => tl.fromTo('#bit'+i,{x:0,y:0,scale:1,opacity:0.9},{x:-v[0],y:-v[1],scale:0.25,opacity:0,duration:0.4,ease:'power3.in'},T.col[0]+i*0.012));
+tl.fromTo('#cdot',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:'back.out(3)'},T.col[0]+0.2);
+
+// TURN: line draws, phrase builds, word 2 slams, ring pulses then zooms through the drop
+slam('#t0',T.turn,1.3,0.12);
+tl.fromTo('#thl',{scaleX:0,opacity:1},{scaleX:1,opacity:1,duration:0.45,ease:'power3.out'},T.turn);
+tl.fromTo('#tglow',{opacity:0.3},{opacity:1,duration:2.268,ease:'power2.in'},T.turn);
+slam('#t1',T.turn2,1.7,0.12); kick(T.turn2,16,1);
+tl.set('#tword',{opacity:1,scale:1},0);
+tl.fromTo('#tword',{opacity:1,scale:1},{opacity:0,scale:0.86,duration:0.1,ease:'power2.in'},T.ring[0]-0.06);
+tl.fromTo('#thl',{opacity:1},{opacity:0,duration:0.1},T.ring[0]-0.06);
+tl.set('#ring',{scale:1,opacity:0},0);
+tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[0]);
+tl.fromTo('#ring',{scale:1.6,opacity:1},{scale:1,opacity:1,duration:0.14,ease:'power3.out'},T.ring[1]);
+tl.fromTo('#ring',{scale:1,opacity:1},{scale:16,opacity:1,duration:0.112,ease:'power3.in'},T.ring[1]+0.16);
+[T.ring[0],T.ring[1]].forEach((t,k) => { flash(t,0.25,0.08); kick(t,10,k); });
+
+// REVEAL on the drop
+flash(T.drop,0.95,0.14); kick(T.drop,20,0);
+slam('#r0',T.drop,1.5,0.1);
+tl.fromTo('#sweep',{x:0,opacity:1},{x:1900,opacity:1,duration:0.45,ease:'power2.inOut'},T.drop);
+tl.fromTo('#rchip',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.2,ease:'back.out(3)'},T.d[1]);
+tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[1]);
+tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[1]+0.12);
+tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[2]);
+tl.set('#conn',{scaleY:0,opacity:1},0);
+tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.2,ease:'power2.out'},T.d[3]-0.12);
+tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.16,ease:'none'},T.d[3]-0.1);
+tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[3]-0.05);
+tl.set('#lead',{x:0,scale:0,opacity:0},0);
+tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.d[3]);
+// the lead moves one stage per beat (columns run right to left in RTL)
+tl.fromTo('#lead',{x:0},{x:-268,duration:0.22,ease:'power3.out'},T.d[4]);
+tl.fromTo('#lead',{x:-268},{x:-536,duration:0.22,ease:'power3.out'},T.d[5]);
+tl.set('#tick',{scale:0},0);
+tl.fromTo('#tick',{scale:0},{scale:1,duration:0.25,ease:'back.out(4)'},T.d[6]);
+tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[6]);
+slam('#r1',T.d[4],1.4,0.1); kick(T.d[4],10,2);
+tl.fromTo('#rcap',{scale:1},{scale:1.04,duration:T.d[7]-T.d[4]-0.15,ease:'none'},T.d[4]+0.12);
+
+// BENEFITS
+const bw = ['#b1w','#b2w','#b3w','#b4w','#b5w'];
+bw.forEach((s,i) => { slam(s,T.ben[i],1.45,0.1); kick(T.ben[i],14,i); flash(T.ben[i],0.18,0.07); });
+// b1 clock winds back; tasks tick
+tl.fromTo('#b1hand',{rotation:0,svgOrigin:'350 350'},{rotation:-720,svgOrigin:'350 350',duration:0.95,ease:'power2.inOut'},T.ben[0]);
+tl.fromTo('#b1hand2',{rotation:0,svgOrigin:'350 350'},{rotation:-60,svgOrigin:'350 350',duration:0.95,ease:'power2.inOut'},T.ben[0]);
+tl.fromTo('#b1ticks',{opacity:0.2},{opacity:1,duration:0.3},T.ben[0]);
+// b2 rows check one by one, bar fills
+[0,1,2,3].forEach(i => { tl.fromTo('#b2k'+i,{opacity:0},{opacity:1,duration:0.01},T.ben[1]+0.15+i*0.2); tl.fromTo('#b2c'+i,{fill:'rgba(25,182,255,0)'},{fill:'#19B6FF',duration:0.12},T.ben[1]+0.15+i*0.2); });
+tl.fromTo('#b2bar',{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,transformOrigin:'100% 50%',duration:0.9,ease:'power2.out'},T.ben[1]+0.05);
+// b3 line draws, badge pops
+const l3 = q('#b3line'); const len3 = 760;
+tl.set('#b3line',{strokeDasharray:len3,strokeDashoffset:len3},0); tl.set('#b3arrow',{opacity:0},0);
+tl.fromTo('#b3line',{strokeDashoffset:len3},{strokeDashoffset:0,duration:0.65,ease:'power2.out'},T.ben[2]+0.05);
+tl.fromTo('#b3arrow',{opacity:0},{opacity:1,duration:0.05},T.ben[2]+0.62);
+tl.fromTo('#b3badge',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.ben[2]+0.6);
+// b4 network grows
+[0,1,2,3,4,5].forEach(i => { tl.fromTo('#b4l'+i,{opacity:0},{opacity:0.55,duration:0.05},T.ben[3]+0.1+i*0.1); tl.fromTo('#b4n'+i,{scale:0,svgOrigin:'350 350',opacity:0},{scale:1,svgOrigin:'350 350',opacity:1,duration:0.2,ease:'back.out(3)'},T.ben[3]+0.1+i*0.1); });
+tl.fromTo('#b4c',{scale:0.6,svgOrigin:'350 350'},{scale:1,svgOrigin:'350 350',duration:0.25,ease:'back.out(3)'},T.ben[3]);
+// b5 tangle collapses, a clean line is drawn
+tl.set('#b5l',{strokeDasharray:620,strokeDashoffset:620},0); tl.set('#b5d',{opacity:0},0);
+tl.fromTo('#b5t',{opacity:0.95,scale:1,svgOrigin:'350 350'},{opacity:0,scale:0.3,svgOrigin:'350 350',duration:0.4,ease:'power3.in'},T.ben[4]+0.35);
+tl.fromTo('#b5l',{strokeDashoffset:620},{strokeDashoffset:0,duration:0.35,ease:'power3.out'},T.ben[4]+0.6);
+tl.fromTo('#b5d',{opacity:0},{opacity:1,duration:0.05},T.ben[4]+0.9);
+
+// CTA
+slam('#c0',T.cta,1.45,0.1); kick(T.cta,12,1);
+tl.fromTo('#cbox',{y:70,opacity:0},{y:0,opacity:1,duration:0.3,ease:'power3.out'},T.cta+0.15);
+tl.set('#kw',{clipPath:'inset(0 0 0 100%)'},0);
+tl.fromTo('#kw',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:0.4,ease:'steps(4)'},T.key);
+tl.fromTo('#caret',{opacity:1},{opacity:0,duration:0.01},T.key+0.43);
+tl.fromTo('#post',{scale:1},{scale:1.3,duration:0.1,yoyo:true,repeat:1},T.key+0.55);
+slam('#c1',T.trial-0.12,1.3,0.1); slam('#c2',T.trial,1.5,0.1); kick(T.trial,14,2); flash(T.trial,0.3,0.1);
+
+// END CARD
+flash(T.end,0.9,0.14); kick(T.end,16,0);
+tl.fromTo('#lm',{scale:0.5,opacity:0},{scale:1,opacity:1,duration:0.18,ease:'back.out(2.2)'},T.end);
+tl.fromTo('#lw',{y:30,opacity:0},{y:0,opacity:1,duration:0.3,ease:'power3.out'},T.end+0.3);
+tl.fromTo('#lwe',{y:-30,opacity:0},{y:0,opacity:0.28,duration:0.3,ease:'power3.out'},T.end+0.3);
+tl.set('#kwp',{scale:0.6,opacity:0},0);
+tl.fromTo('#kwp',{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.25,ease:'back.out(3)'},T.end+0.45);
+tl.fromTo('#kwp',{scale:1},{scale:1.06,duration:0.5,yoyo:true,repeat:3,ease:'sine.inOut'},T.end+0.8);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+tl.seek(0);
+
+</script>
+</body>
+</html>

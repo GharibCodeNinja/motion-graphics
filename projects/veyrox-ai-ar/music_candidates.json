@@ -1,0 +1,38 @@
+{
+ "836": {
+  "title": "Let's Move",
+  "artist": "Michael Ramir C.",
+  "genre": "EDM",
+  "bpm": 120.2,
+  "drop_in_file_s": 16.027,
+  "media_start": 9.527,
+  "period": 0.4992,
+  "pre_pulse_offset": 0.238,
+  "grid_strength": 6.8,
+  "clip": "projects/veyrox-ai-ar/assets/audio/auditions/836-let's-move.mp3"
+ },
+ "303": {
+  "title": "Party",
+  "artist": "Arulo",
+  "genre": "Trap",
+  "bpm": 136.0,
+  "drop_in_file_s": 12.66,
+  "media_start": 6.16,
+  "period": 0.4412,
+  "pre_pulse_offset": 0.306,
+  "grid_strength": 2.8,
+  "clip": "projects/veyrox-ai-ar/assets/audio/auditions/303-party.mp3"
+ },
+ "723": {
+  "title": "Other World",
+  "artist": "Lily J",
+  "genre": "Electronica",
+  "bpm": 140.6,
+  "drop_in_file_s": 9.154,
+  "media_start": 2.654,
+  "period": 0.4267,
+  "pre_pulse_offset": 0.368,
+  "grid_strength": 1.1,
+  "clip": "projects/veyrox-ai-ar/assets/audio/auditions/723-other-world.mp3"
+ }
+}

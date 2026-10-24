@@ -1,0 +1,64 @@
+{
+  "answers": {
+    "client": "Veyrox AI",
+    "business": "An agency that sets up AI workflows and a connected CRM for businesses (done-for-you).",
+    "goal": "Generate leads for a free trial; viewers leave a comment to get it.",
+    "audience": "Owners of small and mid-size businesses in the Arab world, overwhelmed by manual follow-ups and scattered tools.",
+    "platform": "Instagram Reels / TikTok / YouTube Shorts",
+    "format": "9:16",
+    "duration_s": 20,
+    "language": "ar",
+    "dialect": "Egyptian",
+    "direction": "rtl",
+    "offer_or_message": "Strong hook, then the real benefit of an AI workflow with a connected CRM: save time, boost productivity, maximize revenue, scale, avoid the hassle.",
+    "proof": "none: qualitative only, no numbers or client results to be shown",
+    "cta": "Leave a comment (with the keyword ابدأ) to get your free trial",
+    "cta_keyword": "ابدأ",
+    "tone": [
+      "bold",
+      "fast",
+      "punchy",
+      "confident"
+    ],
+    "energy": 8,
+    "niches": [
+      "ai-and-automation",
+      "b2b-saas-and-tech"
+    ],
+    "topic": "AI workflow automation and connected CRM for business owners: save time, productivity, revenue, scale",
+    "voiceover": false,
+    "music": "strong, with a build and a drop on the reveal",
+    "sfx": true,
+    "brand": {
+      "name_to_show": "VEYROX AI",
+      "logo": "assets/images/logo-mark.png + assets/images/logo-wordmark.png (cut from the client's Veyrox.jpeg)",
+      "colors": {
+        "background": "deep teal-black",
+        "accent": "bright cyan like the typography reference (about #19B6FF)",
+        "highlight": "aqua from the logo's AI (about #2DEBD0)"
+      },
+      "fonts": "Arabic display: Alexandria (closest free match to the reference); small text: a readable Arabic sans",
+      "tagline_in_logo": "AUTOMATING WORKFLOWS OFITEN (apparent typo; do not show until the client decides)"
+    },
+    "assets_available": [
+      "logo image"
+    ],
+    "visuals": "Animated UI and diagrams built in code (chat messages becoming CRM cards, connected nodes, tasks ticking off). No generated images.",
+    "references_liked": [
+      "https://www.pinterest.com/pin/816347870045029475/ (typography: wide rounded Arabic display face, cyan, mirrored faded echo under the word)"
+    ],
+    "must_include": [
+      "strong hook in the first 2 seconds",
+      "AI workflow + connected CRM",
+      "benefits: time, productivity, revenue, scale, no hassle",
+      "leave-a-comment (ابدأ) free-trial call to action"
+    ],
+    "must_avoid": [
+      "invented numbers, results or testimonials",
+      "the logo tagline with the typo",
+      "per-letter animation of Arabic text (it breaks the joined letters)"
+    ],
+    "avoid_styles": [],
+    "script_edits": "v2: hook changed to «كل يوم نفس الشغل؟»; beat 10 CTA changed to leave a comment for the free trial (was: free audit)."
+  }
+}

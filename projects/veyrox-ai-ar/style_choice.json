@@ -1,0 +1,10 @@
+{
+  "primary": "mono-beat-flip-kinetic-type",
+  "borrow": [
+    {"style": "dark-glow-glass-ui-voiceover-promo", "traits": ["near-black field with teal glow", "cyan-outlined glass cards for the chat and CRM demo", "light-bar sweep that carries a word", "concentric ripple outlines behind a key claim", "faceted brand mark lands last"]},
+    {"source": "client reference (pinterest pin 816347870045029475)", "traits": ["wide rounded Arabic display face in cyan (Alexandria is the closest free match)", "faded vertically mirrored echo under the main word"]}
+  ],
+  "dominant_look": "deep teal-black background flipping to a lighter teal on the beat, one cyan accent, aqua highlight from the logo",
+  "reasons": ["niche evidence: ai-and-automation and b2b-saas-and-tech", "format: seen in 9:16", "energy 7 against the wanted 8, tone: bold", "20 s inside its 8 to 45 s range"],
+  "format_note": "all references are Latin script; effects that split text per letter (tracking, typed letters) are replaced by per-word versions because Arabic letters join"
+}

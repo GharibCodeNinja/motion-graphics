@@ -211,6 +211,11 @@ def plan(project: Path, profile: str, density: float, seed: int) -> tuple[list[d
             from music_key import detect
             key = detect(str(project / m["file"]), float(m.get("start", 0)), float(tl.get("duration_s", 20)))
     events = sorted(tl["events"], key=lambda e: (e["t"], e.get("kind", "")))
+    dur_s = float(tl.get("duration_s", 0) or 0)
+    if dur_s:
+        late = [e for e in events if e["t"] < 0 or e["t"] > dur_s - 0.2]
+        for e in late:
+            print(f"[sfx] WARNING: event '{e.get('label') or e['kind']}' at {e['t']}s is outside or at the very end of the {dur_s:g}s video; check its scene")
     placed: list[dict] = []
     alt = {"v": 1}
     thin = {"n": 0}

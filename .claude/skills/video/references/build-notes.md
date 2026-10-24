@@ -35,3 +35,20 @@ When blending references, name in `style_choice.json` which traits come from whi
 ## The loop
 1. `python build.py` 2. `npx -y hyperframes@0.8.189 check` (fix every error, read warnings) 3. `npx -y hyperframes@0.8.189 snapshot --at <key seconds>` and LOOK at the contact sheets: hook frame, each beat's middle, the drop, the end card 4. fix 5. sound (`sfx_plan.py`, `mixdown.py`) 6. render 7. `verify_render.py`.
 A passing check does not show how it looks; the snapshots do.
+
+## Pacing and comprehension (learned from client feedback)
+- Process demos (message to CRM, setup flows, before/after) need about 1.5 s per step and ONE caption per step, with progress dots (the Veyrox reveal went from 3.5 s to 8 s after the client said they could barely follow it). Fade the previous step to about 45 percent opacity so the eye goes to the new one.
+- Show the cause before the effect: the input (customer message) must be on screen for at least a beat before the result (AI reply), and a typing indicator makes the wait readable.
+- Hold the final state of a demo for 1.5 s with its summary line; the hook and the demo are what the client judges first.
+- `check` warns `line_unread` when text is on screen under 0.5 s plus 0.3 s a word; fix it by retiming, not by ignoring it.
+- Generators should derive every scene boundary and every sound event from the same variables (`d(k)`, `S[scene][1]`), never from copied numbers. Offsets are in seconds relative to a scene start, not in beats, unless the code says so; a doubled offset once pushed a phrase onto the next scene.
+- When a section is lengthened, shift everything after it with one variable (`SH`) so the end card, CTA and audio duration follow; keep `audio.json` duration in sync (the generator can write it).
+
+## Arabic and other right-to-left scripts
+- Set `lang="ar" dir="rtl"` on the root and use a font that really supports Arabic (Alexandria for a wide rounded display look, Cairo or Tajawal as alternatives). Declare it with a Google Fonts link so `check` can resolve it; a font named only in CSS fails the `font_family_without_font_face` rule.
+- Animate Arabic per WORD, never per letter, per character or with letter-spacing: the letters join and splitting them breaks the word. Typing effects use a clip-path reveal of the whole word.
+- Fit every word to the frame with a REAL measurement, not an estimate: `projects/veyrox-ai-ar/measure_text.mjs` measures text width in headless Chrome (and fails loudly if the font did not load; an earlier version measured a fallback font and every word overflowed). Copy the `width100()` and `fit()` helpers from that project's `build.py`, keep text at most about 920 px wide on a 1080 canvas and leave room for the slam's overshoot scale.
+- Mixed text such as "الـ AI" or "+ CRM": Latin runs keep their own direction; put standalone Latin chips in their own element with `direction:ltr`.
+- Mirror echo under a word (a reference's signature) is a flipped, masked copy marked `data-layout-ignore`, so the overlap check ignores it.
+- Have a native speaker read all on-screen Arabic and name the dialect in the brief (Egyptian, Gulf, Levantine, or simple Modern Standard).
+- Columns and flows run right to left: a lead moving "forward" in a pipeline moves LEFT.

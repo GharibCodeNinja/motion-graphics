@@ -43,3 +43,10 @@ In the Music section say mood, tempo range and whether there is a drop (and the 
 ## Presenting the draft
 Show the title, the logline, the beat table and the CTA, then the three decisions the client should check (the hook, the claim, the CTA).
 Offer: accept, regenerate (a genuinely different angle, not a reword), or edit a few things.
+
+## Demo beats (when the video shows how something works)
+- Budget about 1.5 s per step, plus 1.5 s to hold the finished state. A four-step flow is a 7 to 8 s beat, not a 3 s beat. Count steps before assigning time.
+- Give each step a short caption (2 to 4 words) that names what is happening ("customer asks", "AI replies instantly", "logged in the CRM", "followed up automatically"). The picture shows it, the caption makes it unmissable.
+- Test: if the client watches once, can they say what happened at each step? If not, lengthen or simplify before adding anything else.
+- If total length is fixed, cut a benefit beat before squeezing a demo; a rushed demo teaches nothing.
+- When the client asks for a beat to be longer, treat it as a script edit: write the next version, show the new beat times, and move everything after it.

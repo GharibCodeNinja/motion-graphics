@@ -39,3 +39,11 @@ Restate the brief back in six lines (goal, audience, platform and length, messag
 and ask for one confirmation or correction. Save to `projects/<slug>/brief.json` (shape in
 `templates/brief.json`). Infer the niche: map the client's business to `niches/index.json` ids, or write the
 free-text topic so `rank_styles.py` can match keywords.
+
+## Language and script (ask in round 1 whenever the video is not English)
+- Language and dialect (Arabic: Egyptian, Gulf, Levantine or simple Modern Standard), direction (RTL), whether any Latin text stays (brand name, "AI", "CRM"), and who will proofread. Offer the simple option first.
+- Typography: ask for a reference (as the Veyrox client did with a Pinterest pin) and map it to a font that supports the script; say which free font you will use.
+- Ask who can read the final on-screen text before publishing; an unread Arabic or Hindi caption is a risk.
+
+## After the first render
+Ask the client to watch once WITHOUT explanation and tell you (a) the first thing they could not follow and (b) any sound that felt repetitive or out of place. These two questions found the biggest problems on the first real project. Offer to retime or re-draw sounds for those moments only.

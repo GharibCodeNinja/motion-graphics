@@ -1,4 +1,4 @@
-"""Generates index.html and timeline.json for the Veyrox AI Arabic reel (script v2, beat-flip type + glass UI blend).
+"""Generates index.html and timeline.json for the Veyrox AI Arabic reel (script v3, beat-flip type + glass UI blend).
 
 Timing comes from the measured track (Let's Move, 120.2 BPM):
   * build-up pulses  b(k) = 0.238 + 0.4992 k   (hook, pain flips, turn)
@@ -12,8 +12,10 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
-W, H, DUR = 1080, 1920, 20.0
+SH = 9                                                # the reveal runs 9 beats longer than in script v2 (8 s instead of 3.5 s, about 1.5 s per step)
 P, A0, DROP = 0.4992, 0.238, 6.5
+W, H = 1080, 1920
+DUR = round(6.5 + 0.4992 * (22 + SH) + 2.5, 2)       # end card holds 2.5 s
 b = lambda k: round(A0 + P * k, 3)
 d = lambda k: round(DROP + P * k, 3)
 
@@ -27,17 +29,22 @@ SCENES = [  # id, start, end, bg
     ("p1", b(3), b(4), LIGHT), ("p2", b(4), b(5), DARK), ("p3", b(5), b(6), LIGHT), ("p4", b(6), b(7), DARK),
     ("col", b(7), b(8), DARK),
     ("turn", b(8), DROP, DARK),
-    ("rev", DROP, d(7), DARK),
-    ("b1", d(7), d(9), DARK), ("b2", d(9), d(11), LIGHT), ("b3", d(11), d(13), DARK), ("b4", d(13), d(15), LIGHT), ("b5", d(15), d(18), DARK),
-    ("cta", d(18), d(22), DARK),
-    ("end", d(22), DUR, DARK),
+    ("rev", DROP, d(7 + SH), DARK),
+    ("b1", d(7 + SH), d(9 + SH), DARK), ("b2", d(9 + SH), d(11 + SH), LIGHT), ("b3", d(11 + SH), d(13 + SH), DARK), ("b4", d(13 + SH), d(15 + SH), LIGHT),
+    ("b5", d(15 + SH), d(18 + SH), DARK),
+    ("cta", d(18 + SH), d(22 + SH), DARK),
+    ("end", d(22 + SH), DUR, DARK),
 ]
 S = {s[0]: s for s in SCENES}
 EV = []  # sound events: written to timeline.json
 
 
-def ev(t, kind, intensity=2, label=None, t_end=None):
+def ev(t, kind, intensity=2, label=None, t_end=None, sound=None, note=None):
     e = {"t": round(t, 3), "kind": kind, "intensity": intensity}
+    if sound:
+        e["sound"] = sound
+    if note is not None:
+        e["note"] = note
     if label:
         e["label"] = label
     if t_end is not None:
@@ -94,8 +101,8 @@ parts.append(scene("hook", f'''
     <div class="line">{wd("h2", "نفس", 250, CYAN, echo=False)}</div>
     <div class="line">{wd("h3", "الشغل؟", 250, AQUA, echo=True)}</div>
   </div>'''))
-for i, t in enumerate(HOOK_T):
-    ev(t, "slam", 3 if i == 3 else 2, label=hook_words[i])
+for i, (t, snd, inten) in enumerate(zip(HOOK_T, ["hit_s", "hit_s", "hit_m", "hit_l"], [1, 1, 2, 3])):
+    ev(t, "slam", inten, label=hook_words[i], sound=snd)          # the hook builds: light, light, medium, heavy
 
 # ---- PAIN: four hard flips with a UI fragment behind each ----
 def bubbles():
@@ -132,8 +139,9 @@ pain = [("p1", "رسايل", "بتضيع", bubbles()), ("p2", "عملاء", "ب�
 for pid, l1, l2, frag in pain:
     ink = INK if S[pid][3] == LIGHT else WHITE
     parts.append(scene(pid, f'<div class="fr">{frag}</div><div class="stack" style="top:640px"><div class="line">{wd(pid + "a", l1, 215, ink, False)}</div><div class="line">{wd(pid + "b", l2, 215, ink, False)}</div></div>'))
-    ev(S[pid][1], "cut", 2, label=l1 + " " + l2)
-ev(S["p3"][1], "glitch", 2, label="files a mess")
+    # each flip sounds like what it says: a message ping, a wrong-answer buzz, shuffled paper, a ticking clock
+    ev(S[pid][1], "cut", 2, label=l1 + " " + l2, sound={"p1": "message_in", "p2": "wrong", "p3": "paper", "p4": "clock"}[pid])
+ev(S["p3"][1], "glitch", 1, label="files a mess", sound="glitch")
 
 # ---- COLLAPSE: everything pulls into one point ----
 cl = ""
@@ -144,7 +152,7 @@ for i in range(10):
     BITS.append([sx, sy])
     cl += f'<i class="bit" id="bit{i}" style="left:{sx - 40}px;top:{sy - 40}px"></i>'
 parts.append(scene("col", f'<div class="ctr">{cl}<i class="dot" id="cdot"></i></div>'))
-ev(S["col"][1], "transition", 2, label="collapse")
+ev(S["col"][1] + 0.3, "transition", 2, label="collapse", sound="suck")
 
 # ---- TURN: فيه طريقة أذكى  + riser into the drop ----
 parts.append(scene("turn", f'''
@@ -155,22 +163,27 @@ parts.append(scene("turn", f'''
   </div>
   <i class="hline" id="thl"></i>
   <div class="ringwrap"><i class="ring" id="ring"></i></div>'''))
-ev(b(8), "pop", 2, label="فيه طريقة")
-ev(b(8), DROP and "riser", 2, label="riser", t_end=DROP)
-ev(b(10), "slam", 2, label="أذكى")
+ev(b(8), "notify", 1, label="فيه طريقة", sound="ping", note=0)
+ev(b(8) + 0.2, "riser", 2, label="riser", t_end=DROP)
+ev(b(10), "slam", 2, label="أذكى", sound="hit_m")
+ev(b(10) + 0.01, "notify", 1, label="أذكى ping", sound="ping", note=2)
+ev(b(11), "click", 1, label="ring pulse 1", sound="tick_note", note=3)
+ev(b(12), "click", 1, label="ring pulse 2", sound="tick_note", note=4)
 
 # ---- REVEAL on the drop: AI + CRM demo ----
 chat = f'''
   <div class="glass" id="chat" style="left:110px;top:455px;width:860px;height:470px">
     <div class="ch-h"><i class="av"></i><span class="ar">عميل جديد</span><span class="live">LIVE</span></div>
     <div class="bub user" id="bu"><span class="ar">ممكن أعرف الأسعار؟</span></div>
+    <div class="typing" id="typ"><i></i><i></i><i></i></div>
     <div class="bub ai" id="ba"><i class="spark"></i><span class="ar">أكيد! هبعتلك التفاصيل دلوقتي</span></div>
   </div>'''
 crm = f'''
   <div class="glass" id="crm" style="left:110px;top:1010px;width:860px;height:430px">
     <div class="cr-h"><span class="ar">خط المبيعات</span><span class="pill">CRM</span></div>
     <div class="cols"><div class="col"><span class="ar">جديد</span></div><div class="col"><span class="ar">متابعة</span></div><div class="col won"><span class="ar">تم البيع</span></div></div>
-    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i></div>
+    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i>
+      <div class="auto" id="auto"><i class="spark"></i><span class="ar">متابعة تلقائية</span></div></div>
   </div>'''
 parts.append(scene("rev", f'''
   <div class="glow"></div>
@@ -179,16 +192,27 @@ parts.append(scene("rev", f'''
   {chat}
   <i class="conn" id="conn"><i class="pk" id="pk"></i></i>
   {crm}
-  <div class="cap" id="rcap">{wd("r1", "شغلك بيمشي لوحده", 78, WHITE, True)}</div>'''))
-ev(DROP, "drop", 3, label="reveal")
-ev(DROP, "slam", 3, label="ذكاء اصطناعي")
-ev(d(1), "pop", 2, label="chat card")
-ev(d(2), "click", 2, label="AI reply")
-ev(d(3), "pop", 2, label="lead card")
-ev(d(4), "slam", 1, label="شغلك بيمشي لوحده")
-ev(d(4), "click", 2, label="stage 2")
-ev(d(5), "click", 2, label="stage 3")
-ev(d(6), "notify", 2, label="won")
+  <div class="steps" id="steps"><i id="st1"></i><i id="st2"></i><i id="st3"></i><i id="st4"></i></div>
+  <div class="cap">
+    <div class="capw" id="cap1">{wd("k1", "عميل بيسأل", 100, WHITE, False)}</div>
+    <div class="capw" id="cap2">{wd("k2", "الـ AI بيرد فورًا", 100, AQUA, False)}</div>
+    <div class="capw" id="cap3">{wd("k3", "بيتسجل في الـ CRM", 100, WHITE, False)}</div>
+    <div class="capw" id="cap4">{wd("k4", "ويتابعه أوتوماتيك", 100, AQUA, False)}</div>
+    <div class="capw" id="cap5">{wd("k5", "شغلك بيمشي لوحده", 100, CYAN, True)}</div>
+  </div>'''))
+ev(DROP, "drop", 3, label="reveal", sound="drop")
+ev(d(1), "pop", 2, label="chat card", sound="card_in")
+ev(d(2), "pop", 2, label="customer message", sound="message_in")
+for i, dt in enumerate((0.0, 0.17, 0.34)):
+    ev(d(3) + dt, "pop", 1, label="typing dot", sound="typing_dot", note=i)
+ev(d(4), "notify", 2, label="AI reply", sound="ai_reply")
+ev(d(6), "click", 2, label="send to CRM", sound="connect")
+ev(d(7), "pop", 2, label="CRM card", sound="card_in")
+ev(d(7) + 0.28, "pop", 2, label="lead appears", sound="bubble_note", note=4)
+ev(d(10), "click", 2, label="lead moves to follow-up", sound="stage_move", note=1)
+ev(d(11), "notify", 1, label="auto follow-up chip", sound="ping", note=3)
+ev(d(13), "click", 2, label="lead moves to won", sound="stage_move", note=3)
+ev(d(13) + 0.3, "notify", 3, label="won", sound="won")
 
 # ---- BENEFITS (one per 2 beats) ----
 def svg(inner, w=700, h=700):
@@ -236,17 +260,20 @@ b5 = f'''<path id="b5t" d="{tangle}" stroke="{CYAN}" stroke-width="14" opacity="
   <circle id="b5d" cx="660" cy="350" r="34" fill="{AQUA}" stroke="none"/>'''
 parts.append(benefit("b5", "من غير وجع دماغ", svg(b5), WHITE, AQUA))
 benefit_words = ["وفّر وقتك", "إنتاجية أعلى", "مبيعات أكتر", "كبّر شغلك", "من غير وجع دماغ"]
-for i, bid in enumerate(["b1", "b2", "b3", "b4", "b5"]):
-    t = S[bid][1]
-    ev(t, "slam", 2, label=benefit_words[i])
-ev(d(8), "pop", 1)
-ev(d(9) + 0.25, "click", 1); ev(d(9) + 0.45, "click", 1)
-ev(d(11) + 0.55, "notify", 2, label="won badge")
-ev(d(13) + 0.2, "pop", 1); ev(d(13) + 0.4, "pop", 1); ev(d(13) + 0.6, "pop", 1)
-ev(d(15) + 0.4, "transition", 2, label="tangle snaps")
-ev(d(15) + 1.05, "notify", 1, label="clean line")
-for k in (0.22, 0.38, 0.54, 0.7):
-    ev(d(7) + k, "click", 1)
+B = [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")]
+for i, t in enumerate(B):
+    ev(t, "slam", 2, label=benefit_words[i], sound="hit_m")
+ev(B[0] + 0.2, "click", 1, label="clock ticks", sound="clock")
+ev(B[0] + 0.7, "click", 1, label="clock ticks", sound="clock")
+for i in range(4):
+    ev(B[1] + 0.15 + i * 0.2, "click", 1, label=f"check {i + 1}", sound="tick_note", note=i)
+ev(B[1] + 0.05, "riser", 1, label="bar fills", t_end=B[1] + 0.95, sound="grow")
+ev(B[2] + 0.05, "riser", 1, label="growth line", t_end=B[2] + 0.7, sound="grow")
+ev(B[2] + 0.62, "notify", 2, label="won badge", sound="chime_big")
+for i in range(6):
+    ev(B[3] + 0.1 + i * 0.1, "pop", 1, label=f"node {i + 1}", sound="bubble_note", note=i)
+ev(B[4] + 0.6, "transition", 2, label="tangle snaps shut", sound="snap_shut")
+ev(B[4] + 0.95, "notify", 1, label="clean line", sound="ping", note=4)
 
 # ---- CTA ----
 parts.append(scene("cta", f'''
@@ -256,12 +283,14 @@ parts.append(scene("cta", f'''
     <i class="av"></i><div class="field"><span class="kw ar" id="kw">ابدأ</span><i class="caret" id="caret"></i></div><span class="post ar" id="post">نشر</span>
   </div>
   <div class="stack" style="top:1040px"><div class="line">{wd("c1", "وخد", 130, WHITE, False)}</div><div class="line">{wd("c2", "تجربتك المجانية", 150, AQUA, True)}</div></div>'''))
-ev(d(18), "transition", 2, label="cta in")
-ev(d(18), "slam", 2, label="سيب كومنت")
-ev(d(19), "type", 1, label="ابدأ", t_end=d(19) + 0.42)
-ev(d(19) + 0.55, "click", 2, label="post")
-ev(d(20), "notify", 2, label="trial")
-ev(d(20), "slam", 2, label="تجربتك المجانية")
+C = S["cta"][1]
+ev(C, "transition", 2, label="cta in", sound="whoosh_m")
+ev(C + 0.02, "slam", 2, label="سيب كومنت", sound="hit_m")
+ev(C + 0.15, "pop", 1, label="comment box", sound="card_in")
+ev(C + 0.5, "type", 1, label="ابدأ", t_end=C + 0.92)
+ev(C + 0.93, "click", 2, label="post", sound="send")
+ev(C + 1.0, "notify", 3, label="trial", sound="chime_big")
+ev(C + 1.0, "slam", 2, label="تجربتك المجانية", sound="hit_m")
 
 # ---- END CARD ----
 parts.append(scene("end", f'''
@@ -270,10 +299,10 @@ parts.append(scene("end", f'''
   <img class="lw" id="lw" src="assets/images/logo-wordmark.png" alt=""/>
   <div class="lw e2" id="lwe" style="background:url(assets/images/logo-wordmark.png) center/100% 100% no-repeat;height:123px"></div>
   <div class="kwpill" id="kwp"><span class="ar">ابدأ</span></div>'''))
-ev(d(22), "slam", 3, label="logo")
-ev(d(22), "bass", 2, label="logo weight")
-ev(d(22) + 0.3, "pop", 1, label="wordmark")
-ev(d(22) + 0.45, "notify", 1, label="keyword pill")
+E = S["end"][1]
+ev(E, "slam", 3, label="logo", sound="logo")
+ev(E + 0.3, "transition", 1, label="wordmark", sound="whoosh_s")
+ev(E + 0.45, "notify", 1, label="keyword pill", sound="ping", note=2)
 
 # ---------------- css ----------------
 CSS = """
@@ -336,7 +365,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:@DARK@}
 .lead .av{background:@DARK@;width:44px;height:44px}
 .tick{display:block;width:44px;height:44px;border-radius:50%;background:@AQUA@;position:relative;margin-right:auto}
 .tick:after{content:"";position:absolute;left:12px;top:8px;width:12px;height:22px;border:solid @DARK@;border-width:0 6px 6px 0;transform:rotate(40deg)}
-.cap{position:absolute;left:0;top:1520px;width:1080px;display:flex;justify-content:center}
+.cap{position:absolute;left:0;top:1560px;width:1080px;height:200px}
+.capw{position:absolute;left:0;top:0;width:1080px;display:flex;justify-content:center;opacity:0}
+.steps{position:absolute;left:0;top:1498px;width:1080px;display:flex;justify-content:center;gap:22px}
+.steps i{display:block;width:22px;height:22px;border-radius:50%;border:4px solid rgba(25,182,255,.55);background:transparent}
+.typing{position:absolute;left:34px;top:290px;display:flex;gap:12px;padding:20px 28px;border-radius:34px;border:3px solid @AQUA@;background:rgba(45,235,208,.16);opacity:0}
+.typing i{display:block;width:18px;height:18px;border-radius:50%;background:@AQUA@}
+.lead .auto{position:absolute;right:-20px;top:116px;display:flex;align-items:center;gap:10px;white-space:nowrap;border-radius:30px;padding:8px 20px;background:rgba(45,235,208,.18);border:3px solid @AQUA@;font-size:30px;font-weight:700;color:@WHITE@;opacity:0}
+.lead .auto .spark{width:26px;height:26px}
 /* benefits */
 .icwrap{position:absolute;left:0;top:760px;width:1080px;display:flex;justify-content:center;align-items:center}
 .badge{position:absolute;right:140px;top:1240px;display:flex;align-items:center;gap:16px;background:@AQUA@;border-radius:50px;padding:14px 34px;font-size:48px;font-weight:800;color:@DARK@}
@@ -363,8 +399,8 @@ for k, v in {"DARK": DARK, "CYAN": CYAN, "AQUA": AQUA, "WHITE": WHITE, "INK": IN
 # ---------------- js ----------------
 T = {
     "hook": HOOK_T, "hook_end": b(3), "pain": [S[p][1] for p in ("p1", "p2", "p3", "p4")], "col": [b(7), b(8)], "turn": b(8), "turn2": b(10),
-    "ring": [b(11), b(12)], "drop": DROP, "d": [d(k) for k in range(0, 24)], "ben": [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")],
-    "cta": d(18), "key": d(19), "trial": d(20), "end": d(22),
+    "ring": [b(11), b(12)], "drop": DROP, "d": [d(k) for k in range(0, 36)], "ben": [S[x][1] for x in ("b1", "b2", "b3", "b4", "b5")],
+    "cta": S["cta"][1], "key": S["cta"][1] + 0.5, "trial": S["cta"][1] + 1.0, "end": S["end"][1], "rev_end": S["rev"][2],
 }
 BG = [[0.0, DARK]] + [[s[1], s[3]] for s in SCENES[1:]]
 JS = """
@@ -417,23 +453,51 @@ flash(T.drop,0.95,0.14); kick(T.drop,20,0);
 slam('#r0',T.drop,1.5,0.1);
 tl.fromTo('#sweep',{x:0,opacity:1},{x:1900,opacity:1,duration:0.45,ease:'power2.inOut'},T.drop);
 tl.fromTo('#rchip',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.2,ease:'back.out(3)'},T.d[1]);
-tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[1]);
-tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[1]+0.12);
-tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[2]);
+tl.set('#chat',{opacity:0},0); tl.set('#crm',{opacity:0},0); tl.set('#steps',{opacity:1},0);
+// 1. the customer writes
+tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[1]);
+tl.set('#bu',{opacity:0},0); tl.set('#ba',{opacity:0},0); tl.set('#typ',{opacity:0},0);
+tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[2]);
+// 2. the AI types, then answers
+tl.fromTo('#typ',{opacity:0,y:10},{opacity:1,y:0,duration:0.12},T.d[3]);
+[0,1,2].forEach(i => tl.fromTo('#typ i:nth-child('+(i+1)+')',{scale:0.6,opacity:0.5},{scale:1.2,opacity:1,duration:0.14,yoyo:true,repeat:1},T.d[3]+i*0.17));
+tl.fromTo('#typ',{opacity:1},{opacity:0,duration:0.06},T.d[4]-0.02);
+tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[4]);
+tl.fromTo('#chat',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[4]);
+// 3. the answer travels into the CRM, where the lead appears
 tl.set('#conn',{scaleY:0,opacity:1},0);
-tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.2,ease:'power2.out'},T.d[3]-0.12);
-tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.16,ease:'none'},T.d[3]-0.1);
-tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[3]-0.05);
+tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.4,ease:'power2.out'},T.d[6]);
+tl.set('#pk',{y:0,opacity:0},0);
+tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.3,ease:'none'},T.d[6]+0.05);
+tl.fromTo('#chat',{opacity:1},{opacity:0.45,duration:0.35},T.d[6]+0.1);
+tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[7]);
 tl.set('#lead',{x:0,scale:0,opacity:0},0);
-tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.d[3]);
-// the lead moves one stage per beat (columns run right to left in RTL)
-tl.fromTo('#lead',{x:0},{x:-268,duration:0.22,ease:'power3.out'},T.d[4]);
-tl.fromTo('#lead',{x:-268},{x:-536,duration:0.22,ease:'power3.out'},T.d[5]);
+tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.24,ease:'back.out(3)'},T.d[7]+0.28);
+// 4. the lead moves one stage at a time (columns run right to left in RTL); an automatic follow-up fires in the middle
+tl.fromTo('#lead',{x:0},{x:-268,duration:0.3,ease:'power3.out'},T.d[10]);
+tl.set('#auto',{opacity:0,scale:0.7},0);
+tl.fromTo('#auto',{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.2,ease:'back.out(3)'},T.d[11]);
+tl.fromTo('#auto',{opacity:1},{opacity:0,duration:0.12},T.d[13]-0.08);
+tl.fromTo('#lead',{x:-268},{x:-536,duration:0.3,ease:'power3.out'},T.d[13]);
 tl.set('#tick',{scale:0},0);
-tl.fromTo('#tick',{scale:0},{scale:1,duration:0.25,ease:'back.out(4)'},T.d[6]);
-tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[6]);
-slam('#r1',T.d[4],1.4,0.1); kick(T.d[4],10,2);
-tl.fromTo('#rcap',{scale:1},{scale:1.04,duration:T.d[7]-T.d[4]-0.15,ease:'none'},T.d[4]+0.12);
+tl.fromTo('#tick',{scale:0},{scale:1,duration:0.26,ease:'back.out(4)'},T.d[13]+0.3);
+tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[13]+0.3);
+tl.fromTo('#chat',{opacity:0.45},{opacity:0.7,duration:0.3},T.d[13]);
+// step captions and progress dots: one caption per step, always one on screen
+const caps = [[T.d[2],T.d[4]],[T.d[4],T.d[7]],[T.d[7],T.d[10]],[T.d[10],T.d[13]],[T.d[13],T.rev_end]];
+caps.forEach(([a,b],i) => {
+  const id = '#cap'+(i+1);
+  tl.set(id,{opacity:0},0);
+  tl.fromTo(id,{opacity:0,y:30,scale:1.18},{opacity:1,y:0,scale:1,duration:0.16,ease:'power4.out'},a);
+  if (i<4) tl.fromTo(id,{opacity:1},{opacity:0,duration:0.08},b-0.08);
+});
+kick(T.d[13],10,2);
+tl.fromTo('#cap5',{scale:1},{scale:1.04,duration:T.rev_end-T.d[13]-0.2,ease:'none'},T.d[13]+0.18);
+[1,2,3,4].forEach(i => { tl.set('#st'+i,{backgroundColor:'rgba(25,182,255,0)',borderColor:'rgba(25,182,255,.55)',scale:1},0); });
+[[1,T.d[2]],[2,T.d[4]],[3,T.d[7]],[4,T.d[10]]].forEach(([i,t]) => {
+  tl.fromTo('#st'+i,{backgroundColor:'rgba(25,182,255,0)',scale:1},{backgroundColor:'#19B6FF',borderColor:'#19B6FF',scale:1.35,duration:0.16,ease:'back.out(3)'},t);
+  tl.fromTo('#st'+i,{backgroundColor:'#19B6FF'},{backgroundColor:'#2DEBD0',borderColor:'#2DEBD0',scale:1,duration:0.2},t+1.2);
+});
 
 // BENEFITS
 const bw = ['#b1w','#b2w','#b3w','#b4w','#b5w'];
@@ -512,4 +576,9 @@ HTML = f"""<!doctype html>
 """
 (HERE / "index.html").write_text(HTML)
 (HERE / "timeline.json").write_text(json.dumps({"duration_s": DUR, "vo_segments": [], "events": sorted(EV, key=lambda e: (e["t"], e["kind"]))}, ensure_ascii=False, indent=1))
-print(f"wrote index.html and timeline.json: {len(SCENES)} scenes, {len(EV)} sound events, drop at {DROP}s, end card at {d(22):.2f}s (holds {DUR - d(22):.2f}s)")
+aj = HERE / "audio.json"
+if aj.exists():
+    _a = json.loads(aj.read_text())
+    _a["duration_s"] = DUR
+    aj.write_text(json.dumps(_a))
+print(f"wrote index.html and timeline.json: {len(SCENES)} scenes, {len(EV)} sound events, {DUR}s, drop at {DROP}s, reveal {S['rev'][2] - DROP:.1f}s, end card at {S['end'][1]:.2f}s")

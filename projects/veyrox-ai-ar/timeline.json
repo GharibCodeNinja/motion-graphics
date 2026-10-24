@@ -1,75 +1,87 @@
 {
- "duration_s": 20.0,
+ "duration_s": 24.48,
  "vo_segments": [],
  "events": [
   {
    "t": 0.0,
    "kind": "slam",
-   "intensity": 2,
+   "intensity": 1,
+   "sound": "hit_s",
    "label": "كل"
   },
   {
    "t": 0.238,
    "kind": "slam",
-   "intensity": 2,
+   "intensity": 1,
+   "sound": "hit_s",
    "label": "يوم"
   },
   {
    "t": 0.737,
    "kind": "slam",
    "intensity": 2,
+   "sound": "hit_m",
    "label": "نفس"
   },
   {
    "t": 1.236,
    "kind": "slam",
    "intensity": 3,
+   "sound": "hit_l",
    "label": "الشغل؟"
   },
   {
    "t": 1.736,
    "kind": "cut",
    "intensity": 2,
+   "sound": "message_in",
    "label": "رسايل بتضيع"
   },
   {
    "t": 2.235,
    "kind": "cut",
    "intensity": 2,
+   "sound": "wrong",
    "label": "عملاء بتتنسي"
   },
   {
    "t": 2.734,
    "kind": "cut",
    "intensity": 2,
+   "sound": "paper",
    "label": "ملفات متلخبطة"
   },
   {
    "t": 2.734,
    "kind": "glitch",
-   "intensity": 2,
+   "intensity": 1,
+   "sound": "glitch",
    "label": "files a mess"
   },
   {
    "t": 3.233,
    "kind": "cut",
    "intensity": 2,
+   "sound": "clock",
    "label": "شغل بيتكرر"
   },
   {
-   "t": 3.732,
+   "t": 4.032,
    "kind": "transition",
    "intensity": 2,
+   "sound": "suck",
    "label": "collapse"
   },
   {
    "t": 4.232,
-   "kind": "pop",
-   "intensity": 2,
+   "kind": "notify",
+   "intensity": 1,
+   "sound": "ping",
+   "note": 0,
    "label": "فيه طريقة"
   },
   {
-   "t": 4.232,
+   "t": 4.432,
    "kind": "riser",
    "intensity": 2,
    "label": "riser",
@@ -79,219 +91,374 @@
    "t": 5.23,
    "kind": "slam",
    "intensity": 2,
+   "sound": "hit_m",
    "label": "أذكى"
+  },
+  {
+   "t": 5.24,
+   "kind": "notify",
+   "intensity": 1,
+   "sound": "ping",
+   "note": 2,
+   "label": "أذكى ping"
+  },
+  {
+   "t": 5.729,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3,
+   "label": "ring pulse 1"
+  },
+  {
+   "t": 6.228,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 4,
+   "label": "ring pulse 2"
   },
   {
    "t": 6.5,
    "kind": "drop",
    "intensity": 3,
+   "sound": "drop",
    "label": "reveal"
-  },
-  {
-   "t": 6.5,
-   "kind": "slam",
-   "intensity": 3,
-   "label": "ذكاء اصطناعي"
   },
   {
    "t": 6.999,
    "kind": "pop",
    "intensity": 2,
+   "sound": "card_in",
    "label": "chat card"
   },
   {
    "t": 7.498,
-   "kind": "click",
+   "kind": "pop",
    "intensity": 2,
-   "label": "AI reply"
+   "sound": "message_in",
+   "label": "customer message"
   },
   {
    "t": 7.998,
    "kind": "pop",
-   "intensity": 2,
-   "label": "lead card"
-  },
-  {
-   "t": 8.497,
-   "kind": "click",
-   "intensity": 2,
-   "label": "stage 2"
-  },
-  {
-   "t": 8.497,
-   "kind": "slam",
    "intensity": 1,
-   "label": "شغلك بيمشي لوحده"
+   "sound": "typing_dot",
+   "note": 0,
+   "label": "typing dot"
   },
   {
-   "t": 8.996,
-   "kind": "click",
+   "t": 8.168,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "typing_dot",
+   "note": 1,
+   "label": "typing dot"
+  },
+  {
+   "t": 8.338,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "typing_dot",
+   "note": 2,
+   "label": "typing dot"
+  },
+  {
+   "t": 8.497,
+   "kind": "notify",
    "intensity": 2,
-   "label": "stage 3"
+   "sound": "ai_reply",
+   "label": "AI reply"
   },
   {
    "t": 9.495,
-   "kind": "notify",
+   "kind": "click",
    "intensity": 2,
-   "label": "won"
+   "sound": "connect",
+   "label": "send to CRM"
   },
   {
    "t": 9.994,
-   "kind": "slam",
-   "intensity": 2,
-   "label": "وفّر وقتك"
-  },
-  {
-   "t": 10.214,
-   "kind": "click",
-   "intensity": 1
-  },
-  {
-   "t": 10.374,
-   "kind": "click",
-   "intensity": 1
-  },
-  {
-   "t": 10.494,
    "kind": "pop",
-   "intensity": 1
-  },
-  {
-   "t": 10.534,
-   "kind": "click",
-   "intensity": 1
-  },
-  {
-   "t": 10.694,
-   "kind": "click",
-   "intensity": 1
-  },
-  {
-   "t": 10.993,
-   "kind": "slam",
    "intensity": 2,
-   "label": "إنتاجية أعلى"
+   "sound": "card_in",
+   "label": "CRM card"
   },
   {
-   "t": 11.243,
-   "kind": "click",
-   "intensity": 1
+   "t": 10.274,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "bubble_note",
+   "note": 4,
+   "label": "lead appears"
   },
   {
-   "t": 11.443,
+   "t": 11.492,
    "kind": "click",
-   "intensity": 1
+   "intensity": 2,
+   "sound": "stage_move",
+   "note": 1,
+   "label": "lead moves to follow-up"
   },
   {
    "t": 11.991,
-   "kind": "slam",
-   "intensity": 2,
-   "label": "مبيعات أكتر"
-  },
-  {
-   "t": 12.541,
    "kind": "notify",
-   "intensity": 2,
-   "label": "won badge"
+   "intensity": 1,
+   "sound": "ping",
+   "note": 3,
+   "label": "auto follow-up chip"
   },
   {
    "t": 12.99,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "stage_move",
+   "note": 3,
+   "label": "lead moves to won"
+  },
+  {
+   "t": 13.29,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "won",
+   "label": "won"
+  },
+  {
+   "t": 14.487,
    "kind": "slam",
    "intensity": 2,
+   "sound": "hit_m",
+   "label": "وفّر وقتك"
+  },
+  {
+   "t": 14.687,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "clock",
+   "label": "clock ticks"
+  },
+  {
+   "t": 15.187,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "clock",
+   "label": "clock ticks"
+  },
+  {
+   "t": 15.486,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "إنتاجية أعلى"
+  },
+  {
+   "t": 15.536,
+   "kind": "riser",
+   "intensity": 1,
+   "sound": "grow",
+   "label": "bar fills",
+   "t_end": 16.436
+  },
+  {
+   "t": 15.636,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0,
+   "label": "check 1"
+  },
+  {
+   "t": 15.836,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1,
+   "label": "check 2"
+  },
+  {
+   "t": 16.036,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2,
+   "label": "check 3"
+  },
+  {
+   "t": 16.236,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3,
+   "label": "check 4"
+  },
+  {
+   "t": 16.484,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "مبيعات أكتر"
+  },
+  {
+   "t": 16.534,
+   "kind": "riser",
+   "intensity": 1,
+   "sound": "grow",
+   "label": "growth line",
+   "t_end": 17.184
+  },
+  {
+   "t": 17.104,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime_big",
+   "label": "won badge"
+  },
+  {
+   "t": 17.482,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
    "label": "كبّر شغلك"
   },
   {
-   "t": 13.19,
+   "t": 17.582,
    "kind": "pop",
-   "intensity": 1
-  },
-  {
-   "t": 13.39,
-   "kind": "pop",
-   "intensity": 1
-  },
-  {
-   "t": 13.59,
-   "kind": "pop",
-   "intensity": 1
-  },
-  {
-   "t": 13.988,
-   "kind": "slam",
-   "intensity": 2,
-   "label": "من غير وجع دماغ"
-  },
-  {
-   "t": 14.388,
-   "kind": "transition",
-   "intensity": 2,
-   "label": "tangle snaps"
-  },
-  {
-   "t": 15.038,
-   "kind": "notify",
    "intensity": 1,
-   "label": "clean line"
+   "sound": "bubble_note",
+   "note": 0,
+   "label": "node 1"
   },
   {
-   "t": 15.486,
-   "kind": "slam",
-   "intensity": 2,
-   "label": "سيب كومنت"
-  },
-  {
-   "t": 15.486,
-   "kind": "transition",
-   "intensity": 2,
-   "label": "cta in"
-  },
-  {
-   "t": 15.985,
-   "kind": "type",
+   "t": 17.682,
+   "kind": "pop",
    "intensity": 1,
-   "label": "ابدأ",
-   "t_end": 16.405
-  },
-  {
-   "t": 16.484,
-   "kind": "notify",
-   "intensity": 2,
-   "label": "trial"
-  },
-  {
-   "t": 16.484,
-   "kind": "slam",
-   "intensity": 2,
-   "label": "تجربتك المجانية"
-  },
-  {
-   "t": 16.535,
-   "kind": "click",
-   "intensity": 2,
-   "label": "post"
-  },
-  {
-   "t": 17.482,
-   "kind": "bass",
-   "intensity": 2,
-   "label": "logo weight"
-  },
-  {
-   "t": 17.482,
-   "kind": "slam",
-   "intensity": 3,
-   "label": "logo"
+   "sound": "bubble_note",
+   "note": 1,
+   "label": "node 2"
   },
   {
    "t": 17.782,
    "kind": "pop",
    "intensity": 1,
+   "sound": "bubble_note",
+   "note": 2,
+   "label": "node 3"
+  },
+  {
+   "t": 17.882,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "bubble_note",
+   "note": 3,
+   "label": "node 4"
+  },
+  {
+   "t": 17.982,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "bubble_note",
+   "note": 4,
+   "label": "node 5"
+  },
+  {
+   "t": 18.082,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "bubble_note",
+   "note": 5,
+   "label": "node 6"
+  },
+  {
+   "t": 18.481,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "من غير وجع دماغ"
+  },
+  {
+   "t": 19.081,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "snap_shut",
+   "label": "tangle snaps shut"
+  },
+  {
+   "t": 19.431,
+   "kind": "notify",
+   "intensity": 1,
+   "sound": "ping",
+   "note": 4,
+   "label": "clean line"
+  },
+  {
+   "t": 19.978,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "cta in"
+  },
+  {
+   "t": 19.998,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "سيب كومنت"
+  },
+  {
+   "t": 20.128,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "card_in",
+   "label": "comment box"
+  },
+  {
+   "t": 20.478,
+   "kind": "type",
+   "intensity": 1,
+   "label": "ابدأ",
+   "t_end": 20.898
+  },
+  {
+   "t": 20.908,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "send",
+   "label": "post"
+  },
+  {
+   "t": 20.978,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "chime_big",
+   "label": "trial"
+  },
+  {
+   "t": 20.978,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "تجربتك المجانية"
+  },
+  {
+   "t": 21.975,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "logo",
+   "label": "logo"
+  },
+  {
+   "t": 22.275,
+   "kind": "transition",
+   "intensity": 1,
+   "sound": "whoosh_s",
    "label": "wordmark"
   },
   {
-   "t": 17.932,
+   "t": 22.425,
    "kind": "notify",
    "intensity": 1,
+   "sound": "ping",
+   "note": 2,
    "label": "keyword pill"
   }
  ]

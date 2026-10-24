@@ -94,6 +94,8 @@ Pieces (all in `scripts/` unless noted): `new_project.py` (a HyperFrames project
 
 Lessons recorded while building it: HyperFrames refuses to render a mix whose summed peak clips, and per-clip volumes cannot be made safe when clips overlap, hence the single mixdown file. Title-based sound classification picked foley (punches, sword hits) for "slams", hence the curated list. A transient detector cannot judge audibility on a loud mix; comparing the mix with and without each effect can. The renderer places the audio file with +0.0 ms error, so sync depends only on the planned times.
 
+Sound design v2 (after client feedback that the effects were boring and robotic): catalog grew from 310 to 707 effects (more Mixkit categories; foley flagged with word-boundary matching), richer measurements (noisiness, low/high energy, pitch), `sfx/pools.json` of purpose-named pools, `sfx_plan.py` rewritten around layered recipes with no-repeat draws, per-hit pitch/level/pan variation and key-aware tuning (`music_key.py`), `mixdown.py` with pitch and pan and whole-event levelling. Measured on the Veyrox reel: 17 to 73 different files, slams from 2 to 27 files. Lesson: a title-based role list gives only a handful of usable "impact" files; layered body plus transient recipes multiply them. Lesson: substring matching of a foley word list excluded "notification" (contains "cat"); use word boundaries.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

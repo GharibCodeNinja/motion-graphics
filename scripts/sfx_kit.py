@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -33,11 +34,20 @@ FILES = SFX_DIR / "files"
 CATALOG = SFX_DIR / "catalog.json"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 PAGES = ["whoosh", "swoosh", "transition", "hit", "impact", "riser", "click", "ui", "pop", "glitch", "typing",
-         "camera", "notification", "bass", "cinematic"]
+         "camera", "notification", "bass", "cinematic",
+         "interface", "technology", "sci-fi", "magic", "sparkle", "bell", "logo", "success", "zoom", "swipe", "slide", "glass",
+         "bubble", "paper", "drone", "tick", "clock", "clap", "futuristic", "digital", "laser", "electric", "rumble", "reverse",
+         "swell", "sweep", "whoosh-transition", "chime", "coin", "level-up", "data", "loading", "game"]
+# sounds made by hitting, cutting or kicking real things; they read as film foley, not as motion graphics, so planners skip them
+FOLEY = r"\b(sword|swords|punch|punches|gore|blood|soccer|ball|karate|gun|gunshot|shot|kick|scream|monster|zombie|horse|footstep|footsteps|walk|walking|door|slap|body|knife|stab|arrow|armor|hammer|wood|wooden|thunder|animal|dog|cat|bird|baby|laugh|cough|burp|fart|toilet|crowd|applause|cheer|spaceship|engine|car|boxer|saber|fire|zippo)\b"
 LICENSE = "Mixkit Stock Sound Effects Free License (https://mixkit.co/license/#sfxFree): free for commercial video use, no attribution, not for redistribution on their own"
 
 # order matters: the first matching rule wins
 ROLE_RULES = [
+    ("sparkle", r"sparkle|magic|fairy|twinkle|shimmer|glitter|wand|chime|bell|harp|glass|crystal"),
+    ("tick", r"tick|clock|stopwatch|timer|countdown|metronome"),
+    ("paper", r"paper|page|book|cloth|fabric|card"),
+    ("ambient", r"drone|ambient|atmosphere|hum|pad"),
     ("riser", r"riser|rise|build.?up|tension|uplift|swell|ascend|rising"),
     ("typing", r"typing|keyboard|typewriter|keys? "),
     ("camera", r"camera|shutter|photo"),
@@ -58,7 +68,14 @@ def _get(url: str) -> bytes:
 def fetch_listing() -> dict:
     items: dict = {}
     for tag in PAGES:
-        h = _get(f"https://mixkit.co/free-sound-effects/{tag}/").decode("utf8", "ignore")
+        for attempt in range(4):
+            try:
+                time.sleep(0.8)
+                h = _get(f"https://mixkit.co/free-sound-effects/{tag}/").decode("utf8", "ignore")
+                break
+            except Exception:
+                time.sleep(4 * (attempt + 1))
+                h = ""
         for blk in h.split('<div class="item-grid__item">')[1:]:
             m = re.search(r'data-audio-player-preview-url-value="([^"]+)"', blk)
             iid = re.search(r'data-audio-player-item-id-value="(\d+)"', blk)
@@ -78,7 +95,11 @@ def classify(title: str, listed_under: str) -> str:
             return role
     return {"hit": "impact", "impact": "impact", "bass": "bass", "swoosh": "whoosh", "whoosh": "whoosh", "transition": "whoosh",
             "click": "click", "ui": "click", "pop": "pop", "glitch": "glitch", "typing": "typing", "camera": "camera",
-            "notification": "notify", "riser": "riser"}.get(listed_under, "other")
+            "notification": "notify", "riser": "riser", "interface": "click", "technology": "other", "sci-fi": "other", "magic": "sparkle",
+            "sparkle": "sparkle", "bell": "sparkle", "chime": "sparkle", "glass": "sparkle", "logo": "sparkle", "success": "notify", "coin": "notify",
+            "level-up": "notify", "zoom": "whoosh", "swipe": "whoosh", "slide": "whoosh", "sweep": "whoosh", "whoosh-transition": "whoosh",
+            "swell": "riser", "reverse": "riser", "bubble": "pop", "paper": "paper", "drone": "ambient", "tick": "tick", "clock": "tick",
+            "clap": "impact", "laser": "glitch", "electric": "glitch", "digital": "glitch", "futuristic": "other", "rumble": "bass", "loading": "other", "data": "other", "game": "other"}.get(listed_under, "other")
 
 
 def analyse(path) -> dict | None:
@@ -105,7 +126,26 @@ def analyse(path) -> dict | None:
     mag = np.abs(np.fft.rfft(seg * np.hanning(len(seg))))
     freqs = np.fft.rfftfreq(len(seg), 1 / sr)
     bright = float((mag * freqs).sum() / (mag.sum() + 1e-9))
-    return {"dur_s": round(len(x) / sr, 3), "onset_s": round(onset, 3), "attack_s": round(attack, 3), "peak_s": round(peak_t, 3), "tail_s": round(float(tail), 3),
+    spec = np.abs(np.fft.rfft(x[int(max(0, peak_t - 0.02) * sr): int(max(0, peak_t - 0.02) * sr) + 8192] * np.hanning(min(8192, len(x[int(max(0, peak_t - 0.02) * sr):])))))
+    fr = np.fft.rfftfreq(2 * (len(spec) - 1), 1 / sr)
+    p = spec ** 2 + 1e-12
+    flat = float(np.exp(np.mean(np.log(p))) / np.mean(p))              # 1 = noise, 0 = pure tone
+    tot = p.sum()
+    low = float(p[fr < 200].sum() / tot)
+    high = float(p[fr > 4000].sum() / tot)
+    # fundamental pitch of tonal sounds (autocorrelation), so the planner can tune them to the music's key
+    f0, clarity = None, 0.0
+    w = x[int(max(0, peak_t + 0.01) * sr): int(max(0, peak_t + 0.01) * sr) + 4096]
+    if len(w) >= 2048 and flat < 0.08:
+        w = (w - w.mean()) * np.hanning(len(w))
+        ac = np.correlate(w, w, mode="full")[len(w) - 1:]
+        lo, hi = int(sr / 2000), int(sr / 80)
+        if ac[0] > 0 and hi < len(ac):
+            k = lo + int(np.argmax(ac[lo:hi]))
+            clarity = float(ac[k] / ac[0])
+            if clarity > 0.55:
+                f0 = round(sr / k, 1)
+    return {"f0": f0, "clarity": round(clarity, 2), "flatness": round(flat, 4), "low_ratio": round(low, 3), "high_ratio": round(high, 3), "dur_s": round(len(x) / sr, 3), "onset_s": round(onset, 3), "attack_s": round(attack, 3), "peak_s": round(peak_t, 3), "tail_s": round(float(tail), 3),
             "bright": round(bright), "loud_db": round(20 * np.log10(peak), 1)}
 
 
@@ -130,7 +170,7 @@ def build() -> None:
         a = analyse(FILES / f"{it['id']}.mp3")
         if not a:
             continue
-        cat.append({"id": it["id"], "title": it["title"], "role": classify(it["title"], it["listed_under"]), "file": f"sfx/files/{it['id']}.mp3", **a})
+        cat.append({"id": it["id"], "title": it["title"], "foley": bool(re.search(FOLEY, it["title"].lower())), "role": classify(it["title"], it["listed_under"]), "file": f"sfx/files/{it['id']}.mp3", **a})
     cat.sort(key=lambda c: (c["role"], c["id"]))
     CATALOG.write_text(json.dumps({"license": LICENSE, "source": "https://mixkit.co/free-sound-effects/", "effects": cat}, indent=1))
     from collections import Counter
@@ -151,6 +191,7 @@ if __name__ == "__main__":
             a = analyse(ROOT / c["file"])
             if a:
                 c.update(a)
+            c["foley"] = bool(re.search(FOLEY, c["title"].lower()))
         CATALOG.write_text(json.dumps(cat, indent=1))
         print(f"[sfx] re-analysed {len(cat['effects'])} effects")
     else:

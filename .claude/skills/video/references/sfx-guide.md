@@ -1,43 +1,42 @@
 # Sound design
 
 Sound is placed by events, not by hand. While authoring the composition, write every moment that deserves a sound
-into `timeline.json` (the same list that drives the animation, so they cannot drift), then run
-`sfx_plan.py` and `mixdown.py`.
+into `timeline.json` (the same list that drives the animation, so they cannot drift), then run `sfx_plan.py` and `mixdown.py`.
 
-## Event kinds
-| kind | use it for | notes |
-|---|---|---|
-| `slam` | a word or object landing hard (scale-in with overshoot), a hard cut that carries meaning | the main punctuation of fast type; do not use on every beat |
-| `cut` | a light hit on an ordinary hard cut | thin out with `--density 0.5` in fast sequences |
-| `transition` | a wipe, whip, slide or blur between scenes | the loudest part lands on the moment the new scene is fully there |
-| `riser` | the build before a drop or reveal | give `t` (start) and `t_end` (the moment it resolves) |
-| `drop` | the moment the music or the visuals release | one per video, at most two; leave a beat of silence or a riser before it |
-| `bass` | a weighty hit without a drop | headline numbers, logo reveal |
-| `pop` | small elements appearing (icons, badges, list items) | quick succession is fine |
-| `click` | UI actions: cursor press, toggle, tab switch | keep quiet |
-| `type` | text typing in | give `t` and `t_end` |
-| `glitch` | digital stutter, RGB split, error beats | only in glitchy or tech styles |
-| `shutter` | a photo or screenshot snapping in | |
-| `notify` | confirmations, checkmarks, a price appearing, a success | one note, not a melody |
+## What makes sound feel robotic (and what the tools do about it)
+| cause | fix built into the tools |
+|---|---|
+| the same two files for every hit | sounds come from curated **pools** (`sfx/pools.json`), no file repeats within its last 3 draws, least-used file first |
+| one sound per event, dry and flat | an event is a **recipe** of layers: a transient, a sub body, an air whoosh that starts 0.15 to 0.3 s BEFORE the hit, a sparkle tail |
+| identical level and pitch on each hit | every layer gets random pitch (±3 semitones), level (±1.4 dB) and, for movement sounds, stereo position, from a seed |
+| sound effects clashing with the music | pitched sounds are tuned into the music's key (`music_key.py`); `note: n` plays step n of the key's pentatonic scale, so repeated UI sounds become a melody |
+| generic sounds for every beat | `sound` names what is happening on screen: `message_in`, `wrong`, `paper`, `clock`, `card_in`, `stage_move`, `won`, `send`, `snap_shut`, `logo`... each has its own recipe |
+| everything sounding at full weight | hits scale with importance (hit_s, hit_m, hit_l): a hook builds light, light, medium, heavy |
 
-Intensity 1 to 3 scales the volume a little; do not use 3 on more than two events per video.
+## Event fields
+`{"t": 8.5, "kind": "notify", "intensity": 2, "sound": "ai_reply", "label": "...", "note": 3, "t_end": 9.0}`
+- `kind` decides ducking and audibility rules: slam, cut, transition, drop, riser, pop, click, type, glitch, shutter, notify, bass.
+- `sound` (optional but strongly preferred) picks the recipe; see `RECIPES` in `scripts/sfx_plan.py`. Without it the kind and intensity pick a generic one.
+- `note` (optional) is the scale step for tuned sounds (0 to 9). Use rising notes for things that build (checks, nodes, typing dots), a falling or flat one for something that fails.
+- Give every event a `label`; the plan and reports are readable by them.
 
-## Profiles (`sfx_plan.py --profile`)
-- `punchy` for energy 7 to 10 type-led and beat-synced styles: bright, short tails.
-- `clean` for product, UI and explainer styles (energy 4 to 6).
-- `cinematic` for brand films and trailers: long tails, heavier lows.
-- `glitchy` for tech, neon and glitch styles.
-- `soft` for calm, premium or reflective pieces (energy 1 to 4).
-Rule of thumb: pick by the style card's `energy` and mood; override when the client's tone asks for it.
+## Choosing what sounds where
+- Match the sound to the **meaning**, not to the animation type: a message arriving = a soft pop with a hint of air; a forgotten customer = a dull wrong-answer buzz; files = paper; repetition = a ticking clock; a deal closed = a win chime with a coin.
+- Build tension with weight: light hits first, one heavier, then the drop. Do not give every word the same slam.
+- Silence is a sound: leave 0.3 to 0.6 s before a drop; do not fill every beat; 40 to 60 events in 25 s is plenty and a one-second pause now and then reads as designed.
+- Transitions: put the whoosh's peak on the moment the new scene is fully there; the recipe handles the lead-in.
+- A voiceover always wins: effects under speech are 6 dB lower; do not put hits on stressed words.
 
-## Mixing rules that are already automated
-- One finished file: `mixdown.py` places every effect on an exact sample, ducks the music under strong hits and voiceover, normalises to about -14 LUFS and limits the peak. Use the single `mix_audio.html` tag in the composition. Never include `sfx_audio.html` as well and never also add the music as its own tag.
-- Layering: when two events land within 60 ms the heavier one leads and the other plays 6 dB lower.
-- Audibility check: `mix_report.json` shows how much each effect adds over the music; edit-carrying effects (slam, drop, bass, transition, riser) must clear their minimum, soft ones are advisory (a click on a kick adds nothing, which is fine).
+## Tools
+1. `python scripts/music_kit.py ...` or the client's track, then `audio.json` (`music.file`, `start`, `gain_db: "auto"`, `duration_s`).
+2. `python scripts/sfx_plan.py projects/<slug> --profile punchy --seed 7` places layers and prints variety statistics (different files, longest repeat, pitch-varied, panned). Change `--seed` for a different set of choices with the same design.
+3. `python scripts/mixdown.py projects/<slug>` writes ONE `assets/audio/mix.wav` (effects on exact samples, music ducked under strong hits, whole events raised until their main layer clears the bed, two-pass loudness to -14 LUFS, limiter). Use the single tag in `mix_audio.html`.
+4. `python scripts/verify_render.py` after rendering: sync, loudness, peak, masked edit-carrying effects.
 
-## Taste
-- Fewer, better: sound every meaningful change, not every pixel. In a 15 s piece 12 to 20 events is plenty.
-- Vary: the planner alternates between the two best files for a kind, so repeated slams do not sound pasted.
-- Leave air: a drop works because of the 0.3 to 0.6 s before it. Do not place clicks inside that gap.
-- A voiceover always wins: effects under speech are 6 dB lower automatically; do not put hits on stressed words.
-- You cannot hear the result. Say so when delivering, and describe the sync that was measured (`verify_render.py` reports it).
+Profiles: `punchy` energy 7 to 10, `clean` product and UI at 4 to 6, `cinematic` brand films, `glitchy` tech and neon, `soft` calm and premium.
+
+## Library
+`python scripts/sfx_kit.py build` (about 700 Mixkit effects, measured: attack, tail, brightness, noisiness, low and high energy, pitch) and `sfx/pools.json` (hand-curated). Foley (swords, punches, balls, animals, doors) is flagged and never used. Add or reorder pool entries freely; check candidates with `python scripts/sfx_kit.py list <role>`.
+
+## What you cannot judge
+You cannot hear the result. Report what was measured (sync, loudness, which effects clear the music, how many different files) and ask the client to listen, with a concrete list of what to listen for.

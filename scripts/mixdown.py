@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -52,9 +53,14 @@ def build_graph(spec: dict, plan: list[dict], proj: Path, dur: float) -> tuple[l
         a = idx
         idx += 1
         d = int(round(e["start"] * SR))
+        r = 2 ** (float(e.get("pitch_st", 0.0)) / 12)
+        pitch = f"asetrate={SR * r:.2f},aresample={SR},atempo={1 / r:.5f}," if abs(r - 1) > 0.004 else ""
+        pan = float(e.get("pan", 0.0))
+        gl, gr = math.cos((pan + 1) * math.pi / 4) * math.sqrt(2), math.sin((pan + 1) * math.pi / 4) * math.sqrt(2)   # constant-power pan (1 at centre)
+        panf = f"pan=stereo|c0={gl:.4f}*c0|c1={gr:.4f}*c1," if abs(pan) > 0.02 else ""
         chains.append(f"[{a}:a]atrim=start={e['media_start']}:duration={e['duration']},asetpts=PTS-STARTPTS,aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo,"
-                      f"volume={e['gain']:.4f},afade=t=out:st={max(0, e['duration'] - 0.05):.3f}:d=0.05,adelay={d}S|{d}S"
-                      + (f",asplit=2[s{i}][k{i}]" if e["kind"] in DUCK_KINDS else f"[s{i}]"))
+                      f"{pitch}{panf}volume={e['gain']:.4f},afade=t=out:st={max(0, e['duration'] - 0.05):.3f}:d=0.05,adelay={d}S|{d}S"
+                      + (f",asplit=2[s{i}][k{i}]" if (e["kind"] in DUCK_KINDS and not e.get("layer")) else f"[s{i}]"))
         sfx_labels.append(f"[s{i}]")
     if vo:
         inputs += ["-i", str(proj / vo["file"])]
@@ -66,7 +72,7 @@ def build_graph(spec: dict, plan: list[dict], proj: Path, dur: float) -> tuple[l
         chains.append("".join(sfx_labels) + f"amix=inputs={len(sfx_labels)}:normalize=0:duration=longest,apad=whole_dur={dur}[sfx_mix]")
     # ducking: music dips under strong hits and the voiceover (not under small clicks, pops and tones)
     keys = []
-    strong = [f"[k{i}]" for i, e in enumerate(plan) if e["kind"] in DUCK_KINDS]
+    strong = [f"[k{i}]" for i, e in enumerate(plan) if e["kind"] in DUCK_KINDS and not e.get("layer")]
     if strong:
         chains.append("".join(strong) + f"amix=inputs={len(strong)}:normalize=0:duration=longest,apad=whole_dur={dur}[sfx_key]" if len(strong) > 1 else f"{strong[0]}anull,apad=whole_dur={dur}[sfx_key]")
         keys.append("[sfx_key]")
@@ -146,16 +152,21 @@ def main() -> None:
     premix({**spec}, [], proj, dur, bed)                    # music and voiceover only: the reference for audibility
     bed_x = load_wav(bed)
     report = []
-    for attempt in range(3):                                # level up effects that disappear under the bed
+    for attempt in range(4):                                # level up events that disappear under the bed
         premix(spec, plan, proj, dur, tmp)
         mix_x = load_wav(tmp)
         report, weak = [], 0
         for e in plan:
+            if e.get("layer"):
+                continue                                  # supporting layers keep their designed level under the main hit
             d = float(level_db(mix_x, e) - level_db(bed_x, e))
             need = MIN_DELTA.get(e["kind"], 1.5)
             report.append({"t": e["t"], "kind": e["kind"], "title": e["title"], "added_db": round(d, 1), "needed_db": need, "gain": round(e["gain"], 3), "strict": e["kind"] in STRICT and not e.get("layer"), "layer": bool(e.get("layer"))})
-            if d < need and e["gain"] < 3.0 and attempt < 2:
-                e["gain"] = min(3.0, e["gain"] * 10 ** (min(10.0, need - d + 1.5) / 20))
+            if d < need and e["gain"] < 3.0 and attempt < 3:
+                f = 10 ** (min(10.0, need - d + 1.5) / 20)
+                for o in plan:                                  # raise the whole event together so its layers keep their balance
+                    if (o["t"], o["kind"], o.get("label")) == (e["t"], e["kind"], e.get("label")):
+                        o["gain"] = min(3.0, o["gain"] * f)
                 weak += 1
         if not weak:
             break
@@ -165,7 +176,7 @@ def main() -> None:
     m = run(["ffmpeg", "-nostats", "-i", str(tmp), "-af", f"loudnorm=I={a.target_lufs}:TP={a.true_peak}:LRA=11:print_format=json", "-f", "null", "-"]).stderr
     j = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", m, re.S).group(0))
     ln = (f"loudnorm=I={a.target_lufs}:TP={a.true_peak}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.84:level=false")
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.79:level=false")
     out = proj / "assets" / "audio" / "mix.wav"
     run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", ln, "-ar", str(SR), "-ac", "2", str(out)])
     tmp.unlink()

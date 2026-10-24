@@ -66,7 +66,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
 .lead .av{background:#04141C;width:44px;height:44px}
 .tick{display:block;width:44px;height:44px;border-radius:50%;background:#2DEBD0;position:relative;margin-right:auto}
 .tick:after{content:"";position:absolute;left:12px;top:8px;width:12px;height:22px;border:solid #04141C;border-width:0 6px 6px 0;transform:rotate(40deg)}
-.cap{position:absolute;left:0;top:1520px;width:1080px;display:flex;justify-content:center}
+.cap{position:absolute;left:0;top:1560px;width:1080px;height:200px}
+.capw{position:absolute;left:0;top:0;width:1080px;display:flex;justify-content:center;opacity:0}
+.steps{position:absolute;left:0;top:1498px;width:1080px;display:flex;justify-content:center;gap:22px}
+.steps i{display:block;width:22px;height:22px;border-radius:50%;border:4px solid rgba(25,182,255,.55);background:transparent}
+.typing{position:absolute;left:34px;top:290px;display:flex;gap:12px;padding:20px 28px;border-radius:34px;border:3px solid #2DEBD0;background:rgba(45,235,208,.16);opacity:0}
+.typing i{display:block;width:18px;height:18px;border-radius:50%;background:#2DEBD0}
+.lead .auto{position:absolute;right:-20px;top:116px;display:flex;align-items:center;gap:10px;white-space:nowrap;border-radius:30px;padding:8px 20px;background:rgba(45,235,208,.18);border:3px solid #2DEBD0;font-size:30px;font-weight:700;color:#F2FBFF;opacity:0}
+.lead .auto .spark{width:26px;height:26px}
 /* benefits */
 .icwrap{position:absolute;left:0;top:760px;width:1080px;display:flex;justify-content:center;align-items:center}
 .badge{position:absolute;right:140px;top:1240px;display:flex;align-items:center;gap:16px;background:#2DEBD0;border-radius:50px;padding:14px 34px;font-size:48px;font-weight:800;color:#04141C}
@@ -89,8 +96,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
-<audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="20" data-volume="1" data-track-index="9"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24.48" data-width="1080" data-height="1920">
+<audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="24.48" data-volume="1" data-track-index="9"></audio>
 
 <div id="bg"></div>
 <div id="cam">
@@ -113,7 +120,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
   </div>
   <i class="hline" id="thl"></i>
   <div class="ringwrap"><i class="ring" id="ring"></i></div></div>
-<div class="clip sc" id="sc_rev" data-start="6.5" data-duration="3.494" data-track-index="1">
+<div class="clip sc" id="sc_rev" data-start="6.5" data-duration="7.987" data-track-index="1">
   <div class="glow"></div>
   <div class="head" style="top:150px"><div class="wd" id="r0" style="font-size:112px;color:#19B6FF;"><span class="m">ذكاء اصطناعي</span></div><span class="chip" id="rchip">+ CRM</span></div>
   <i class="sweep" id="sweep"></i>
@@ -121,6 +128,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
   <div class="glass" id="chat" style="left:110px;top:455px;width:860px;height:470px">
     <div class="ch-h"><i class="av"></i><span class="ar">عميل جديد</span><span class="live">LIVE</span></div>
     <div class="bub user" id="bu"><span class="ar">ممكن أعرف الأسعار؟</span></div>
+    <div class="typing" id="typ"><i></i><i></i><i></i></div>
     <div class="bub ai" id="ba"><i class="spark"></i><span class="ar">أكيد! هبعتلك التفاصيل دلوقتي</span></div>
   </div>
   <i class="conn" id="conn"><i class="pk" id="pk"></i></i>
@@ -128,32 +136,40 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
   <div class="glass" id="crm" style="left:110px;top:1010px;width:860px;height:430px">
     <div class="cr-h"><span class="ar">خط المبيعات</span><span class="pill">CRM</span></div>
     <div class="cols"><div class="col"><span class="ar">جديد</span></div><div class="col"><span class="ar">متابعة</span></div><div class="col won"><span class="ar">تم البيع</span></div></div>
-    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i></div>
+    <div class="lead" id="lead"><i class="av"></i><span class="ar">أحمد</span><i class="tick" id="tick"></i>
+      <div class="auto" id="auto"><i class="spark"></i><span class="ar">متابعة تلقائية</span></div></div>
   </div>
-  <div class="cap" id="rcap"><div class="wd" id="r1" style="font-size:78px;color:#F2FBFF;"><span class="m">شغلك بيمشي لوحده</span><span class="e" aria-hidden="true" data-layout-ignore>شغلك بيمشي لوحده</span></div></div></div>
-<div class="clip sc" id="sc_b1" data-start="9.994" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b1w" style="font-size:189px;color:#19B6FF;"><span class="m">وفّر وقتك</span><span class="e" aria-hidden="true" data-layout-ignore>وفّر وقتك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <div class="steps" id="steps"><i id="st1"></i><i id="st2"></i><i id="st3"></i><i id="st4"></i></div>
+  <div class="cap">
+    <div class="capw" id="cap1"><div class="wd" id="k1" style="font-size:100px;color:#F2FBFF;"><span class="m">عميل بيسأل</span></div></div>
+    <div class="capw" id="cap2"><div class="wd" id="k2" style="font-size:100px;color:#2DEBD0;"><span class="m">الـ AI بيرد فورًا</span></div></div>
+    <div class="capw" id="cap3"><div class="wd" id="k3" style="font-size:94px;color:#F2FBFF;"><span class="m">بيتسجل في الـ CRM</span></div></div>
+    <div class="capw" id="cap4"><div class="wd" id="k4" style="font-size:100px;color:#2DEBD0;"><span class="m">ويتابعه أوتوماتيك</span></div></div>
+    <div class="capw" id="cap5"><div class="wd" id="k5" style="font-size:86px;color:#19B6FF;"><span class="m">شغلك بيمشي لوحده</span><span class="e" aria-hidden="true" data-layout-ignore>شغلك بيمشي لوحده</span></div></div>
+  </div></div>
+<div class="clip sc" id="sc_b1" data-start="14.487" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b1w" style="font-size:189px;color:#19B6FF;"><span class="m">وفّر وقتك</span><span class="e" aria-hidden="true" data-layout-ignore>وفّر وقتك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="350" cy="350" r="250" stroke="#19B6FF" stroke-width="16" opacity=".95"/>
   <g id="b1ticks" stroke="#19B6FF" stroke-width="10"><line x1="350" y1="120" x2="350" y2="145" transform="rotate(0 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(30 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(60 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(90 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(120 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(150 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(180 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(210 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(240 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(270 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(300 350 350)"/><line x1="350" y1="120" x2="350" y2="145" transform="rotate(330 350 350)"/></g>
   <line id="b1hand" x1="350" y1="350" x2="350" y2="170" stroke="#2DEBD0" stroke-width="18"/>
   <line id="b1hand2" x1="350" y1="350" x2="350" y2="235" stroke="#F2FBFF" stroke-width="16"/>
   <circle cx="350" cy="350" r="22" fill="#2DEBD0" stroke="none"/></svg></div></div>
-<div class="clip sc" id="sc_b2" data-start="10.993" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b2w" style="font-size:153px;color:#04141C;"><span class="m">إنتاجية أعلى</span><span class="e" aria-hidden="true" data-layout-ignore>إنتاجية أعلى</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="60" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c0" cx="570" cy="108" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k0" d="M552 108 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="98" width="300" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="190" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c1" cx="570" cy="238" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k1" d="M552 238 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="228" width="270" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="320" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c2" cx="570" cy="368" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k2" d="M552 368 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="358" width="240" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="450" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c3" cx="570" cy="498" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k3" d="M552 498 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="488" width="210" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="610" width="580" height="30" rx="15" stroke="#04141C" stroke-width="6" fill="none"/><rect id="b2bar" x="64" y="614" width="572" height="22" rx="11" fill="#19B6FF" stroke="none"/></svg></div></div>
-<div class="clip sc" id="sc_b3" data-start="11.991" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b3w" style="font-size:157px;color:#19B6FF;"><span class="m">مبيعات أكتر</span><span class="e" aria-hidden="true" data-layout-ignore>مبيعات أكتر</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<div class="clip sc" id="sc_b2" data-start="15.486" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b2w" style="font-size:153px;color:#04141C;"><span class="m">إنتاجية أعلى</span><span class="e" aria-hidden="true" data-layout-ignore>إنتاجية أعلى</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="60" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c0" cx="570" cy="108" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k0" d="M552 108 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="98" width="300" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="190" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c1" cx="570" cy="238" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k1" d="M552 238 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="228" width="270" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="320" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c2" cx="570" cy="368" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k2" d="M552 368 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="358" width="240" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="450" width="580" height="96" rx="26" stroke="#04141C" stroke-width="8" fill="none"/><circle id="b2c3" cx="570" cy="498" r="30" stroke="#04141C" stroke-width="8"/><path id="b2k3" d="M552 498 l14 14 l26 -30" stroke="#04141C" stroke-width="10" opacity="0"/><rect x="110" y="488" width="210" height="20" rx="10" fill="#04141C" opacity=".35" stroke="none"/><rect x="60" y="610" width="580" height="30" rx="15" stroke="#04141C" stroke-width="6" fill="none"/><rect id="b2bar" x="64" y="614" width="572" height="22" rx="11" fill="#19B6FF" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_b3" data-start="16.484" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b3w" style="font-size:157px;color:#19B6FF;"><span class="m">مبيعات أكتر</span><span class="e" aria-hidden="true" data-layout-ignore>مبيعات أكتر</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M60 620 H640" stroke="#19B6FF" stroke-width="6" opacity=".35"/><path d="M60 60 V620" stroke="#19B6FF" stroke-width="6" opacity=".35"/>
   <polyline id="b3line" points="80,560 200,470 300,500 420,330 530,260 640,110" stroke="#2DEBD0" stroke-width="22"/>
   <path id="b3arrow" d="M590 100 L650 100 L650 160" stroke="#2DEBD0" stroke-width="22"/></svg><div class="badge" id="b3badge"><i class="tick on"></i><span class="ar">تم البيع</span></div></div></div>
-<div class="clip sc" id="sc_b4" data-start="12.99" data-duration="0.998" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b4w" style="font-size:182px;color:#04141C;"><span class="m">كبّر شغلك</span><span class="e" aria-hidden="true" data-layout-ignore>كبّر شغلك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><line id="b4l0" x1="350" y1="350" x2="350" y2="105" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n0" cx="350" cy="105" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l1" x1="350" y1="350" x2="562" y2="228" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n1" cx="562" cy="228" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l2" x1="350" y1="350" x2="562" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n2" cx="562" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l3" x1="350" y1="350" x2="350" y2="595" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n3" cx="350" cy="595" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l4" x1="350" y1="350" x2="138" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n4" cx="138" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l5" x1="350" y1="350" x2="138" y2="227" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n5" cx="138" cy="227" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><circle id="b4c" cx="350" cy="350" r="78" fill="#04141C" stroke="none"/><circle cx="350" cy="350" r="34" fill="#2DEBD0" stroke="none"/></svg></div></div>
-<div class="clip sc" id="sc_b5" data-start="13.988" data-duration="1.498" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b5w" style="font-size:107px;color:#2DEBD0;"><span class="m">من غير وجع دماغ</span><span class="e" aria-hidden="true" data-layout-ignore>من غير وجع دماغ</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="b5t" d="M40 360 C140 60 240 660 340 340 S520 40 660 350 M40 330 C200 640 300 40 420 360 S580 600 660 380 M40 390 C180 150 330 560 400 300 S560 120 660 330" stroke="#19B6FF" stroke-width="14" opacity=".9"/>
+<div class="clip sc" id="sc_b4" data-start="17.482" data-duration="0.999" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b4w" style="font-size:182px;color:#04141C;"><span class="m">كبّر شغلك</span><span class="e" aria-hidden="true" data-layout-ignore>كبّر شغلك</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><line id="b4l0" x1="350" y1="350" x2="350" y2="105" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n0" cx="350" cy="105" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l1" x1="350" y1="350" x2="562" y2="228" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n1" cx="562" cy="228" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l2" x1="350" y1="350" x2="562" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n2" cx="562" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l3" x1="350" y1="350" x2="350" y2="595" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n3" cx="350" cy="595" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l4" x1="350" y1="350" x2="138" y2="472" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n4" cx="138" cy="472" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><line id="b4l5" x1="350" y1="350" x2="138" y2="227" stroke="#04141C" stroke-width="8" opacity=".55"/><circle id="b4n5" cx="138" cy="227" r="48" fill="#19B6FF" stroke="#04141C" stroke-width="8"/><circle id="b4c" cx="350" cy="350" r="78" fill="#04141C" stroke="none"/><circle cx="350" cy="350" r="34" fill="#2DEBD0" stroke="none"/></svg></div></div>
+<div class="clip sc" id="sc_b5" data-start="18.481" data-duration="1.497" data-track-index="1"><div class="stack" style="top:300px"><div class="line"><div class="wd" id="b5w" style="font-size:107px;color:#2DEBD0;"><span class="m">من غير وجع دماغ</span><span class="e" aria-hidden="true" data-layout-ignore>من غير وجع دماغ</span></div></div></div><div class="icwrap"><svg class="ic" width="700" height="700" viewBox="0 0 700 700" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="b5t" d="M40 360 C140 60 240 660 340 340 S520 40 660 350 M40 330 C200 640 300 40 420 360 S580 600 660 380 M40 390 C180 150 330 560 400 300 S560 120 660 330" stroke="#19B6FF" stroke-width="14" opacity=".9"/>
   <line id="b5l" x1="40" y1="350" x2="660" y2="350" stroke="#2DEBD0" stroke-width="26"/>
   <circle id="b5d" cx="660" cy="350" r="34" fill="#2DEBD0" stroke="none"/></svg></div></div>
-<div class="clip sc" id="sc_cta" data-start="15.486" data-duration="1.996" data-track-index="1">
+<div class="clip sc" id="sc_cta" data-start="19.978" data-duration="1.997" data-track-index="1">
   <div class="glow"></div>
   <div class="stack" style="top:330px"><div class="line"><div class="wd" id="c0" style="font-size:142px;color:#F2FBFF;"><span class="m">سيب كومنت</span></div></div></div>
   <div class="glass cbox" id="cbox" style="left:110px;top:770px;width:860px;height:150px">
     <i class="av"></i><div class="field"><span class="kw ar" id="kw">ابدأ</span><i class="caret" id="caret"></i></div><span class="post ar" id="post">نشر</span>
   </div>
   <div class="stack" style="top:1040px"><div class="line"><div class="wd" id="c1" style="font-size:130px;color:#F2FBFF;"><span class="m">وخد</span></div></div><div class="line"><div class="wd" id="c2" style="font-size:115px;color:#2DEBD0;"><span class="m">تجربتك المجانية</span><span class="e" aria-hidden="true" data-layout-ignore>تجربتك المجانية</span></div></div></div></div>
-<div class="clip sc" id="sc_end" data-start="17.482" data-duration="2.518" data-track-index="1">
+<div class="clip sc" id="sc_end" data-start="21.975" data-duration="2.505" data-track-index="1">
   <div class="glow big"></div>
   <img class="lm" id="lm" src="assets/images/logo-mark.png" alt=""/>
   <img class="lw" id="lw" src="assets/images/logo-wordmark.png" alt=""/>
@@ -164,8 +180,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#04141C}
 </div>
 <script>
 
-const T = {"hook": [0.0, 0.238, 0.737, 1.236], "hook_end": 1.736, "pain": [1.736, 2.235, 2.734, 3.233], "col": [3.732, 4.232], "turn": 4.232, "turn2": 5.23, "ring": [5.729, 6.228], "drop": 6.5, "d": [6.5, 6.999, 7.498, 7.998, 8.497, 8.996, 9.495, 9.994, 10.494, 10.993, 11.492, 11.991, 12.49, 12.99, 13.489, 13.988, 14.487, 14.986, 15.486, 15.985, 16.484, 16.983, 17.482, 17.982], "ben": [9.994, 10.993, 11.991, 12.99, 13.988], "cta": 15.486, "key": 15.985, "trial": 16.484, "end": 17.482};
-const BG = [[0.0, "#04141C"], [1.736, "#CFF3FF"], [2.235, "#04141C"], [2.734, "#CFF3FF"], [3.233, "#04141C"], [3.732, "#04141C"], [4.232, "#04141C"], [6.5, "#04141C"], [9.994, "#04141C"], [10.993, "#CFF3FF"], [11.991, "#04141C"], [12.99, "#CFF3FF"], [13.988, "#04141C"], [15.486, "#04141C"], [17.482, "#04141C"]];
+const T = {"hook": [0.0, 0.238, 0.737, 1.236], "hook_end": 1.736, "pain": [1.736, 2.235, 2.734, 3.233], "col": [3.732, 4.232], "turn": 4.232, "turn2": 5.23, "ring": [5.729, 6.228], "drop": 6.5, "d": [6.5, 6.999, 7.498, 7.998, 8.497, 8.996, 9.495, 9.994, 10.494, 10.993, 11.492, 11.991, 12.49, 12.99, 13.489, 13.988, 14.487, 14.986, 15.486, 15.985, 16.484, 16.983, 17.482, 17.982, 18.481, 18.98, 19.479, 19.978, 20.478, 20.977, 21.476, 21.975, 22.474, 22.974, 23.473, 23.972], "ben": [14.487, 15.486, 16.484, 17.482, 18.481], "cta": 19.978, "key": 20.478, "trial": 20.978, "end": 21.975, "rev_end": 14.487};
+const BG = [[0.0, "#04141C"], [1.736, "#CFF3FF"], [2.235, "#04141C"], [2.734, "#CFF3FF"], [3.233, "#04141C"], [3.732, "#04141C"], [4.232, "#04141C"], [6.5, "#04141C"], [14.487, "#04141C"], [15.486, "#CFF3FF"], [16.484, "#04141C"], [17.482, "#CFF3FF"], [18.481, "#04141C"], [19.978, "#04141C"], [21.975, "#04141C"]];
 const tl = gsap.timeline({paused:true});
 const q = (s) => document.querySelector(s);
 tl.set('#cam',{x:0,y:0},0); tl.set('#flash',{opacity:0},0);
@@ -213,23 +229,51 @@ flash(T.drop,0.95,0.14); kick(T.drop,20,0);
 slam('#r0',T.drop,1.5,0.1);
 tl.fromTo('#sweep',{x:0,opacity:1},{x:1900,opacity:1,duration:0.45,ease:'power2.inOut'},T.drop);
 tl.fromTo('#rchip',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.2,ease:'back.out(3)'},T.d[1]);
-tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[1]);
-tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[1]+0.12);
-tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.22,ease:'power3.out'},T.d[2]);
+tl.set('#chat',{opacity:0},0); tl.set('#crm',{opacity:0},0); tl.set('#steps',{opacity:1},0);
+// 1. the customer writes
+tl.fromTo('#chat',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[1]);
+tl.set('#bu',{opacity:0},0); tl.set('#ba',{opacity:0},0); tl.set('#typ',{opacity:0},0);
+tl.fromTo('#bu',{x:80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[2]);
+// 2. the AI types, then answers
+tl.fromTo('#typ',{opacity:0,y:10},{opacity:1,y:0,duration:0.12},T.d[3]);
+[0,1,2].forEach(i => tl.fromTo('#typ i:nth-child('+(i+1)+')',{scale:0.6,opacity:0.5},{scale:1.2,opacity:1,duration:0.14,yoyo:true,repeat:1},T.d[3]+i*0.17));
+tl.fromTo('#typ',{opacity:1},{opacity:0,duration:0.06},T.d[4]-0.02);
+tl.fromTo('#ba',{x:-80,opacity:0},{x:0,opacity:1,duration:0.24,ease:'power3.out'},T.d[4]);
+tl.fromTo('#chat',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[4]);
+// 3. the answer travels into the CRM, where the lead appears
 tl.set('#conn',{scaleY:0,opacity:1},0);
-tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.2,ease:'power2.out'},T.d[3]-0.12);
-tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.16,ease:'none'},T.d[3]-0.1);
-tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.28,ease:'power3.out'},T.d[3]-0.05);
+tl.fromTo('#conn',{scaleY:0},{scaleY:1,duration:0.4,ease:'power2.out'},T.d[6]);
+tl.set('#pk',{y:0,opacity:0},0);
+tl.fromTo('#pk',{y:0,opacity:1},{y:80,opacity:1,duration:0.3,ease:'none'},T.d[6]+0.05);
+tl.fromTo('#chat',{opacity:1},{opacity:0.45,duration:0.35},T.d[6]+0.1);
+tl.fromTo('#crm',{y:60,opacity:0,scale:0.92},{y:0,opacity:1,scale:1,duration:0.3,ease:'power3.out'},T.d[7]);
 tl.set('#lead',{x:0,scale:0,opacity:0},0);
-tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'back.out(3)'},T.d[3]);
-// the lead moves one stage per beat (columns run right to left in RTL)
-tl.fromTo('#lead',{x:0},{x:-268,duration:0.22,ease:'power3.out'},T.d[4]);
-tl.fromTo('#lead',{x:-268},{x:-536,duration:0.22,ease:'power3.out'},T.d[5]);
+tl.fromTo('#lead',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.24,ease:'back.out(3)'},T.d[7]+0.28);
+// 4. the lead moves one stage at a time (columns run right to left in RTL); an automatic follow-up fires in the middle
+tl.fromTo('#lead',{x:0},{x:-268,duration:0.3,ease:'power3.out'},T.d[10]);
+tl.set('#auto',{opacity:0,scale:0.7},0);
+tl.fromTo('#auto',{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.2,ease:'back.out(3)'},T.d[11]);
+tl.fromTo('#auto',{opacity:1},{opacity:0,duration:0.12},T.d[13]-0.08);
+tl.fromTo('#lead',{x:-268},{x:-536,duration:0.3,ease:'power3.out'},T.d[13]);
 tl.set('#tick',{scale:0},0);
-tl.fromTo('#tick',{scale:0},{scale:1,duration:0.25,ease:'back.out(4)'},T.d[6]);
-tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[6]);
-slam('#r1',T.d[4],1.4,0.1); kick(T.d[4],10,2);
-tl.fromTo('#rcap',{scale:1},{scale:1.04,duration:T.d[7]-T.d[4]-0.15,ease:'none'},T.d[4]+0.12);
+tl.fromTo('#tick',{scale:0},{scale:1,duration:0.26,ease:'back.out(4)'},T.d[13]+0.3);
+tl.fromTo('#crm',{borderColor:'rgba(25,182,255,.7)'},{borderColor:'#2DEBD0',duration:0.2},T.d[13]+0.3);
+tl.fromTo('#chat',{opacity:0.45},{opacity:0.7,duration:0.3},T.d[13]);
+// step captions and progress dots: one caption per step, always one on screen
+const caps = [[T.d[2],T.d[4]],[T.d[4],T.d[7]],[T.d[7],T.d[10]],[T.d[10],T.d[13]],[T.d[13],T.rev_end]];
+caps.forEach(([a,b],i) => {
+  const id = '#cap'+(i+1);
+  tl.set(id,{opacity:0},0);
+  tl.fromTo(id,{opacity:0,y:30,scale:1.18},{opacity:1,y:0,scale:1,duration:0.16,ease:'power4.out'},a);
+  if (i<4) tl.fromTo(id,{opacity:1},{opacity:0,duration:0.08},b-0.08);
+});
+kick(T.d[13],10,2);
+tl.fromTo('#cap5',{scale:1},{scale:1.04,duration:T.rev_end-T.d[13]-0.2,ease:'none'},T.d[13]+0.18);
+[1,2,3,4].forEach(i => { tl.set('#st'+i,{backgroundColor:'rgba(25,182,255,0)',borderColor:'rgba(25,182,255,.55)',scale:1},0); });
+[[1,T.d[2]],[2,T.d[4]],[3,T.d[7]],[4,T.d[10]]].forEach(([i,t]) => {
+  tl.fromTo('#st'+i,{backgroundColor:'rgba(25,182,255,0)',scale:1},{backgroundColor:'#19B6FF',borderColor:'#19B6FF',scale:1.35,duration:0.16,ease:'back.out(3)'},t);
+  tl.fromTo('#st'+i,{backgroundColor:'#19B6FF'},{backgroundColor:'#2DEBD0',borderColor:'#2DEBD0',scale:1,duration:0.2},t+1.2);
+});
 
 // BENEFITS
 const bw = ['#b1w','#b2w','#b3w','#b4w','#b5w'];

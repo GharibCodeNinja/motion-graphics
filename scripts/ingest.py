@@ -4,6 +4,7 @@ Usage: python scripts/ingest.py <url-or-file> [--script FILE] [--topic "text"] [
 
 Download, measurements, keyframes and motion-weighted frame sheets happen here.
 Claude then views the sheets and writes the style card (via the /add-style skill).
+The soundtrack is also extracted and classified (music/refs, sfx/refs); see extract_audio.py.
 Gemini analysis is OFF by default (tested: it misses easing and over-claims); pass --gemini to add it.
 """
 from __future__ import annotations
@@ -33,6 +34,8 @@ def main() -> None:
     transcribe(ref_id)
     keyframes(ref_id)
     make_sheets(ref_id)
+    from extract_audio import extract_audio   # music + sound effects of every reference go into the audio libraries
+    extract_audio(ref_id, force=True)
     if "--gemini" in sys.argv:
         from analyze_video import analyze  # imported lazily so the default path needs no API key
         analyze(ref_id)

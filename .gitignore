@@ -44,3 +44,7 @@ projects/_selftest*/
 # third-party music (catalog is committed, tracks are not)
 music/files/
 music/clips/
+
+# audio taken from reference videos stays local (catalogs are committed)
+music/refs/files/
+sfx/refs/files/

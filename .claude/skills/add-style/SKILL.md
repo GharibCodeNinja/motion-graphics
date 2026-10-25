@@ -22,6 +22,7 @@ No API key is needed. This downloads the video and produces, in `raw/<REF_ID>/` 
 - `sheets/overview.jpg`: one frame per second, whole video.
 - `sheets/sheet_NN_<t0>-<t1>s.jpg`: the whole video in time order, 18 labelled frames per sheet, spaced by motion (dense where things move, sparse where nothing does).
 - `keyframes/`: stills at shot starts, used for thumbnails.
+- `audio/`, plus entries in `music/refs/catalog.json` and `sfx/refs/catalog.json`: the soundtrack is extracted and classified automatically (see step 6).
 - Topic evidence, any of: `topic.txt` / `script.txt` (user-supplied), `transcript.json` (speech, via local whisper, only when audio is audible), `source_meta.json` (title, description, uploader, categories from the source page).
 
 Gemini is opt-in (`--gemini`) and not part of the normal flow.
@@ -77,4 +78,18 @@ Record both labels, which also rebuilds `styles/index.json`, `niches/index.json`
 
 Report: style id and why; niche id and the evidence it came from (with confidence); the five most important style traits; low-confidence areas. Do not build a HyperFrames template here; that is a separate phase.
 
-Only analyze videos the user supplied. Copy editing style, never the footage or music.
+## 6. Audio: music and sound effects of the reference (automatic, then review)
+
+`ingest.py` already ran `scripts/extract_audio.py <REF_ID>`. It wrote the soundtrack to `music/refs/files/`, classified it (tempo, key and mode, energy, mood, tags, build and drop, and the closest licensed tracks) in `music/refs/catalog.json`, and cut out the sound effects it found (`sfx/refs/`: role, timing, which cut or motion burst each one lands on, quality, closest licensed effects). `register_ref.py` then attaches the style and niche to the music entry.
+
+Review it in two commands and report what you find:
+```
+.venv/bin/python scripts/music_kit.py refs -v | grep -A4 <REF_ID>      # the music entry and its licensed matches
+.venv/bin/python scripts/sfx_kit.py refs | grep <REF_ID>                # its sound effects
+```
+- You cannot hear the audio. Report what was measured: tempo, key, energy, the number of effects, how many land on a cut or a motion burst, and which are marked `mixed` (the music under them could not be subtracted cleanly).
+- When the video has a voice, the music cannot be separated without a source-separation model: the entry says `separation: speech-gaps-only` and `music_confidence: low` or `none`. If many references are like that, suggest the user install it (`.venv/bin/pip install demucs`; it pulls in PyTorch, several hundred MB); extraction uses it automatically on the next `extract_audio.py --force`.
+- Rhythmic tracks are hard: the groove's own bass hits can be listed as effects. Effects on a cut or motion burst are the reliable ones; a `series_count` entry is one representative of a sound that repeats. Say so when it applies.
+- **Licence:** music and effects from someone else's video are reference material (they stay on this machine; the files are git-ignored). They are never used in a client video by the `/video` flow. For a real video use the `similar_licensed` matches. Tell the user this once per session when they ask to use a reference's audio.
+
+Only analyze videos the user supplied. Copy editing style, never the footage or the music; reference audio is kept for matching and study only.

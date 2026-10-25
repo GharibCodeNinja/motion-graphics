@@ -47,78 +47,92 @@ def listing() -> dict:
         except Exception:
             continue
         for m in re.finditer(r'\{"@id":"[^"]*","@type":"MusicRecording","name":"([^"]*)","genre":"([^"]*)","byArtist":"([^"]*)","duration":"PT(?:(\d+)M)?(?:(\d+)S)?","url":"([^"]*)"', h):
-            name, genre, artist, mi, se, url = m.groups()
+            name, genre, artist, mi, se, url = (json.loads(f'"{g}"') if i < 3 else g for i, g in enumerate(m.groups()))
             tid = re.search(r"/music/(\d+)/", url).group(1)
             items[tid] = {"id": tid, "title": html.unescape(name), "artist": html.unescape(artist), "genre": genre, "dur_s": int(mi or 0) * 60 + int(se or 0), "url": url}
     return items
 
 
-def decode(path: str, secs: int = 75) -> np.ndarray:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-t", str(secs), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
-    return np.frombuffer(raw, dtype=np.float32)
-
-
-def smooth(a, k):
-    return np.convolve(a, np.ones(k) / k, mode="same")
-
-
 def analyse(path: str) -> dict:
-    x = decode(path)
+    """Measure one licensed track with the shared features (tempo, key, brightness, bass weight, drop...)."""
+    from audio_features import decode as _decode, music_features
+    x = _decode(path, 75)
     if len(x) < SR * 10:
         return {}
-    n = 1 + (len(x) - N) // HOP
-    fr = np.lib.stride_tricks.as_strided(x, shape=(n, N), strides=(x.strides[0] * HOP, x.strides[0])) * np.hanning(N)
-    mag = np.abs(np.fft.rfft(fr, axis=1))
-    f = np.fft.rfftfreq(N, 1 / SR)
-    dt = HOP / SR
-    k = lambda s: max(1, int(round(s / dt)))
-    eps = 1e-9
-    sub = 10 * np.log10(smooth((mag[:, f < 150] ** 2).sum(1), k(0.25)) + eps)
-    full = 10 * np.log10(smooth((mag ** 2).sum(1), k(0.25)) + eps)
-    high = 10 * np.log10(smooth((mag[:, f > 4000] ** 2).sum(1), k(0.25)) + eps)
-    peak = np.percentile(full, 98)
-    best = None
-    for i in range(k(4), len(full) - k(10)):
-        pre, post = slice(i - k(2.0), i - k(0.1)), slice(i + k(0.1), i + k(1.6))
-        d_sub = sub[post].mean() - sub[pre].mean()
-        d_full = full[post].mean() - full[pre].mean()
-        sustain = full[i + k(0.1): i + k(6)].mean() - full[pre].mean()
-        if not (full[pre].mean() > peak - 28 and 6 <= d_sub <= 30 and 3 <= d_full <= 22 and sustain >= 2):
-            continue
-        riser = high[i - k(2.0): i - k(0.3)]
-        rising = (riser[-k(0.6):].mean() - riser[:k(0.6)].mean()) > 1.5
-        dip = full[i - k(0.5): i].min() < full[post].mean() - 8
-        sc = d_sub + d_full * 0.7 + sustain * 0.5 + (3 if rising else 0) + (3 if dip else 0)
-        if best is None or sc > best[0]:
-            best = (sc, i * dt, bool(rising))
-    # tempo from full-band flux autocorrelation
-    flux = np.concatenate([[0], np.maximum(np.diff(np.log1p(mag * 20), axis=0), 0).sum(1)])
-    s = flux[k(2): k(40)] - flux[k(2): k(40)].mean()
-    ac = np.correlate(s, s, mode="full")[len(s) - 1:]
-    lo, hi = int(0.30 / dt), int(0.85 / dt)
-    bpm = round(60 / ((lo + int(np.argmax(ac[lo:hi]))) * dt)) if hi < len(ac) and ac[0] > 0 else None
-    return {"bpm": bpm, "drop_s": round(best[1], 2) if best else None, "drop_strength": round(best[0], 1) if best else None, "has_build": best[2] if best else False}
+    ft = music_features(x)
+    keep = ("bpm", "bpm_confidence", "drop_s", "drop_strength", "has_build", "key", "mode", "key_confidence", "centroid_hz", "low_ratio", "high_ratio", "flatness", "dynamics_db", "rms_db")
+    return {k: ft.get(k) for k in keep}
 
 
 def build() -> None:
+    """Analyse every listed track; incremental (tracks already measured with the current fields are kept) and polite
+    (two downloads at a time, retries with backoff), so it can be re-run until the catalog is complete."""
+    import time
     MUSIC.mkdir(exist_ok=True)
     items = listing()
-    print(f"[music] {len(items)} tracks listed; analysing (each is downloaded to a temp file and deleted)")
+    have = {t["id"]: t for t in (json.loads(CATALOG.read_text())["tracks"] if CATALOG.exists() else []) if t.get("key") and t.get("centroid_hz")}
+    todo = [it for tid, it in items.items() if tid not in have]
+    print(f"[music] {len(items)} tracks listed, {len(have)} already measured, analysing {len(todo)} (each is downloaded to a temp file and deleted)")
 
     def work(it):
-        try:
-            with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:
-                tmp.write(get(it["url"]))
-                tmp.flush()
-                return {**it, **analyse(tmp.name)}
-        except Exception as e:
-            return None
+        for attempt in range(4):
+            try:
+                with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:
+                    tmp.write(get(it["url"]))
+                    tmp.flush()
+                    r = analyse(tmp.name)
+                    return {**it, **r} if r.get("bpm") else None
+            except Exception:
+                time.sleep(3 * (attempt + 1))
+        return None
 
-    with ThreadPoolExecutor(4) as ex:
-        out = [r for r in ex.map(work, items.values()) if r and r.get("bpm")]
+    with ThreadPoolExecutor(2) as ex:
+        got = [r for r in ex.map(work, todo) if r]
+    out = list(have.values()) + got
     out.sort(key=lambda r: int(r["id"]))
     CATALOG.write_text(json.dumps({"license": LICENSE, "tracks": out}, indent=1))
-    print(f"[music] catalog: {len(out)} tracks, {sum(1 for r in out if r.get('drop_s'))} with a detectable build and drop")
+    print(f"[music] catalog: {len(out)} tracks of {len(items)}, {sum(1 for r in out if r.get('drop_s'))} with a detectable build and drop; {len(items) - len(out)} still missing")
+
+
+def match_licensed(entry: dict, top: int = 3) -> list[dict]:
+    """The licensed (Mixkit) tracks that sound closest to a measured reference track: tempo (half and double time count),
+    mode, brightness, bass weight, loudness. Returns id, title, genre and a 0 to 100 score with the reasons."""
+    import math
+    rows = json.loads(CATALOG.read_text())["tracks"]
+    out = []
+    for r in rows:
+        if not r.get("bpm") or not entry.get("bpm"):
+            continue
+        tempo = min(abs(math.log(entry["bpm"] * f / r["bpm"])) for f in (1, 2, 0.5))
+        sc, why = 0.0, []
+        s_t = max(0.0, 1 - tempo / 0.12)
+        sc += 32 * s_t
+        if s_t > 0.6:
+            why.append(f"tempo {r['bpm']}")
+        if entry.get("mode") and r.get("mode"):
+            if entry["mode"] == r["mode"]:
+                sc += 14
+                why.append(r["mode"])
+        if entry.get("centroid_hz") and r.get("centroid_hz"):
+            c = abs(math.log(entry["centroid_hz"] / r["centroid_hz"]))
+            sc += 18 * max(0.0, 1 - c / 0.7)
+            if c < 0.25:
+                why.append("similar brightness")
+        if entry.get("low_ratio") is not None and r.get("low_ratio") is not None:
+            l = abs(entry["low_ratio"] - r["low_ratio"])
+            sc += 18 * max(0.0, 1 - l / 0.35)
+            if l < 0.12:
+                why.append("similar bass weight")
+        if entry.get("dynamics_db") is not None and r.get("dynamics_db") is not None:
+            sc += 8 * max(0.0, 1 - abs(entry["dynamics_db"] - r["dynamics_db"]) / 14)
+        if entry.get("has_build") and r.get("has_build"):
+            sc += 6
+            why.append("build and drop")
+        if entry.get("flatness") is not None and r.get("flatness") is not None:
+            sc += 4 * max(0.0, 1 - abs(entry["flatness"] - r["flatness"]) / 0.05)
+        out.append({"id": r["id"], "title": r["title"], "artist": r.get("artist"), "genre": r.get("genre"), "bpm": r["bpm"], "score": round(sc, 1), "why": why})
+    out.sort(key=lambda m: -m["score"])
+    return out[:top]
 
 
 def find(a) -> None:
@@ -145,7 +159,57 @@ def find(a) -> None:
     print(f"({len(res)} matches)")
 
 
+def refs(a) -> None:
+    """List the music extracted from reference videos (reference-only, see the licence note in the catalog)."""
+    cat = json.loads((MUSIC / "refs" / "catalog.json").read_text())["tracks"]
+    lo, hi = (map(float, a.bpm.split("-")) if a.bpm else (0, 999))
+    shown = 0
+    for t in cat:
+        b = t.get("bpm") or 0
+        if a.bpm and not (lo <= b <= hi or lo <= b * 2 <= hi or lo <= b / 2 <= hi):
+            continue
+        if a.mood and a.mood.lower() not in " ".join([t.get("mood") or ""] + t.get("tags", [])).lower():
+            continue
+        if a.style and t.get("style_id") != a.style:
+            continue
+        if a.niche and a.niche not in t.get("niche_ids", []):
+            continue
+        if t.get("music_confidence") == "none":
+            continue
+        shown += 1
+        print(f"{t['id']:12} {str(t.get('bpm')):>4} BPM {str(t.get('key') or '?'):10} energy {t['energy']:>2} {t.get('mood'):9} {t['duration_s']:5.1f}s  {'speech ' if t['has_speech'] else '       '}"
+              f"{(t.get('style_id') or '')[:34]:34} {', '.join(t.get('tags', []))[:60]}")
+        if a.verbose:
+            for m in t.get("similar_licensed", []):
+                print(f"{'':16} licensed match: {m['id']:>4} {m['title'][:30]:30} {m.get('genre') or '':11} score {m['score']}  ({', '.join(m['why'])})")
+    print(f"({shown} reference tracks; reference-only: use the licensed matches for a real video)")
+
+
+def match(a) -> None:
+    cat = {t["id"]: t for t in json.loads((MUSIC / "refs" / "catalog.json").read_text())["tracks"]}
+    t = cat[a.ref_id]
+    print(f"{a.ref_id}: {t.get('bpm')} BPM {t.get('key')} energy {t['energy']} {t.get('mood')} {t.get('tags')}")
+    for m in match_licensed(t, a.top):
+        print(f"  {m['id']:>4} {m['title'][:32]:32} {m.get('genre') or '':11} {m.get('artist') or '':16} {m['bpm']} BPM  score {m['score']}  ({', '.join(m['why'])})")
+
+
+def pick_ref(a) -> None:
+    cat = {t["id"]: t for t in json.loads((MUSIC / "refs" / "catalog.json").read_text())["tracks"]}
+    t = cat[a.id]
+    src = ROOT / (t["files"]["bed_estimate"] if a.bed and t["files"].get("bed_estimate") else t["files"]["mix"])
+    dest = Path(a.project) / "assets" / "audio" / "track.mp3"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(src.read_bytes())
+    print(f"[music] WARNING: {a.id} comes from someone else's video and is almost certainly copyrighted ({t['license']}). "
+          f"Use it to preview timing and feel; for a published video prefer a licensed match:")
+    for m in t.get("similar_licensed", [])[:3]:
+        print(f"         {m['id']:>4} {m['title']} ({m.get('genre')}, {m['bpm']} BPM, score {m['score']})")
+    print("audio.json music block:", json.dumps({"file": "assets/audio/track.mp3", "start": 0.0, "gain_db": "auto"}))
+
+
 def pick(a) -> None:
+    if a.id.startswith("ref-"):
+        return pick_ref(a)
     rows = {r["id"]: r for r in json.loads(CATALOG.read_text())["tracks"]}
     r = rows[a.id]
     proj = Path(a.project)
@@ -177,10 +241,20 @@ if __name__ == "__main__":
     f.add_argument("--drop")
     f.add_argument("--min-build", action="store_true")
     f.add_argument("--top", type=int, default=10)
+    rf = sub.add_parser("refs", help="music extracted from reference videos")
+    rf.add_argument("--bpm")
+    rf.add_argument("--mood")
+    rf.add_argument("--style")
+    rf.add_argument("--niche")
+    rf.add_argument("-v", "--verbose", action="store_true")
+    mt = sub.add_parser("match", help="licensed tracks closest to a reference track")
+    mt.add_argument("ref_id")
+    mt.add_argument("--top", type=int, default=5)
     p = sub.add_parser("pick")
+    p.add_argument("--bed", action="store_true", help="for ref- tracks: the estimate with sound effects removed")
     p.add_argument("id")
     p.add_argument("--project", required=True)
     p.add_argument("--drop-at", type=float)
     p.add_argument("--duration", type=float, default=15)
     a = ap.parse_args()
-    {"build": lambda: build(), "find": lambda: find(a), "pick": lambda: pick(a)}[a.cmd]()
+    {"build": lambda: build(), "find": lambda: find(a), "pick": lambda: pick(a), "refs": lambda: refs(a), "match": lambda: match(a)}[a.cmd]()

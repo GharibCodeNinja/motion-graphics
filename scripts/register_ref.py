@@ -60,6 +60,11 @@ def main() -> None:
     REFS.write_text(json.dumps(refs, indent=2, ensure_ascii=False) + "\n")
     print(f"[register] {a.ref_id}: style={a.style} niche={a.niche} ({a.confidence} confidence from {a.niche_source})")
     rebuild()
+    try:
+        from extract_audio import link_ref
+        link_ref(a.ref_id, a.style, refs[a.ref_id]["niche_ids"])
+    except Exception as ex:
+        print(f"[register] (audio link skipped: {ex})")
 
 
 if __name__ == "__main__":

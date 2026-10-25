@@ -500,6 +500,52 @@
     ]
   },
   {
+    "name": "Guide-line silhouette designer intro",
+    "summary": "Minimal personal-brand intro in off-white and navy with one tan accent: design-tool guide lines, a typed 'Hello' with a halftone waving hand, a curly-haired silhouette, a letter that becomes an eye, a cat-eye iris, and a fast bold-word carousel with tiny icons",
+    "tags": [
+      "minimal",
+      "off-white-navy",
+      "guide-lines",
+      "silhouette",
+      "icon-morph",
+      "word-carousel",
+      "typed-text",
+      "personal-brand",
+      "kinetic-typography"
+    ],
+    "best_for": [
+      "freelancer and creative-studio self-introductions",
+      "portfolio opener or end tag",
+      "agency team-member intros",
+      "personal-brand reels"
+    ],
+    "worst_for": [
+      "product demos",
+      "dense information",
+      "high-energy promos"
+    ],
+    "mood": [
+      "clean",
+      "playful",
+      "confident",
+      "modern"
+    ],
+    "pace": "medium: new text or icon every 0.3 to 0.6 s inside four shots",
+    "energy": 5,
+    "aspect": [
+      "16:9"
+    ],
+    "duration_range_s": [
+      8,
+      15
+    ],
+    "id": "guideline-silhouette-designer-intro",
+    "ref_count": 1,
+    "niches_seen": [
+      "creative-freelancers-and-personal-branding"
+    ]
+  },
+  {
     "name": "Heavy-type brand identity film",
     "summary": "Brand-identity reel: huge rounded retro display type, liquid-shaped cream blobs, macro food footage under kinetic captions, flat illustrations and in-the-world mockups, hard cuts on the beat",
     "tags": [

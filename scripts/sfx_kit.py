@@ -177,12 +177,46 @@ def build() -> None:
     print(f"[sfx] catalog: {len(cat)} effects", dict(Counter(c["role"] for c in cat)))
 
 
+def match_licensed(entry: dict, top: int = 3) -> list[dict]:
+    """The licensed sound effects that sound closest to a measured reference effect (same role first, then duration,
+    brightness, noisiness, bass weight, attack)."""
+    import math
+    out = []
+    for c in load():
+        if c.get("foley"):
+            continue
+        sc, why = 0.0, []
+        if c["role"] == entry.get("role"):
+            sc += 30
+            why.append(c["role"])
+        d = abs(math.log((c["dur_s"] + 0.05) / (entry["dur_s"] + 0.05)))
+        sc += 18 * max(0.0, 1 - d / 1.0)
+        b = abs(math.log(max(c["bright"], 100) / max(entry["bright"], 100)))
+        sc += 18 * max(0.0, 1 - b / 0.9)
+        if b < 0.3:
+            why.append("similar brightness")
+        sc += 12 * max(0.0, 1 - abs(c.get("flatness", 0) - entry.get("flatness", 0)) / 0.3)
+        sc += 12 * max(0.0, 1 - abs(c.get("low_ratio", 0) - entry.get("low_ratio", 0)) / 0.6)
+        sc += 10 * max(0.0, 1 - abs(c["attack_s"] - entry["attack_s"]) / 0.4)
+        out.append({"id": c["id"], "title": c["title"], "role": c["role"], "score": round(sc, 1), "why": why})
+    out.sort(key=lambda m: -m["score"])
+    return out[:top]
+
+
 def load() -> list[dict]:
     return json.loads(CATALOG.read_text())["effects"]
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
+    if cmd == "refs":                                  # sound effects extracted from reference videos
+        cat = json.loads((SFX_DIR / "refs" / "catalog.json").read_text())["effects"]
+        role = sys.argv[2] if len(sys.argv) > 2 else None
+        for c in cat:
+            if role is None or c["role"] == role:
+                sync = f"on {c['sync']} ({c['sync_delta_s']:+.2f}s)" if c.get("sync") else "free"
+                print(f"{c['id']:16} {c['role']:8} dur {c['dur_s']:4.2f} t={c['t_in_source']:6.2f}s {sync:18} {c['quality']:6} snr {c['snr_db']:5.1f}  -> licensed: " + ", ".join(f"{m['id']} {m['title'][:22]}" for m in c.get("similar_licensed", [])))
+        sys.exit(0)
     if cmd == "build":
         build()
     elif cmd == "reanalyse":  # recompute measurements from files already on disk (no network)

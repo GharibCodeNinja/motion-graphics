@@ -148,6 +148,35 @@
     ]
   },
   {
+    "name": "Creative freelancers and personal branding",
+    "description": "Self-introductions and portfolio openers from freelancers, producers, designers, editors and small studios selling themselves",
+    "keywords": [
+      "freelancer",
+      "portfolio",
+      "personal brand",
+      "creative producer",
+      "director",
+      "designer",
+      "editor",
+      "intro",
+      "hello",
+      "studio",
+      "about me"
+    ],
+    "audience": "clients and agencies looking for a creative partner; peers and recruiters",
+    "typical_formats": [
+      "10 second intro reel",
+      "portfolio opener",
+      "role carousel",
+      "about-me teaser"
+    ],
+    "id": "creative-freelancers-and-personal-branding",
+    "ref_count": 1,
+    "styles_seen": [
+      "guideline-silhouette-designer-intro"
+    ]
+  },
+  {
     "name": "E-commerce and retail",
     "description": "Online shops, product pages and retail brands: explaining payment, delivery and reviews, and showing storefronts and products",
     "keywords": [

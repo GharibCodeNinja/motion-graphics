@@ -145,5 +145,6 @@ r = py("render_variants.py", "_selftest", "--variants", "alt,alt2", "--concurren
 print("   ", [l for l in r.stdout.splitlines() if l.startswith("[render]")])
 py("verify_render.py", str(P / "variants" / "alt"), str(P / "renders" / "_selftest--alt.mp4"))
 py("verify_render.py", str(P / "variants" / "alt2"), str(P / "renders" / "_selftest--alt2.mp4"))
+step("audio extraction (ground truth)", PY + [str(S / "selftest_audio.py")])
 print("\nSELFTEST", "PASSED" if not fails else f"FAILED: {fails}")
 sys.exit(1 if fails else 0)

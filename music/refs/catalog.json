@@ -1,0 +1,3053 @@
+{
+ "license": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+ "tracks": [
+  {
+   "id": "ref-00664d",
+   "title": "Global Air Traffic | Infographic | Motion Graphic |Animation",
+   "source": "https://www.youtube.com/watch?v=mpEXbH0d-GM",
+   "duration_s": 38.07,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 81,
+   "bpm_raw": 81,
+   "bpm_confidence": 0.69,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": 0.9,
+   "centroid_hz": 1851,
+   "low_ratio": 0.551,
+   "high_ratio": 0.012,
+   "flatness": 0.0083,
+   "dynamics_db": 14.3,
+   "lufs": -12.4,
+   "energy": 7,
+   "mood": "calm",
+   "tags": [
+    "slow",
+    "major",
+    "bass-heavy",
+    "beat-driven"
+   ],
+   "drop_s": 4.85,
+   "has_build": false,
+   "onset_density_per_s": 2.97,
+   "cuts_on_sound": "1/2",
+   "sfx_ids": [
+    "ref-00664d-01",
+    "ref-00664d-02",
+    "ref-00664d-03",
+    "ref-00664d-04",
+    "ref-00664d-05"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-00664d.mp3",
+    "bed_estimate": "music/refs/files/ref-00664d-bed.mp3"
+   },
+   "style_id": "yellow-flat-infographic-story",
+   "niche_ids": [
+    "travel-and-aviation"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1068",
+     "title": "K.O.",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 80,
+     "score": 84.1,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1048",
+     "title": "Turn This Up a Little Louder!",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 80,
+     "score": 77.6,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "479",
+     "title": "The Boss",
+     "artist": "Diego Nava",
+     "genre": "Chillout",
+     "bpm": 80,
+     "score": 75.4,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-13e642",
+   "title": "Starbucks Spec Commercial ☕ | Brand Ad Editing & Motion Graphics #shorts",
+   "source": "https://www.youtube.com/shorts/HZamTBPkLCw",
+   "duration_s": 11.71,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": NaN,
+   "centroid_hz": 0,
+   "low_ratio": 0.0,
+   "high_ratio": 0.0,
+   "flatness": 1.0,
+   "dynamics_db": 0.0,
+   "lufs": -70.0,
+   "energy": 3,
+   "mood": "calm",
+   "tags": [
+    "major",
+    "light low end",
+    "warm",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 0.0,
+   "cuts_on_sound": null,
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-13e642.mp3",
+    "bed_estimate": "music/refs/files/ref-13e642-bed.mp3"
+   },
+   "style_id": "product-cutout-circle-wipe-ad",
+   "niche_ids": [
+    "food-and-beverage"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-210a74",
+   "title": "Smart Kitchen Assistant App",
+   "source": "https://www.pinterest.com/pin/606086062347414847/",
+   "duration_s": 14.44,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 80,
+   "bpm_raw": 80,
+   "bpm_confidence": 0.75,
+   "key": "G minor",
+   "mode": "minor",
+   "key_confidence": 0.3,
+   "centroid_hz": 5107,
+   "low_ratio": 0.892,
+   "high_ratio": 0.076,
+   "flatness": 0.0578,
+   "dynamics_db": 0.2,
+   "lufs": -70.0,
+   "energy": 2,
+   "mood": "moody",
+   "tags": [
+    "slow",
+    "minor",
+    "bass-heavy",
+    "bright",
+    "beat-driven"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 0.0,
+   "cuts_on_sound": null,
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-210a74.mp3",
+    "bed_estimate": "music/refs/files/ref-210a74-bed.mp3"
+   },
+   "style_id": null,
+   "niche_ids": [],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "184",
+     "title": "Vastness",
+     "artist": "Andrew Ev",
+     "genre": "Ambient",
+     "bpm": 80,
+     "score": 66.3,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "281",
+     "title": "Complicated",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 60.8,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "283",
+     "title": "Trapanomics",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 59.2,
+     "why": [
+      "tempo 80",
+      "minor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-296dd4",
+   "title": "🎬 Typography Motion Graphic Animation | Clean Text Animation",
+   "source": "https://www.youtube.com/shorts/X38nD1tr3Ok",
+   "duration_s": 6.91,
+   "has_speech": true,
+   "speech_pct": 98.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -22.1,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.33,
+   "cuts_on_sound": "1/1",
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-296dd4.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "duotone-silhouette-story-short",
+   "niche_ids": [
+    "business-and-entrepreneurship"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-2ae367",
+   "title": "Pinterest video #1093319247070268997",
+   "source": "https://www.pinterest.com/pin/1093319247070268997/",
+   "duration_s": 32.86,
+   "has_speech": true,
+   "speech_pct": 94.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": 152,
+   "bpm_raw": 152,
+   "bpm_confidence": 0.24,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -14.3,
+   "energy": 6,
+   "mood": "neutral",
+   "tags": [
+    "fast",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.02,
+   "cuts_on_sound": "5/8",
+   "sfx_ids": [
+    "ref-2ae367-01"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-2ae367.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "dark-glow-glass-ui-voiceover-promo",
+   "niche_ids": [
+    "ai-and-automation",
+    "b2b-saas-and-tech"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "48",
+     "title": "Ride the Waves",
+     "artist": "Ahjay Stelino",
+     "genre": "Rock",
+     "bpm": 150,
+     "score": 28.5,
+     "why": [
+      "tempo 150"
+     ]
+    },
+    {
+     "id": "50",
+     "title": "Rought and Ready",
+     "artist": "Ahjay Stelino",
+     "genre": "Metal",
+     "bpm": 150,
+     "score": 28.5,
+     "why": [
+      "tempo 150"
+     ]
+    },
+    {
+     "id": "83",
+     "title": "Surf's Up Dude",
+     "artist": "Ahjay Stelino",
+     "genre": "Surf",
+     "bpm": 150,
+     "score": 28.5,
+     "why": [
+      "tempo 150"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-2d76f7",
+   "title": "Hey! Stop Scrolling 👀 | Motion Graphics Animation",
+   "source": "https://www.youtube.com/shorts/NYWVYD9N2lQ",
+   "duration_s": 9.61,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 100,
+   "bpm_raw": 200,
+   "bpm_confidence": 0.57,
+   "key": "D minor",
+   "mode": "minor",
+   "key_confidence": 0.54,
+   "centroid_hz": 1919,
+   "low_ratio": 0.602,
+   "high_ratio": 0.023,
+   "flatness": 0.0234,
+   "dynamics_db": 68.4,
+   "lufs": -13.9,
+   "energy": 7,
+   "mood": "moody",
+   "tags": [
+    "mid-tempo",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "driving",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 2.81,
+   "cuts_on_sound": "0/2",
+   "sfx_ids": [
+    "ref-2d76f7-01",
+    "ref-2d76f7-02",
+    "ref-2d76f7-03",
+    "ref-2d76f7-04",
+    "ref-2d76f7-05"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-2d76f7.mp3",
+    "bed_estimate": "music/refs/files/ref-2d76f7-bed.mp3"
+   },
+   "style_id": "mono-beat-flip-kinetic-type",
+   "niche_ids": [
+    "marketing-and-branding"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "485",
+     "title": "Green Chair RnB",
+     "artist": "Diego Nava",
+     "genre": "Chillout",
+     "bpm": 200,
+     "score": 83.9,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1151",
+     "title": "Oh My Joe",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 100,
+     "score": 80.2,
+     "why": [
+      "tempo 100",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1188",
+     "title": "On Parole",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 200,
+     "score": 79.8,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-392f5d",
+   "title": "[Motion Graphic] GATE",
+   "source": "https://www.youtube.com/watch?v=0qdPcFDLwP0",
+   "duration_s": 20.05,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 120,
+   "bpm_raw": 120,
+   "bpm_confidence": 0.76,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": 0.55,
+   "centroid_hz": 645,
+   "low_ratio": 0.931,
+   "high_ratio": 0.0,
+   "flatness": 0.1405,
+   "dynamics_db": 138.8,
+   "lufs": -11.6,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "upbeat",
+    "major",
+    "bass-heavy",
+    "warm",
+    "beat-driven",
+    "driving",
+    "dynamic",
+    "build-up and drop"
+   ],
+   "drop_s": 7.9,
+   "has_build": true,
+   "onset_density_per_s": 3.09,
+   "cuts_on_sound": "6/7",
+   "sfx_ids": [
+    "ref-392f5d-01",
+    "ref-392f5d-02",
+    "ref-392f5d-03",
+    "ref-392f5d-04",
+    "ref-392f5d-05",
+    "ref-392f5d-06",
+    "ref-392f5d-07",
+    "ref-392f5d-08",
+    "ref-392f5d-09",
+    "ref-392f5d-10"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-392f5d.mp3",
+    "bed_estimate": "music/refs/files/ref-392f5d-bed.mp3"
+   },
+   "style_id": "flat-object-morph-journey",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "653",
+     "title": "Cinematic Jazz",
+     "artist": "Francisco Alvear",
+     "genre": "Electronic",
+     "bpm": 120,
+     "score": 72.4,
+     "why": [
+      "tempo 120",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "487",
+     "title": "Peace",
+     "artist": "Diego Nava",
+     "genre": "Contemporary R&B",
+     "bpm": 120,
+     "score": 69.6,
+     "why": [
+      "tempo 120",
+      "major",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "304",
+     "title": "Torey",
+     "artist": "Arulo",
+     "genre": "Trap",
+     "bpm": 240,
+     "score": 69.5,
+     "why": [
+      "tempo 240",
+      "major",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-3ce43b",
+   "title": "Pinterest video #1096485840541493651",
+   "source": "https://www.pinterest.com/pin/1096485840541493651/",
+   "duration_s": 5.37,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 120,
+   "bpm_raw": 120,
+   "bpm_confidence": 0.38,
+   "key": "B minor",
+   "mode": "minor",
+   "key_confidence": 0.77,
+   "centroid_hz": 1820,
+   "low_ratio": 0.543,
+   "high_ratio": 0.01,
+   "flatness": 0.0064,
+   "dynamics_db": 7.5,
+   "lufs": -14.6,
+   "energy": 7,
+   "mood": "tense",
+   "tags": [
+    "upbeat",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "driving"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 1.86,
+   "cuts_on_sound": "0/2",
+   "sfx_ids": [
+    "ref-3ce43b-01",
+    "ref-3ce43b-02"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-3ce43b.mp3",
+    "bed_estimate": "music/refs/files/ref-3ce43b-bed.mp3"
+   },
+   "style_id": null,
+   "niche_ids": [],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "679",
+     "title": "Epical Drums 04",
+     "artist": "Grigoriy Nuzhny",
+     "genre": "Orchestral Hybrid",
+     "bpm": 240,
+     "score": 86.3,
+     "why": [
+      "tempo 240",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "745",
+     "title": "House Vibez",
+     "artist": "Lily J",
+     "genre": "House",
+     "bpm": 120,
+     "score": 86.1,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1152",
+     "title": "One Night Gamble",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 240,
+     "score": 84.0,
+     "why": [
+      "tempo 240",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-476837",
+   "title": "Pinterest video #1102537552561443263",
+   "source": "https://www.pinterest.com/pin/1102537552561443263/",
+   "duration_s": 18.83,
+   "has_speech": true,
+   "speech_pct": 78.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": 80,
+   "bpm_raw": 80,
+   "bpm_confidence": 0.25,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -14.4,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "slow",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.3,
+   "cuts_on_sound": "2/5",
+   "sfx_ids": [
+    "ref-476837-01",
+    "ref-476837-02",
+    "ref-476837-03",
+    "ref-476837-04"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-476837.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "soft-grey-cutout-voiceover-story",
+   "niche_ids": [
+    "marketing-and-branding"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "5",
+     "title": "Feeling Happy",
+     "artist": "Ahjay Stelino",
+     "genre": "Children",
+     "bpm": 80,
+     "score": 32.0,
+     "why": [
+      "tempo 80"
+     ]
+    },
+    {
+     "id": "24",
+     "title": "Smooth Like Jazz",
+     "artist": "Ahjay Stelino",
+     "genre": "Jazz",
+     "bpm": 80,
+     "score": 32.0,
+     "why": [
+      "tempo 80"
+     ]
+    },
+    {
+     "id": "99",
+     "title": "Hot Love",
+     "artist": "Ahjay Stelino",
+     "genre": "Electronic",
+     "bpm": 80,
+     "score": 32.0,
+     "why": [
+      "tempo 80"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-6f38e4",
+   "title": "Kinetic Typography iPhone SE (2022) Commercial",
+   "source": "https://www.youtube.com/watch?v=eB2lagODyWE",
+   "duration_s": 13.87,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 140,
+   "bpm_raw": 140,
+   "bpm_confidence": 0.6,
+   "key": "D major",
+   "mode": "major",
+   "key_confidence": 0.43,
+   "centroid_hz": 3183,
+   "low_ratio": 0.748,
+   "high_ratio": 0.052,
+   "flatness": 0.115,
+   "dynamics_db": 17.7,
+   "lufs": -12.9,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "fast",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "driving"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.83,
+   "cuts_on_sound": "0/4",
+   "sfx_ids": [
+    "ref-6f38e4-01",
+    "ref-6f38e4-02",
+    "ref-6f38e4-03",
+    "ref-6f38e4-04",
+    "ref-6f38e4-05",
+    "ref-6f38e4-06"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-6f38e4.mp3",
+    "bed_estimate": "music/refs/files/ref-6f38e4-bed.mp3"
+   },
+   "style_id": "mono-beat-flip-kinetic-type",
+   "niche_ids": [
+    "consumer-tech-products"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "523",
+     "title": "Rising Sun",
+     "artist": "Diego Nava",
+     "genre": "EDM",
+     "bpm": 133,
+     "score": 71.6,
+     "why": [
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "257",
+     "title": "Eyes in the Puddle",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 133,
+     "score": 68.3,
+     "why": [
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "973",
+     "title": "Positive Energy",
+     "artist": "Michael Ramir C.",
+     "genre": "EDM",
+     "bpm": 133,
+     "score": 68.1,
+     "why": [
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-75a7fb",
+   "title": "Video by hauskorai",
+   "source": "https://www.instagram.com/reel/Dd2E7NWp198/",
+   "duration_s": 11.1,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 112,
+   "bpm_raw": 112,
+   "bpm_confidence": 0.65,
+   "key": "D# major",
+   "mode": "major",
+   "key_confidence": 0.43,
+   "centroid_hz": 703,
+   "low_ratio": 0.747,
+   "high_ratio": 0.0,
+   "flatness": 0.0007,
+   "dynamics_db": 15.9,
+   "lufs": -14.1,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "upbeat",
+    "major",
+    "bass-heavy",
+    "warm",
+    "beat-driven",
+    "driving"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.69,
+   "cuts_on_sound": "3/3",
+   "sfx_ids": [
+    "ref-75a7fb-01",
+    "ref-75a7fb-02",
+    "ref-75a7fb-03",
+    "ref-75a7fb-04",
+    "ref-75a7fb-05",
+    "ref-75a7fb-06",
+    "ref-75a7fb-07"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-75a7fb.mp3",
+    "bed_estimate": "music/refs/files/ref-75a7fb-bed.mp3"
+   },
+   "style_id": "guideline-silhouette-designer-intro",
+   "niche_ids": [
+    "creative-freelancers-and-personal-branding"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "644",
+     "title": "Upbeat Jazz",
+     "artist": "Francisco Alvear",
+     "genre": "Jazz",
+     "bpm": 109,
+     "score": 71.0,
+     "why": [
+      "tempo 109",
+      "major",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "770",
+     "title": "Autofahren",
+     "artist": "Mauro Urbina",
+     "genre": "Deep House",
+     "bpm": 120,
+     "score": 67.8,
+     "why": [
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "645",
+     "title": "Dreamy Jazz",
+     "artist": "Francisco Alvear",
+     "genre": "Lounge",
+     "bpm": 109,
+     "score": 65.9,
+     "why": [
+      "tempo 109",
+      "major",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-87c127",
+   "title": "Pinterest video #1086986060090133584",
+   "source": "https://www.pinterest.com/pin/1086986060090133584/",
+   "duration_s": 42.75,
+   "has_speech": true,
+   "speech_pct": 98.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -14.2,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.3,
+   "cuts_on_sound": "17/18",
+   "sfx_ids": [
+    "ref-87c127-01",
+    "ref-87c127-02"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-87c127.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "crimson-grayscale-object-type",
+   "niche_ids": [
+    "ai-and-automation",
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-87d980",
+   "title": "Motion Graphics - TritApp Commercial - Isometric Animation",
+   "source": "https://www.youtube.com/watch?v=HCcHuWu-8Os",
+   "duration_s": 60.01,
+   "has_speech": true,
+   "speech_pct": 91.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "low",
+   "bpm": 120,
+   "bpm_raw": 240,
+   "bpm_confidence": 0.69,
+   "key": "A major",
+   "mode": "major",
+   "key_confidence": 0.79,
+   "centroid_hz": 1540,
+   "low_ratio": 0.691,
+   "high_ratio": 0.009,
+   "flatness": 0.0205,
+   "dynamics_db": 34.7,
+   "lufs": -19.0,
+   "energy": 6,
+   "mood": "uplifting",
+   "tags": [
+    "upbeat",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "driving",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.62,
+   "cuts_on_sound": "1/1",
+   "sfx_ids": [
+    "ref-87d980-01"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-87d980.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "pastel-isometric-room-explainer",
+   "niche_ids": [
+    "healthcare-and-dental",
+    "b2b-saas-and-tech"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "33",
+     "title": "Motivating Mornings",
+     "artist": "Ahjay Stelino",
+     "genre": "Corporate Music",
+     "bpm": 120,
+     "score": 82.8,
+     "why": [
+      "tempo 120",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "169",
+     "title": "Zanarkand Forest",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Ambient",
+     "bpm": 120,
+     "score": 81.5,
+     "why": [
+      "tempo 120",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "553",
+     "title": "Shame",
+     "artist": "Eugenio Mininni",
+     "genre": "Electronica",
+     "bpm": 120,
+     "score": 79.8,
+     "why": [
+      "tempo 120",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-880cab",
+   "title": "AI Agents Are Taking Over - This Platform Puts Them on Your Team - Bloome.im",
+   "source": "https://www.pinterest.com/pin/901986631647043484/",
+   "duration_s": 95.85,
+   "has_speech": true,
+   "speech_pct": 99.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -12.6,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.34,
+   "cuts_on_sound": null,
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-880cab.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "clean-grey-ui-card-explainer",
+   "niche_ids": [
+    "ai-and-automation"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-959e3d",
+   "title": "Fresco Brand Launch Promo | Buff Motion",
+   "source": "https://www.youtube.com/watch?v=EfCkoqafS8k",
+   "duration_s": 43.95,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 91,
+   "bpm_raw": 91,
+   "bpm_confidence": 0.53,
+   "key": "A major",
+   "mode": "major",
+   "key_confidence": 0.86,
+   "centroid_hz": 2474,
+   "low_ratio": 0.612,
+   "high_ratio": 0.021,
+   "flatness": 0.0546,
+   "dynamics_db": 31.6,
+   "lufs": -16.1,
+   "energy": 7,
+   "mood": "calm",
+   "tags": [
+    "mid-tempo",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "dynamic",
+    "build-up and drop"
+   ],
+   "drop_s": 26.36,
+   "has_build": true,
+   "onset_density_per_s": 3.39,
+   "cuts_on_sound": "7/9",
+   "sfx_ids": [
+    "ref-959e3d-01",
+    "ref-959e3d-02",
+    "ref-959e3d-03",
+    "ref-959e3d-04",
+    "ref-959e3d-05",
+    "ref-959e3d-06",
+    "ref-959e3d-07",
+    "ref-959e3d-08",
+    "ref-959e3d-09",
+    "ref-959e3d-10",
+    "ref-959e3d-11",
+    "ref-959e3d-12",
+    "ref-959e3d-13",
+    "ref-959e3d-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-959e3d.mp3",
+    "bed_estimate": "music/refs/files/ref-959e3d-bed.mp3"
+   },
+   "style_id": "geometric-shape-brand-launch",
+   "niche_ids": [
+    "food-and-beverage",
+    "consumer-tech-products"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "739",
+     "title": "Hip Hop 03",
+     "artist": "Lily J",
+     "genre": "Hip Hop",
+     "bpm": 92,
+     "score": 90.5,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "1117",
+     "title": "Proud of You",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 92,
+     "score": 80.2,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "112",
+     "title": "Hip Latin Jazz Groove",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Electronica",
+     "bpm": 92,
+     "score": 78.0,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-9819b1",
+   "title": "Animated Explainer Videos for E-commerce",
+   "source": "https://www.youtube.com/shorts/eXWbJaz0gow",
+   "duration_s": 10.03,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 100,
+   "bpm_raw": 200,
+   "bpm_confidence": 0.63,
+   "key": "G# minor",
+   "mode": "minor",
+   "key_confidence": 0.64,
+   "centroid_hz": 2977,
+   "low_ratio": 0.05,
+   "high_ratio": 0.162,
+   "flatness": 0.3499,
+   "dynamics_db": 123.6,
+   "lufs": -17.4,
+   "energy": 3,
+   "mood": "moody",
+   "tags": [
+    "mid-tempo",
+    "minor",
+    "light low end",
+    "beat-driven",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 0.9,
+   "cuts_on_sound": null,
+   "sfx_ids": [
+    "ref-9819b1-01",
+    "ref-9819b1-02"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-9819b1.mp3",
+    "bed_estimate": "music/refs/files/ref-9819b1-bed.mp3"
+   },
+   "style_id": "flat-icon-explainer-short",
+   "niche_ids": [
+    "e-commerce-and-retail"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "695",
+     "title": "Pop 05",
+     "artist": "Grigoriy Nuzhny",
+     "genre": "Lounge",
+     "bpm": 200,
+     "score": 70.0,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "787",
+     "title": "Love",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 200,
+     "score": 63.8,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "318",
+     "title": "Thunder",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 200,
+     "score": 63.6,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-9e8f64",
+   "title": "motion graphics for ‘Re:bake’",
+   "source": "https://www.youtube.com/watch?v=tZ6YLxvXbJM",
+   "duration_s": 34.01,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 136,
+   "bpm_raw": 136,
+   "bpm_confidence": 0.87,
+   "key": "C# minor",
+   "mode": "minor",
+   "key_confidence": 0.85,
+   "centroid_hz": 856,
+   "low_ratio": 0.13,
+   "high_ratio": 0.0,
+   "flatness": 0.0005,
+   "dynamics_db": 14.4,
+   "lufs": -10.1,
+   "energy": 8,
+   "mood": "tense",
+   "tags": [
+    "fast",
+    "minor",
+    "warm",
+    "beat-driven",
+    "driving",
+    "build-up and drop"
+   ],
+   "drop_s": 11.91,
+   "has_build": true,
+   "onset_density_per_s": 3.53,
+   "cuts_on_sound": "7/7",
+   "sfx_ids": [
+    "ref-9e8f64-01",
+    "ref-9e8f64-02",
+    "ref-9e8f64-03",
+    "ref-9e8f64-04",
+    "ref-9e8f64-05",
+    "ref-9e8f64-06",
+    "ref-9e8f64-07",
+    "ref-9e8f64-08"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-9e8f64.mp3",
+    "bed_estimate": "music/refs/files/ref-9e8f64-bed.mp3"
+   },
+   "style_id": "flat-object-morph-journey",
+   "niche_ids": [
+    "food-and-beverage"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "854",
+     "title": "Old Letter",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 133,
+     "score": 72.9,
+     "why": [
+      "tempo 133",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "640",
+     "title": "Smooth Jazz",
+     "artist": "Francisco Alvear",
+     "genre": "Downtempo",
+     "bpm": 133,
+     "score": 72.1,
+     "why": [
+      "tempo 133",
+      "minor",
+      "similar brightness",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "442",
+     "title": "Nature Yoga",
+     "artist": "Arulo",
+     "genre": "Ambient",
+     "bpm": 133,
+     "score": 71.6,
+     "why": [
+      "tempo 133",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-a231b7",
+   "title": "Kinetic Typography",
+   "source": "https://www.youtube.com/shorts/e-I9SrlqkzE",
+   "duration_s": 8.01,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 157,
+   "bpm_raw": 157,
+   "bpm_confidence": 0.28,
+   "key": "F major",
+   "mode": "major",
+   "key_confidence": 0.62,
+   "centroid_hz": 2160,
+   "low_ratio": 0.002,
+   "high_ratio": 0.002,
+   "flatness": 0.0089,
+   "dynamics_db": 14.9,
+   "lufs": -17.5,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "fast",
+    "major",
+    "light low end",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 2.87,
+   "cuts_on_sound": "1/4",
+   "sfx_ids": [
+    "ref-a231b7-01",
+    "ref-a231b7-02",
+    "ref-a231b7-03",
+    "ref-a231b7-04",
+    "ref-a231b7-05"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-a231b7.mp3",
+    "bed_estimate": "music/refs/files/ref-a231b7-bed.mp3"
+   },
+   "style_id": "neon-text-ring-loop",
+   "niche_ids": [
+    "events-and-nightlife"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1048",
+     "title": "Turn This Up a Little Louder!",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 80,
+     "score": 68.7,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "1068",
+     "title": "K.O.",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 80,
+     "score": 67.3,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "479",
+     "title": "The Boss",
+     "artist": "Diego Nava",
+     "genre": "Chillout",
+     "bpm": 80,
+     "score": 66.8,
+     "why": [
+      "tempo 80",
+      "major",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-aace08",
+   "title": "2D Animation Explainer Video for Tech SaaS Company - Dental Clinic Management / Motion Graphics",
+   "source": "https://www.youtube.com/watch?v=hxMM_NH6Mwo",
+   "duration_s": 55.09,
+   "has_speech": true,
+   "speech_pct": 93.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": 178,
+   "bpm_raw": 178,
+   "bpm_confidence": 0.2,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -11.8,
+   "energy": 6,
+   "mood": "neutral",
+   "tags": [
+    "fast",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.36,
+   "cuts_on_sound": "0/2",
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-aace08.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "pastel-saas-explainer",
+   "niche_ids": [
+    "b2b-saas-and-tech",
+    "healthcare-and-dental"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "79",
+     "title": "The Journey",
+     "artist": "Ahjay Stelino",
+     "genre": "Film Score",
+     "bpm": 92,
+     "score": 23.2,
+     "why": [
+      "tempo 92"
+     ]
+    },
+    {
+     "id": "97",
+     "title": "Dim The Lights",
+     "artist": "Ahjay Stelino",
+     "genre": "Corporate Music",
+     "bpm": 92,
+     "score": 23.2,
+     "why": [
+      "tempo 92"
+     ]
+    },
+    {
+     "id": "112",
+     "title": "Hip Latin Jazz Groove",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Electronica",
+     "bpm": 92,
+     "score": 23.2,
+     "why": [
+      "tempo 92"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-aae0be",
+   "title": "Minimal Circle Motion Graphics Text Animation in After Effects | Tasneem Khan | Nomad Vikas",
+   "source": "https://www.youtube.com/shorts/DRkk4mNGRkI",
+   "duration_s": 6.03,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 120,
+   "bpm_raw": 240,
+   "bpm_confidence": 0.73,
+   "key": "E minor",
+   "mode": "minor",
+   "key_confidence": 0.69,
+   "centroid_hz": 2479,
+   "low_ratio": 0.325,
+   "high_ratio": 0.091,
+   "flatness": 0.0293,
+   "dynamics_db": 10.3,
+   "lufs": -37.0,
+   "energy": 4,
+   "mood": "tense",
+   "tags": [
+    "upbeat",
+    "minor",
+    "beat-driven"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 1.66,
+   "cuts_on_sound": null,
+   "sfx_ids": [
+    "ref-aae0be-01",
+    "ref-aae0be-02",
+    "ref-aae0be-03"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-aae0be.mp3",
+    "bed_estimate": "music/refs/files/ref-aae0be-bed.mp3"
+   },
+   "style_id": "minimal-scatter-title-reveal",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "860",
+     "title": "Year 2001",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 120,
+     "score": 89.4,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "911",
+     "title": "Let's All Dance This Christmas",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 120,
+     "score": 88.9,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "167",
+     "title": "Brainiac",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Electronica",
+     "bpm": 120,
+     "score": 88.5,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-b217da",
+   "title": "The official rebrand introduction video for Burger King",
+   "source": "https://www.youtube.com/watch?v=xwH4oVnuIAs",
+   "duration_s": 83.89,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 63,
+   "bpm_raw": 63,
+   "bpm_confidence": 0.57,
+   "key": "A minor",
+   "mode": "minor",
+   "key_confidence": 0.8,
+   "centroid_hz": 2339,
+   "low_ratio": 0.795,
+   "high_ratio": 0.015,
+   "flatness": 0.0529,
+   "dynamics_db": 29.9,
+   "lufs": -11.7,
+   "energy": 8,
+   "mood": "moody",
+   "tags": [
+    "slow",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "dynamic",
+    "build-up and drop"
+   ],
+   "drop_s": 60.73,
+   "has_build": true,
+   "onset_density_per_s": 3.98,
+   "cuts_on_sound": "40/48",
+   "sfx_ids": [
+    "ref-b217da-01",
+    "ref-b217da-02",
+    "ref-b217da-03",
+    "ref-b217da-04",
+    "ref-b217da-05",
+    "ref-b217da-06",
+    "ref-b217da-07",
+    "ref-b217da-08",
+    "ref-b217da-09",
+    "ref-b217da-10",
+    "ref-b217da-11",
+    "ref-b217da-12",
+    "ref-b217da-13",
+    "ref-b217da-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-b217da.mp3",
+    "bed_estimate": "music/refs/files/ref-b217da-bed.mp3"
+   },
+   "style_id": "heavy-type-food-brand-identity-film",
+   "niche_ids": [
+    "food-and-beverage"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "836",
+     "title": "Let's Move",
+     "artist": "Michael Ramir C.",
+     "genre": "EDM",
+     "bpm": 120,
+     "score": 80.9,
+     "why": [
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "235",
+     "title": "Try Me",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 133,
+     "score": 74.0,
+     "why": [
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "913",
+     "title": "Our Ups and Downs",
+     "artist": "Michael Ramir C.",
+     "genre": "EDM",
+     "bpm": 120,
+     "score": 72.9,
+     "why": [
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-b4dd92",
+   "title": "Power Grid 3D isometric motion graphic",
+   "source": "https://www.youtube.com/watch?v=wIF3WEOP7nk",
+   "duration_s": 18.09,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": NaN,
+   "centroid_hz": 0,
+   "low_ratio": 0.0,
+   "high_ratio": 0.0,
+   "flatness": 1.0,
+   "dynamics_db": 0.0,
+   "lufs": -70.0,
+   "energy": 3,
+   "mood": "calm",
+   "tags": [
+    "major",
+    "light low end",
+    "warm",
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 0.0,
+   "cuts_on_sound": null,
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-b4dd92.mp3",
+    "bed_estimate": "music/refs/files/ref-b4dd92-bed.mp3"
+   },
+   "style_id": "neon-isometric-scene-loop",
+   "niche_ids": [
+    "b2b-saas-and-tech"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-b52a77",
+   "title": "2025 Motion graphics showreel",
+   "source": "https://www.youtube.com/watch?v=N8Shh0mo8vw",
+   "duration_s": 46.53,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 91,
+   "bpm_raw": 91,
+   "bpm_confidence": 0.52,
+   "key": "A minor",
+   "mode": "minor",
+   "key_confidence": 0.64,
+   "centroid_hz": 2993,
+   "low_ratio": 0.806,
+   "high_ratio": 0.025,
+   "flatness": 0.0518,
+   "dynamics_db": 13.4,
+   "lufs": -7.7,
+   "energy": 8,
+   "mood": "moody",
+   "tags": [
+    "mid-tempo",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "build-up and drop"
+   ],
+   "drop_s": 28.81,
+   "has_build": true,
+   "onset_density_per_s": 2.43,
+   "cuts_on_sound": "15/24",
+   "sfx_ids": [
+    "ref-b52a77-01",
+    "ref-b52a77-02",
+    "ref-b52a77-03",
+    "ref-b52a77-04",
+    "ref-b52a77-05",
+    "ref-b52a77-06",
+    "ref-b52a77-07",
+    "ref-b52a77-08",
+    "ref-b52a77-09",
+    "ref-b52a77-10",
+    "ref-b52a77-11",
+    "ref-b52a77-12",
+    "ref-b52a77-13",
+    "ref-b52a77-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-b52a77.mp3",
+    "bed_estimate": "music/refs/files/ref-b52a77-bed.mp3"
+   },
+   "style_id": "showreel-montage",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "369",
+     "title": "Need for speed",
+     "artist": "Arulo",
+     "genre": "Trap",
+     "bpm": 92,
+     "score": 84.1,
+     "why": [
+      "tempo 92",
+      "minor",
+      "similar brightness",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "262",
+     "title": "Praise the Lord",
+     "artist": "Arulo",
+     "genre": "Trap",
+     "bpm": 92,
+     "score": 82.6,
+     "why": [
+      "tempo 92",
+      "minor",
+      "similar brightness",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "161",
+     "title": "Minimal Techno 02",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Rhythmic Underscore",
+     "bpm": 86,
+     "score": 79.4,
+     "why": [
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-b8ad65",
+   "title": "Pinterest video #791437334567656517",
+   "source": "https://www.pinterest.com/pin/791437334567656517/",
+   "duration_s": 50.03,
+   "has_speech": true,
+   "speech_pct": 88.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "low",
+   "bpm": 120,
+   "bpm_raw": 240,
+   "bpm_confidence": 0.83,
+   "key": "A minor",
+   "mode": "minor",
+   "key_confidence": 0.5,
+   "centroid_hz": 2031,
+   "low_ratio": 0.579,
+   "high_ratio": 0.023,
+   "flatness": 0.0131,
+   "dynamics_db": 46.8,
+   "lufs": -14.5,
+   "energy": 6,
+   "mood": "tense",
+   "tags": [
+    "upbeat",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "driving",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.62,
+   "cuts_on_sound": "12/20",
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-b8ad65.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "crimson-gradient-brand-growth-promo",
+   "niche_ids": [
+    "marketing-and-branding"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1152",
+     "title": "One Night Gamble",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 240,
+     "score": 83.9,
+     "why": [
+      "tempo 240",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "623",
+     "title": "Deep Urban",
+     "artist": "Eugenio Mininni",
+     "genre": "House",
+     "bpm": 240,
+     "score": 83.2,
+     "why": [
+      "tempo 240",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "199",
+     "title": "Loner",
+     "artist": "Arulo",
+     "genre": "House",
+     "bpm": 120,
+     "score": 80.2,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-baeda0",
+   "title": "Outer Space | Collage Animation",
+   "source": "https://www.youtube.com/watch?v=XAm4i1X7L_Y",
+   "duration_s": 21.71,
+   "has_speech": true,
+   "speech_pct": 18.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "low",
+   "bpm": 112,
+   "bpm_raw": 112,
+   "bpm_confidence": 0.64,
+   "key": "D major",
+   "mode": "major",
+   "key_confidence": 0.79,
+   "centroid_hz": 2416,
+   "low_ratio": 0.527,
+   "high_ratio": 0.025,
+   "flatness": 0.0291,
+   "dynamics_db": 25.9,
+   "lufs": -9.4,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "upbeat",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "driving",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 1.98,
+   "cuts_on_sound": "2/7",
+   "sfx_ids": [
+    "ref-baeda0-01",
+    "ref-baeda0-02",
+    "ref-baeda0-03"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-baeda0.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "vintage-paper-collage-animation",
+   "niche_ids": [
+    "art-and-student-projects"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "821",
+     "title": "At the Playhouse",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 109,
+     "score": 70.8,
+     "why": [
+      "tempo 109",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "260",
+     "title": "Molly Hip Hop Beat ",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 109,
+     "score": 70.5,
+     "why": [
+      "tempo 109",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "519",
+     "title": "Motivation Gets in the Way",
+     "artist": "Diego Nava",
+     "genre": "Rock",
+     "bpm": 109,
+     "score": 70.3,
+     "why": [
+      "tempo 109",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-c33ffd",
+   "title": "Hozier – Eat Your Young | Kinetic Typography Animation (Motion Design)",
+   "source": "https://www.youtube.com/watch?v=bVXATN0Qh-I",
+   "duration_s": 72.25,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 178,
+   "bpm_raw": 178,
+   "bpm_confidence": 0.43,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": 0.82,
+   "centroid_hz": 2042,
+   "low_ratio": 0.428,
+   "high_ratio": 0.014,
+   "flatness": 0.0295,
+   "dynamics_db": 11.6,
+   "lufs": -10.6,
+   "energy": 8,
+   "mood": "uplifting",
+   "tags": [
+    "fast",
+    "major",
+    "beat-driven"
+   ],
+   "drop_s": 4.0,
+   "has_build": false,
+   "onset_density_per_s": 2.86,
+   "cuts_on_sound": "15/27",
+   "sfx_ids": [
+    "ref-c33ffd-01",
+    "ref-c33ffd-02",
+    "ref-c33ffd-03",
+    "ref-c33ffd-04",
+    "ref-c33ffd-05",
+    "ref-c33ffd-06",
+    "ref-c33ffd-07",
+    "ref-c33ffd-08",
+    "ref-c33ffd-09",
+    "ref-c33ffd-10",
+    "ref-c33ffd-11",
+    "ref-c33ffd-12",
+    "ref-c33ffd-13",
+    "ref-c33ffd-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-c33ffd.mp3",
+    "bed_estimate": "music/refs/files/ref-c33ffd-bed.mp3"
+   },
+   "style_id": "poster-lyric-illustrated-type",
+   "niche_ids": [
+    "music-and-lyric-videos"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1124",
+     "title": "You and Me",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 92,
+     "score": 81.6,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "60",
+     "title": "Rock Chic",
+     "artist": "Ahjay Stelino",
+     "genre": "Rock",
+     "bpm": 86,
+     "score": 81.0,
+     "why": [
+      "tempo 86",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1137",
+     "title": "Don't Fall Again",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 86,
+     "score": 80.1,
+     "why": [
+      "tempo 86",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-cac9b0",
+   "title": "Success is made by action...",
+   "source": "https://www.pinterest.com/pin/685462005826411843/",
+   "duration_s": 11.03,
+   "has_speech": true,
+   "speech_pct": 100.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -32.7,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 4.26,
+   "cuts_on_sound": "1/2",
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-cac9b0.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "neon-purple-glow-motivation-reel",
+   "niche_ids": [
+    "motivation-and-mindset"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-cd11cb",
+   "title": "Rhythmic Fast Kinetic Typography- Don't Blink",
+   "source": "https://www.youtube.com/watch?v=9ngNySFSWWU",
+   "duration_s": 43.21,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 117,
+   "bpm_raw": 117,
+   "bpm_confidence": 0.74,
+   "key": "D minor",
+   "mode": "minor",
+   "key_confidence": 0.46,
+   "centroid_hz": 2445,
+   "low_ratio": 0.86,
+   "high_ratio": 0.02,
+   "flatness": 0.182,
+   "dynamics_db": 139.8,
+   "lufs": -8.9,
+   "energy": 8,
+   "mood": "moody",
+   "tags": [
+    "upbeat",
+    "minor",
+    "bass-heavy",
+    "beat-driven",
+    "driving",
+    "dynamic",
+    "build-up and drop"
+   ],
+   "drop_s": 8.8,
+   "has_build": true,
+   "onset_density_per_s": 3.7,
+   "cuts_on_sound": "13/15",
+   "sfx_ids": [
+    "ref-cd11cb-01",
+    "ref-cd11cb-02",
+    "ref-cd11cb-03",
+    "ref-cd11cb-04",
+    "ref-cd11cb-05",
+    "ref-cd11cb-06",
+    "ref-cd11cb-07",
+    "ref-cd11cb-08",
+    "ref-cd11cb-09",
+    "ref-cd11cb-10",
+    "ref-cd11cb-11",
+    "ref-cd11cb-12",
+    "ref-cd11cb-13",
+    "ref-cd11cb-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-cd11cb.mp3",
+    "bed_estimate": "music/refs/files/ref-cd11cb-bed.mp3"
+   },
+   "style_id": "mono-beat-flip-kinetic-type",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "836",
+     "title": "Let's Move",
+     "artist": "Michael Ramir C.",
+     "genre": "EDM",
+     "bpm": 120,
+     "score": 80.0,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "207",
+     "title": "Winter Breeze",
+     "artist": "Arulo",
+     "genre": "House",
+     "bpm": 120,
+     "score": 78.2,
+     "why": [
+      "tempo 120",
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "1062",
+     "title": "Friday Routine",
+     "artist": "Michael Ramir C.",
+     "genre": "EDM",
+     "bpm": 240,
+     "score": 76.4,
+     "why": [
+      "tempo 240",
+      "minor",
+      "similar brightness",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-dd6bb5",
+   "title": "Pinterest video #901142206697679418",
+   "source": "https://www.pinterest.com/pin/901142206697679418/",
+   "duration_s": 63.09,
+   "has_speech": true,
+   "speech_pct": 85.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "low",
+   "bpm": 157,
+   "bpm_raw": 157,
+   "bpm_confidence": 0.8,
+   "key": "A minor",
+   "mode": "minor",
+   "key_confidence": 0.46,
+   "centroid_hz": 2409,
+   "low_ratio": 0.724,
+   "high_ratio": 0.015,
+   "flatness": 0.0229,
+   "dynamics_db": 11.3,
+   "lufs": -14.3,
+   "energy": 9,
+   "mood": "tense",
+   "tags": [
+    "fast",
+    "minor",
+    "bass-heavy",
+    "beat-driven"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.2,
+   "cuts_on_sound": "1/4",
+   "sfx_ids": [
+    "ref-dd6bb5-01",
+    "ref-dd6bb5-02"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-dd6bb5.mp3",
+    "bed_estimate": null
+   },
+   "style_id": null,
+   "niche_ids": [],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "283",
+     "title": "Trapanomics",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 84.4,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "281",
+     "title": "Complicated",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 79.7,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "460",
+     "title": "Arab Nights",
+     "artist": "Arulo",
+     "genre": "Trap",
+     "bpm": 80,
+     "score": 78.6,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-e69312",
+   "title": "[motion graphics] hi, aflow. - identity film",
+   "source": "https://www.youtube.com/watch?v=xBZzVNi_4Xw",
+   "duration_s": 46.49,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 178,
+   "bpm_raw": 178,
+   "bpm_confidence": 0.86,
+   "key": "C major",
+   "mode": "major",
+   "key_confidence": 0.87,
+   "centroid_hz": 743,
+   "low_ratio": 0.123,
+   "high_ratio": 0.0,
+   "flatness": 0.0014,
+   "dynamics_db": 28.1,
+   "lufs": -27.2,
+   "energy": 6,
+   "mood": "uplifting",
+   "tags": [
+    "fast",
+    "major",
+    "warm",
+    "beat-driven",
+    "dynamic",
+    "build-up and drop"
+   ],
+   "drop_s": 27.16,
+   "has_build": true,
+   "onset_density_per_s": 2.99,
+   "cuts_on_sound": "7/10",
+   "sfx_ids": [
+    "ref-e69312-01",
+    "ref-e69312-02",
+    "ref-e69312-03",
+    "ref-e69312-04",
+    "ref-e69312-05",
+    "ref-e69312-06",
+    "ref-e69312-07",
+    "ref-e69312-08",
+    "ref-e69312-09",
+    "ref-e69312-10"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-e69312.mp3",
+    "bed_estimate": "music/refs/files/ref-e69312-bed.mp3"
+   },
+   "style_id": "glass-orb-3d-brand-film",
+   "niche_ids": [
+    "b2b-saas-and-tech"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1030",
+     "title": "I Believe in Us",
+     "artist": "Michael Ramir C.",
+     "genre": "Pop",
+     "bpm": 86,
+     "score": 62.6,
+     "why": [
+      "tempo 86",
+      "major",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "586",
+     "title": "Charlotte",
+     "artist": "Eugenio Mininni",
+     "genre": "Ambient",
+     "bpm": 100,
+     "score": 60.7,
+     "why": [
+      "major",
+      "similar brightness",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "993",
+     "title": "Finding Myself",
+     "artist": "Michael Ramir C.",
+     "genre": "Ambient",
+     "bpm": 92,
+     "score": 59.0,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar bass weight",
+      "build and drop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-ecf61e",
+   "title": "Motion Graphics & Visual Storytelling",
+   "source": "https://www.pinterest.com/pin/881157483365643996/",
+   "duration_s": 14.51,
+   "has_speech": true,
+   "speech_pct": 97.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": null,
+   "bpm_raw": null,
+   "bpm_confidence": 0,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -17.5,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "ambient / free-time"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.38,
+   "cuts_on_sound": "2/5",
+   "sfx_ids": [
+    "ref-ecf61e-01"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-ecf61e.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "photo-cutout-serif-quote-story",
+   "niche_ids": [
+    "motivation-and-mindset"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": []
+  },
+  {
+   "id": "ref-efeab3",
+   "title": "kinetic Typography In Motion #typographyanimation #motiongraphics",
+   "source": "https://www.youtube.com/shorts/ljmyrbQ8hrI",
+   "duration_s": 12.39,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 99,
+   "bpm_raw": 99,
+   "bpm_confidence": 0.52,
+   "key": "A minor",
+   "mode": "minor",
+   "key_confidence": 0.56,
+   "centroid_hz": 3366,
+   "low_ratio": 0.633,
+   "high_ratio": 0.077,
+   "flatness": 0.083,
+   "dynamics_db": 19.2,
+   "lufs": -13.3,
+   "energy": 7,
+   "mood": "moody",
+   "tags": [
+    "mid-tempo",
+    "minor",
+    "bass-heavy",
+    "bright",
+    "beat-driven",
+    "driving",
+    "dynamic"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.87,
+   "cuts_on_sound": "9/10",
+   "sfx_ids": [
+    "ref-efeab3-01",
+    "ref-efeab3-02",
+    "ref-efeab3-03",
+    "ref-efeab3-04",
+    "ref-efeab3-05",
+    "ref-efeab3-06"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-efeab3.mp3",
+    "bed_estimate": "music/refs/files/ref-efeab3-bed.mp3"
+   },
+   "style_id": "mono-beat-flip-kinetic-type",
+   "niche_ids": [
+    "marketing-and-branding"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "1141",
+     "title": "Funky Triplets",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 200,
+     "score": 76.8,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "787",
+     "title": "Love",
+     "artist": "Michael Ramir C.",
+     "genre": "Funk",
+     "bpm": 200,
+     "score": 75.9,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "318",
+     "title": "Thunder",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 200,
+     "score": 71.3,
+     "why": [
+      "tempo 200",
+      "minor",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-f63552",
+   "title": "Editing is Storytelling!!!!",
+   "source": "https://pin.it/3UXwMfmx8",
+   "duration_s": 11.93,
+   "has_speech": true,
+   "speech_pct": 85.0,
+   "separation": "speech-gaps-only",
+   "music_confidence": "none",
+   "bpm": 92,
+   "bpm_raw": 185,
+   "bpm_confidence": 0.3,
+   "key": null,
+   "mode": null,
+   "key_confidence": null,
+   "centroid_hz": null,
+   "low_ratio": null,
+   "high_ratio": null,
+   "flatness": null,
+   "dynamics_db": null,
+   "lufs": -22.5,
+   "energy": 5,
+   "mood": "neutral",
+   "tags": [
+    "mid-tempo",
+    "beat-driven"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 3.61,
+   "cuts_on_sound": "3/3",
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-f63552.mp3",
+    "bed_estimate": null
+   },
+   "style_id": "surreal-cutout-blur-kinetic-type",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "79",
+     "title": "The Journey",
+     "artist": "Ahjay Stelino",
+     "genre": "Film Score",
+     "bpm": 92,
+     "score": 32.0,
+     "why": [
+      "tempo 92"
+     ]
+    },
+    {
+     "id": "97",
+     "title": "Dim The Lights",
+     "artist": "Ahjay Stelino",
+     "genre": "Corporate Music",
+     "bpm": 92,
+     "score": 32.0,
+     "why": [
+      "tempo 92"
+     ]
+    },
+    {
+     "id": "112",
+     "title": "Hip Latin Jazz Groove",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Electronica",
+     "bpm": 92,
+     "score": 32.0,
+     "why": [
+      "tempo 92"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-fda265",
+   "title": "SHOWREEL GRAPHIC DESIGN - STUDIOCONTRECOURANT",
+   "source": "https://www.youtube.com/watch?v=W6ZDTqE6jWU",
+   "duration_s": 57.03,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 92,
+   "bpm_raw": 185,
+   "bpm_confidence": 0.61,
+   "key": "F major",
+   "mode": "major",
+   "key_confidence": 0.68,
+   "centroid_hz": 2176,
+   "low_ratio": 0.87,
+   "high_ratio": 0.014,
+   "flatness": 0.0275,
+   "dynamics_db": 26.5,
+   "lufs": -14.9,
+   "energy": 8,
+   "mood": "calm",
+   "tags": [
+    "mid-tempo",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "dynamic"
+   ],
+   "drop_s": 7.35,
+   "has_build": false,
+   "onset_density_per_s": 4.24,
+   "cuts_on_sound": "16/23",
+   "sfx_ids": [
+    "ref-fda265-01",
+    "ref-fda265-02",
+    "ref-fda265-03",
+    "ref-fda265-04",
+    "ref-fda265-05",
+    "ref-fda265-06",
+    "ref-fda265-07",
+    "ref-fda265-08",
+    "ref-fda265-09",
+    "ref-fda265-10",
+    "ref-fda265-11",
+    "ref-fda265-12",
+    "ref-fda265-13",
+    "ref-fda265-14"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-fda265.mp3",
+    "bed_estimate": "music/refs/files/ref-fda265-bed.mp3"
+   },
+   "style_id": "showreel-montage",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "137",
+     "title": "Goa Trance Mantra",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Trance",
+     "bpm": 92,
+     "score": 83.2,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "1117",
+     "title": "Proud of You",
+     "artist": "Michael Ramir C.",
+     "genre": "Rock",
+     "bpm": 92,
+     "score": 78.5,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness"
+     ]
+    },
+    {
+     "id": "157",
+     "title": "Infected Vibes",
+     "artist": "Alejandro Magaña (A. M.)",
+     "genre": "Trance",
+     "bpm": 92,
+     "score": 77.1,
+     "why": [
+      "tempo 92",
+      "major",
+      "similar brightness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-fe5518",
+   "title": "Apple Christmas Ad | 3D Motion Graphics",
+   "source": "https://www.youtube.com/watch?v=BaWrJajJRjA",
+   "duration_s": 17.23,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 75,
+   "bpm_raw": 75,
+   "bpm_confidence": 0.71,
+   "key": "G major",
+   "mode": "major",
+   "key_confidence": 0.91,
+   "centroid_hz": 2402,
+   "low_ratio": 0.865,
+   "high_ratio": 0.017,
+   "flatness": 0.0256,
+   "dynamics_db": 17.8,
+   "lufs": -13.7,
+   "energy": 6,
+   "mood": "calm",
+   "tags": [
+    "slow",
+    "major",
+    "bass-heavy",
+    "beat-driven",
+    "build-up and drop"
+   ],
+   "drop_s": 6.85,
+   "has_build": true,
+   "onset_density_per_s": 1.91,
+   "cuts_on_sound": "1/3",
+   "sfx_ids": [
+    "ref-fe5518-01",
+    "ref-fe5518-02",
+    "ref-fe5518-03",
+    "ref-fe5518-04"
+   ],
+   "files": {
+    "mix": "music/refs/files/ref-fe5518.mp3",
+    "bed_estimate": "music/refs/files/ref-fe5518-bed.mp3"
+   },
+   "style_id": "apple-style-3d-product-showcase",
+   "niche_ids": [
+    "consumer-tech-products"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "224",
+     "title": "RnB",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 150,
+     "score": 84.2,
+     "why": [
+      "tempo 150",
+      "major",
+      "similar brightness",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "305",
+     "title": "Trap",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 150,
+     "score": 83.8,
+     "why": [
+      "tempo 150",
+      "major",
+      "similar bass weight",
+      "build and drop"
+     ]
+    },
+    {
+     "id": "357",
+     "title": "Head Bang",
+     "artist": "Arulo",
+     "genre": "Trap",
+     "bpm": 150,
+     "score": 80.2,
+     "why": [
+      "tempo 150",
+      "major",
+      "similar bass weight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ref-ff0bac",
+   "title": "Pinterest video #686728643236095301",
+   "source": "https://pin.it/6AWrXnhDl",
+   "duration_s": 25.03,
+   "has_speech": false,
+   "speech_pct": 0.0,
+   "separation": "none",
+   "music_confidence": "high",
+   "bpm": 80,
+   "bpm_raw": 80,
+   "bpm_confidence": 0.77,
+   "key": "F# minor",
+   "mode": "minor",
+   "key_confidence": 0.57,
+   "centroid_hz": 5401,
+   "low_ratio": 0.867,
+   "high_ratio": 0.101,
+   "flatness": 0.0653,
+   "dynamics_db": 0.2,
+   "lufs": -70.0,
+   "energy": 2,
+   "mood": "moody",
+   "tags": [
+    "slow",
+    "minor",
+    "bass-heavy",
+    "bright",
+    "beat-driven"
+   ],
+   "drop_s": null,
+   "has_build": false,
+   "onset_density_per_s": 0.0,
+   "cuts_on_sound": null,
+   "sfx_ids": [],
+   "files": {
+    "mix": "music/refs/files/ref-ff0bac.mp3",
+    "bed_estimate": "music/refs/files/ref-ff0bac-bed.mp3"
+   },
+   "style_id": "grunge-paper-kinetic-type",
+   "niche_ids": [
+    "motion-design-templates"
+   ],
+   "license": "reference-only",
+   "license_note": "Taken from a third-party video: treat as copyrighted reference material. Do not publish or redistribute; use the licensed matches listed in 'similar_licensed' for real videos.",
+   "similar_licensed": [
+    {
+     "id": "184",
+     "title": "Vastness",
+     "artist": "Andrew Ev",
+     "genre": "Ambient",
+     "bpm": 80,
+     "score": 65.8,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "281",
+     "title": "Complicated",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 61.5,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar bass weight"
+     ]
+    },
+    {
+     "id": "283",
+     "title": "Trapanomics",
+     "artist": "Arulo",
+     "genre": "Hip Hop",
+     "bpm": 80,
+     "score": 60.2,
+     "why": [
+      "tempo 80",
+      "minor",
+      "similar bass weight"
+     ]
+    }
+   ]
+  }
+ ]
+}

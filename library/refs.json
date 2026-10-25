@@ -745,5 +745,29 @@
     "duration_s": 50.03,
     "summary": "Fifty-second agency promo: problems (unclear message, inconsistent visuals) to brand identity, results stats, a client logo wall, and 'make your brand move' in 2026",
     "added": "2026-10-24"
+  },
+  "ref-75a7fb": {
+    "source": "https://www.instagram.com/reel/Dd2E7NWp198/",
+    "title": "Video by hauskorai",
+    "style_id": "guideline-silhouette-designer-intro",
+    "niche_ids": [
+      "creative-freelancers-and-personal-branding"
+    ],
+    "topics": [
+      "personal brand intro",
+      "creative producer",
+      "portfolio opener",
+      "role carousel",
+      "silhouette",
+      "match cut"
+    ],
+    "content_kind": "showcase",
+    "niche_source": "on-screen-text",
+    "niche_confidence": "high",
+    "has_speech": false,
+    "language": null,
+    "duration_s": 11.1,
+    "summary": "Eleven-second designer self-intro: Hello, I'm [name], your Creative Producer/Director/Designer/Editor/Partner, with a silhouette, a letter-to-eye match cut and a bold-word role carousel",
+    "added": "2026-10-25"
   }
 }

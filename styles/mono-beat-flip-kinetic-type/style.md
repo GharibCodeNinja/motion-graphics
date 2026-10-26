@@ -61,7 +61,7 @@ A bold geometric sans plus a neutral grotesque; a beat-matched track with clear 
 8. A giant outline copy of a word stacked behind it adds depth without any new graphics.
 
 ## HyperFrames implementation notes
-To be filled in during Phase 3. Mostly achievable with CSS and GSAP; blur whips need filter or canvas.
+Components: `hook_stack` (slam words), `flip_phrase` (hard flips with UI fragments), `question_word` (one word that flips light to dark). See projects/veyrox-kit/storyboard.json.
 
 ## Conflicts and uncertainty
 Reference D read from the overview and all three sheets (12.4 s Short at 720x1280, fully covered). Reference C read from the overview and both sheets (9.6 s Short at 360x640, fully covered). Reference A read from three sheets (13.9 s, fully covered); reference B from the overview and three of its eight sheets (0 to 6.4, 16.3 to 21.5, 31.7 to 36.1 s), so the 6.8 to 16 s, 21.8 to 31.5 s and 36 to 43 s stretches come from the overview only. Reference B is a self-referential demo (a video about typography), so its text content says little about niche. Beat alignment is assumed from the tempo estimate, not verified.

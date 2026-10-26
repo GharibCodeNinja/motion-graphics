@@ -91,6 +91,9 @@ def build() -> None:
     out = list(have.values()) + got
     out.sort(key=lambda r: int(r["id"]))
     CATALOG.write_text(json.dumps({"license": LICENSE, "tracks": out}, indent=1))
+    import datetime
+    (MUSIC / "build_meta.json").write_text(json.dumps({"date": datetime.date.today().isoformat(), "listed": len(items), "analysed": len(out), "missing": len(items) - len(out),
+                                                         "missing_ids": sorted(set(items) - {r["id"] for r in out})[:50]}, indent=1))
     print(f"[music] catalog: {len(out)} tracks of {len(items)}, {sum(1 for r in out if r.get('drop_s'))} with a detectable build and drop; {len(items) - len(out)} still missing")
 
 

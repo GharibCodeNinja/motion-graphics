@@ -84,7 +84,7 @@ Snappy and overlapping: type assembling while brush strokes draw and photos swap
 9. Static camera; bursts of motion with short holds; fast cluster of cuts near the end of the main section; a quiet static outro.
 
 ## HyperFrames implementation notes
-To be filled in during Phase 3.
+Component: `paper_beat` (cream paper, brush wipe, brushed Arabic type, red matte, doodles, ink-circle exit). Per-letter moves are replaced by per-word moves for Arabic.
 
 ## Conflicts and uncertainty
 - Analysis done by Claude from 6 motion-weighted frame sheets (100 frames) plus measurements. A Gemini analysis was also run and was not used; where it disagreed (corner marks, "no audio track") the frame sheets decided.

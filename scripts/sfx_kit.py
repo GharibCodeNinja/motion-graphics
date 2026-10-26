@@ -172,9 +172,20 @@ def build() -> None:
             continue
         cat.append({"id": it["id"], "title": it["title"], "foley": bool(re.search(FOLEY, it["title"].lower())), "role": classify(it["title"], it["listed_under"]), "file": f"sfx/files/{it['id']}.mp3", **a})
     cat.sort(key=lambda c: (c["role"], c["id"]))
+    # integrity guard: a scrape that came back much smaller than the catalog we already have is a failed scrape (rate limit, markup change)
+    old = json.loads(CATALOG.read_text())["effects"] if CATALOG.exists() else []
+    have = {c["id"] for c in cat}
+    if old and len(cat) < 0.95 * len(old) and "--force" not in sys.argv:
+        kept = [c for c in old if c["id"] not in have]
+        print(f"[sfx] WARNING: this run produced {len(cat)} effects but the catalog has {len(old)}; keeping the {len(kept)} entries that were not re-fetched "
+              f"(re-run later, or pass --force to replace the catalog)")
+        cat = sorted(cat + kept, key=lambda c: (c["role"], c["id"]))
     CATALOG.write_text(json.dumps({"license": LICENSE, "source": "https://mixkit.co/free-sound-effects/", "effects": cat}, indent=1))
+    import datetime
+    (SFX_DIR / "build_meta.json").write_text(json.dumps({"date": datetime.date.today().isoformat(), "listed": len(items), "analysed": len({c["id"] for c in cat} & set(items)),
+                                                         "missing": len(set(items) - {c["id"] for c in cat}), "missing_ids": sorted(set(items) - {c["id"] for c in cat})[:50]}, indent=1))
     from collections import Counter
-    print(f"[sfx] catalog: {len(cat)} effects", dict(Counter(c["role"] for c in cat)))
+    print(f"[sfx] catalog: {len(cat)} effects", dict(Counter(c["role"] for c in cat)), f"({len(items)} listed on the site)")
 
 
 def match_licensed(entry: dict, top: int = 3) -> list[dict]:
@@ -219,6 +230,10 @@ if __name__ == "__main__":
         sys.exit(0)
     if cmd == "build":
         build()
+    elif cmd == "verify":                              # catalog entries all have a real audio file
+        bad = [c["id"] for c in load() if not (ROOT / c["file"]).exists() or (ROOT / c["file"]).stat().st_size < 1000]
+        print(f"[sfx] {len(load())} entries, {len(bad)} with a missing or empty file {bad[:10]}")
+        sys.exit(1 if bad else 0)
     elif cmd == "reanalyse":  # recompute measurements from files already on disk (no network)
         cat = json.loads(CATALOG.read_text())
         for c in cat["effects"]:

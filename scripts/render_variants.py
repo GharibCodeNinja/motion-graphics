@@ -74,6 +74,8 @@ def main() -> None:
     ap.add_argument("--make-variant")
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--quality", default="standard", choices=["draft", "standard", "high"])
+    ap.add_argument("--skip-qa", action="store_true", help="render even if the frame QA finds errors")
+    ap.add_argument("--platform", default="reels", choices=["reels", "none"], help="interface zones the frame QA keeps text out of (vertical videos)")
     a = ap.parse_args()
     main_dir = PROJECTS / a.slug
     if not main_dir.exists():
@@ -83,6 +85,20 @@ def main() -> None:
         return
     renders = main_dir / "renders"
     renders.mkdir(exist_ok=True)
+    if not a.skip_qa:                                   # gate: errors in the frame QA (text cut off, colliding, cues without picture) stop the render
+        from frame_qa import run as qa_run
+        targets = [main_dir] if not a.variants else [main_dir / "variants" / v.strip() for v in a.variants.split(",") if v.strip()]
+        for tdir in targets:
+            if not (tdir / "index.html").exists():
+                continue
+            issues, _ = qa_run(tdir, a.platform, 25)
+            errs = [i for i in issues if i["severity"] == "error"]
+            warns = [i for i in issues if i["severity"] == "warn"]
+            print(f"[qa] {tdir.name}: {len(errs)} error(s), {len(warns)} warning(s)")
+            for i in errs:
+                print(f"     ERROR {i['kind']}: {i['message']}")
+            if errs:
+                sys.exit(f"[qa] not rendering {tdir.name}: fix the errors above (or pass --skip-qa)")
     if not a.variants:
         res = [render_one(main_dir, renders / f"{a.slug}.mp4", 4, a.quality)]
     else:

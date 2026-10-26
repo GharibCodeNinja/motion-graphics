@@ -67,7 +67,7 @@ Calm: fades and sideways slides about 0.3 to 0.6 s, then holds; one bigger move 
 6. Short: three scenes, one idea each.
 
 ## HyperFrames implementation notes
-To be filled in during Phase 3.
+Component: `silhouette_calm` (stress to calm, the figure is a function of scene time).
 
 ## Conflicts and uncertainty
 - Only 7 s and one reference; the card describes one piece, not a pattern.

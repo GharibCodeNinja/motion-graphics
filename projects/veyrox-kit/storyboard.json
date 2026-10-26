@@ -1,0 +1,255 @@
+{
+ "title": "Veyrox AI",
+ "format": "9:16",
+ "language": "ar",
+ "direction": "rtl",
+ "font": "Alexandria",
+ "grid": {
+  "period": 0.4992,
+  "offset": 0.238,
+  "drop": 6.5
+ },
+ "vars": {
+  "SH": 9
+ },
+ "duration": "round(d(27+SH)+2.5, 2)",
+ "legacy_layout": false,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "hook_stack",
+   "at": "0",
+   "end": "b(3)",
+   "bg": "dark",
+   "concept": "The hook: «كل يوم نفس الشغل؟» in giant cyan words that slam in one by one, each hit heavier.",
+   "params": {
+    "lines": [
+     [
+      "كل",
+      "يوم"
+     ],
+     [
+      "نفس"
+     ],
+     [
+      "الشغل؟"
+     ]
+    ],
+    "times": [
+     "0",
+     "b(0)",
+     "b(1)",
+     "b(2)"
+    ]
+   },
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   }
+  },
+  {
+   "id": "p1",
+   "component": "flip_phrase",
+   "at": "b(3)",
+   "end": "b(4)",
+   "bg": "light",
+   "concept": "Pain 1: messages pile up and get lost.",
+   "params": {
+    "lines": [
+     "رسايل",
+     "بتضيع"
+    ],
+    "fragment": "bubbles",
+    "sound": "message_in",
+    "k": 1
+   },
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   }
+  },
+  {
+   "id": "p2",
+   "component": "flip_phrase",
+   "at": "b(4)",
+   "end": "b(5)",
+   "bg": "dark",
+   "concept": "Pain 2: customers fall out of a list and are forgotten.",
+   "params": {
+    "lines": [
+     "عملاء",
+     "بتتنسي"
+    ],
+    "fragment": "cards",
+    "sound": "wrong",
+    "k": 2
+   },
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   }
+  },
+  {
+   "id": "p3",
+   "component": "flip_phrase",
+   "at": "b(5)",
+   "end": "b(6)",
+   "bg": "light",
+   "concept": "Pain 3: files scattered everywhere.",
+   "params": {
+    "lines": [
+     "ملفات",
+     "متلخبطة"
+    ],
+    "fragment": "files",
+    "sound": "paper",
+    "k": 3,
+    "extra_glitch": true
+   },
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   }
+  },
+  {
+   "id": "p4",
+   "component": "flip_phrase",
+   "at": "b(6)",
+   "end": "b(7)",
+   "bg": "dark",
+   "concept": "Pain 4: the same task, again and again.",
+   "params": {
+    "lines": [
+     "شغل",
+     "بيتكرر"
+    ],
+    "fragment": "rows",
+    "sound": "clock",
+    "k": 4
+   },
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   }
+  },
+  {
+   "id": "q",
+   "component": "question_word",
+   "at": "b(7)",
+   "end": "b(9)",
+   "bg": "light",
+   "concept": "One word, «haven't you had enough?», flips from light to dark.",
+   "params": {
+    "word": "مزهقتش؟",
+    "flip_at": "b(8)"
+   }
+  },
+  {
+   "id": "turn",
+   "component": "paper_beat",
+   "at": "b(9)",
+   "end": "DROP",
+   "bg": "#EFE7D6",
+   "concept": "Style break (grunge paper): «تعالى أقولك الحل» in brushed Arabic on cream paper, a red brush matte behind the last word, hand-drawn doodles, an ink circle swallowing the page into the drop.",
+   "params": {
+    "words": [
+     "تعالى",
+     "أقولك",
+     "الحل"
+    ]
+   }
+  },
+  {
+   "id": "rev",
+   "component": "flow_demo",
+   "at": "DROP",
+   "end": "d(7+SH)",
+   "bg": "dark",
+   "concept": "AI + CRM in four captioned steps: the customer asks, the AI answers, the lead lands in the CRM, it is followed up and won.",
+   "params": {}
+  },
+  {
+   "id": "b1",
+   "component": "icon_benefit",
+   "at": "d(7+SH)",
+   "end": "d(9+SH)",
+   "bg": "dark",
+   "concept": "Save time: a clock winds back as tasks tick off.",
+   "params": {
+    "kind": "clock",
+    "word": "وفّر وقتك",
+    "k": 0
+   }
+  },
+  {
+   "id": "b2",
+   "component": "icon_benefit",
+   "at": "d(9+SH)",
+   "end": "d(11+SH)",
+   "bg": "light",
+   "concept": "Productivity: a checklist ticks itself.",
+   "params": {
+    "kind": "checklist",
+    "word": "إنتاجية أعلى",
+    "k": 1
+   }
+  },
+  {
+   "id": "b3",
+   "component": "icon_benefit",
+   "at": "d(11+SH)",
+   "end": "d(14+SH)",
+   "bg": "dark",
+   "concept": "More sales: a growth line climbs and a deal closes.",
+   "params": {
+    "kind": "growth",
+    "word": "مبيعات أكتر",
+    "k": 2
+   }
+  },
+  {
+   "id": "b4",
+   "component": "coin_growth",
+   "at": "d(14+SH)",
+   "end": "d(18+SH)",
+   "bg": "#F8D90F",
+   "concept": "Scale (yellow infographic): shops multiply, coin stacks grow like a bar chart, a trend climbs.",
+   "params": {
+    "word": "كبّر شغلك",
+    "k": 3
+   }
+  },
+  {
+   "id": "b5",
+   "component": "silhouette_calm",
+   "at": "d(18+SH)",
+   "end": "d(22+SH)",
+   "bg": "#270442",
+   "concept": "Without hassle (duotone silhouette): a stressed figure and a tangle straighten into calm.",
+   "params": {
+    "word": "من غير وجع دماغ",
+    "k": 4
+   }
+  },
+  {
+   "id": "cta",
+   "component": "cta_comment",
+   "at": "d(22+SH)",
+   "end": "d(27+SH)",
+   "bg": "dark",
+   "concept": "Call to action: comment «ابدأ» for the free trial.",
+   "params": {
+    "top_text": "سيب كومنت",
+    "keyword": "ابدأ",
+    "line_a": "وخد",
+    "line_b": "تجربتك المجانية"
+   }
+  },
+  {
+   "id": "end",
+   "component": "end_card",
+   "at": "d(27+SH)",
+   "end": "auto",
+   "bg": "dark",
+   "concept": "End card: the V mark, VEYROX AI, and the keyword pill.",
+   "params": {
+    "keyword": "ابدأ"
+   }
+  }
+ ]
+}

@@ -56,7 +56,13 @@ def main() -> None:
         "created": datetime.date.today().isoformat(), "script_version": 0, "script_accepted": False,
         "images_needed": None, "style": None, "variants_requested": False}, indent=1))
     (dest / "brief.json").write_text(json.dumps({"answers": {}}, indent=1))
-    print(f"[project] created {dest.relative_to(ROOT)} ({a.format}, {a.duration:g}s)")
+    tmpl = ROOT / ".claude" / "skills" / "video" / "templates" / "storyboard.json"
+    if tmpl.exists():                       # the starting point of the component-kit build (see scripts/kit_build.py)
+        sb = json.loads(tmpl.read_text())
+        sb["title"] = a.title or a.slug
+        sb["format"] = a.format
+        (dest / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1))
+    print(f"[project] created {dest.relative_to(ROOT)} ({a.format}, {a.duration:g}s)" + ("; storyboard.json started" if tmpl.exists() else ""))
 
 
 if __name__ == "__main__":

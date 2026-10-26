@@ -1,0 +1,111 @@
+{
+ "platform": "reels",
+ "samples": 650,
+ "issues": [
+  {
+   "severity": "warn",
+   "kind": "platform-zone",
+   "message": "\"عميل بيسأل\" sits under the reels interface (top 12%, bottom 22%, right 10%) from 7.52s to 8.48s",
+   "t0": 7.52,
+   "t1": 8.48
+  },
+  {
+   "severity": "warn",
+   "kind": "platform-zone",
+   "message": "\"الـ AI بيرد فورًا\" sits under the reels interface (top 12%, bottom 22%, right 10%) from 8.52s to 9.96s",
+   "t0": 8.52,
+   "t1": 9.96
+  },
+  {
+   "severity": "warn",
+   "kind": "platform-zone",
+   "message": "\"بيتسجل في الـ CRM\" sits under the reels interface (top 12%, bottom 22%, right 10%) from 10.04s to 11.44s",
+   "t0": 10.04,
+   "t1": 11.44
+  },
+  {
+   "severity": "warn",
+   "kind": "platform-zone",
+   "message": "\"ويتابعه أوتوماتيك\" sits under the reels interface (top 12%, bottom 22%, right 10%) from 11.52s to 12.96s",
+   "t0": 11.52,
+   "t1": 12.96
+  },
+  {
+   "severity": "warn",
+   "kind": "platform-zone",
+   "message": "\"شغلك بيمشي لوحده\" sits under the reels interface (top 12%, bottom 22%, right 10%) from 13.04s to 14.52s",
+   "t0": 13.04,
+   "t1": 14.52
+  },
+  {
+   "severity": "error",
+   "kind": "cut-off",
+   "message": "\"تم البيع\" is 159 px below the bottom from 17.12s to 17.52s",
+   "t0": 17.12,
+   "t1": 17.52
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"الشغل؟\" is on screen 0.48s (1.28s to 1.76s); about 0.68s is needed to read 1 word(s)",
+   "t0": 1.28,
+   "t1": 1.76
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"رسايل بتضيع\" is on screen 0.48s (1.76s to 2.24s); about 0.94s is needed to read 2 word(s)",
+   "t0": 1.76,
+   "t1": 2.24
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"عملاء بتتنسي\" is on screen 0.48s (2.28s to 2.76s); about 0.94s is needed to read 2 word(s)",
+   "t0": 2.28,
+   "t1": 2.76
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"ملفات متلخبطة\" is on screen 0.48s (2.76s to 3.24s); about 0.94s is needed to read 2 word(s)",
+   "t0": 2.76,
+   "t1": 3.24
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"شغل بيتكرر\" is on screen 0.48s (3.28s to 3.76s); about 0.94s is needed to read 2 word(s)",
+   "t0": 3.28,
+   "t1": 3.76
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"أكيد! هبعتلك التفاصيل دلوقتي\" is on screen 1.28s (8.56s to 9.84s); about 1.44s is needed to read 4 word(s)",
+   "t0": 8.56,
+   "t1": 9.84
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"بيتسجل في الـ CRM\" is on screen 1.40s (10.04s to 11.44s); about 1.44s is needed to read 4 word(s)",
+   "t0": 10.04,
+   "t1": 11.44
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"تم البيع\" is on screen 0.40s (17.12s to 17.52s); about 0.94s is needed to read 2 word(s)",
+   "t0": 17.12,
+   "t1": 17.52
+  },
+  {
+   "severity": "warn",
+   "kind": "read-time",
+   "message": "\"تجربتك المجانية وخد\" is on screen 1.08s (22.40s to 23.48s); about 1.19s is needed to read 3 word(s)",
+   "t0": 22.4,
+   "t1": 23.48
+  }
+ ]
+}

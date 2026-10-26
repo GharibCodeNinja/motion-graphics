@@ -52,7 +52,7 @@ A single accent color with grey and white; 3 to 4 icons; a chart component for v
 5. Angled panels as transitions.
 
 ## HyperFrames implementation notes
-To be filled in during Phase 3. Charts are straightforward in SVG or canvas.
+Component: `coin_growth` (diagonal panel, shops, coin-stack bar chart, trend line).
 
 ## Conflicts and uncertainty
 Read from the overview and sheets 4 and 6 (9.1 to 13.4, 19.8 to 25.3 s); 25 to 34 s ranking bars come from overview frames. One reference; a personal practice piece. Data values are as shown on screen and not verified.

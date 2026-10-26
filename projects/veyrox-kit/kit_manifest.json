@@ -1,0 +1,200 @@
+{
+ "duration": 26.97,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "hook_stack",
+   "start": 0.0,
+   "end": 1.736,
+   "concept": "The hook: «كل يوم نفس الشغل؟» in giant cyan words that slam in one by one, each hit heavier.",
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   },
+   "key_times": [
+    0.15,
+    1.486
+   ]
+  },
+  {
+   "id": "p1",
+   "component": "flip_phrase",
+   "start": 1.736,
+   "end": 2.235,
+   "concept": "Pain 1: messages pile up and get lost.",
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   },
+   "key_times": [
+    2.036
+   ]
+  },
+  {
+   "id": "p2",
+   "component": "flip_phrase",
+   "start": 2.235,
+   "end": 2.734,
+   "concept": "Pain 2: customers fall out of a list and are forgotten.",
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   },
+   "key_times": [
+    2.535
+   ]
+  },
+  {
+   "id": "p3",
+   "component": "flip_phrase",
+   "start": 2.734,
+   "end": 3.233,
+   "concept": "Pain 3: files scattered everywhere.",
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   },
+   "key_times": [
+    3.034
+   ]
+  },
+  {
+   "id": "p4",
+   "component": "flip_phrase",
+   "start": 3.233,
+   "end": 3.732,
+   "concept": "Pain 4: the same task, again and again.",
+   "accept": {
+    "read-time": "deliberate flash-cut rhythm (beat-flip style): each flip lasts one beat"
+   },
+   "key_times": [
+    3.533
+   ]
+  },
+  {
+   "id": "q",
+   "component": "question_word",
+   "start": 3.732,
+   "end": 4.731,
+   "concept": "One word, «haven't you had enough?», flips from light to dark.",
+   "accept": {},
+   "key_times": [
+    4.032,
+    4.582
+   ]
+  },
+  {
+   "id": "turn",
+   "component": "paper_beat",
+   "start": 4.731,
+   "end": 6.5,
+   "concept": "Style break (grunge paper): «تعالى أقولك الحل» in brushed Arabic on cream paper, a red brush matte behind the last word, hand-drawn doodles, an ink circle swallowing the page into the drop.",
+   "accept": {},
+   "key_times": [
+    5.181,
+    6.031,
+    6.45
+   ]
+  },
+  {
+   "id": "rev",
+   "component": "flow_demo",
+   "start": 6.5,
+   "end": 14.487,
+   "concept": "AI + CRM in four captioned steps: the customer asks, the AI answers, the lead lands in the CRM, it is followed up and won.",
+   "accept": {},
+   "key_times": [
+    7.8,
+    9.0,
+    10.75,
+    12.5,
+    13.75
+   ]
+  },
+  {
+   "id": "b1",
+   "component": "icon_benefit",
+   "start": 14.487,
+   "end": 15.486,
+   "concept": "Save time: a clock winds back as tasks tick off.",
+   "accept": {},
+   "key_times": [
+    14.837,
+    15.287
+   ]
+  },
+  {
+   "id": "b2",
+   "component": "icon_benefit",
+   "start": 15.486,
+   "end": 16.484,
+   "concept": "Productivity: a checklist ticks itself.",
+   "accept": {},
+   "key_times": [
+    15.836,
+    16.286
+   ]
+  },
+  {
+   "id": "b3",
+   "component": "icon_benefit",
+   "start": 16.484,
+   "end": 17.982,
+   "concept": "More sales: a growth line climbs and a deal closes.",
+   "accept": {},
+   "key_times": [
+    16.834,
+    17.284
+   ]
+  },
+  {
+   "id": "b4",
+   "component": "coin_growth",
+   "start": 17.982,
+   "end": 19.978,
+   "concept": "Scale (yellow infographic): shops multiply, coin stacks grow like a bar chart, a trend climbs.",
+   "accept": {},
+   "key_times": [
+    18.482,
+    18.982,
+    19.732
+   ]
+  },
+  {
+   "id": "b5",
+   "component": "silhouette_calm",
+   "start": 19.978,
+   "end": 21.975,
+   "concept": "Without hassle (duotone silhouette): a stressed figure and a tangle straighten into calm.",
+   "accept": {},
+   "key_times": [
+    20.428,
+    21.178,
+    21.778
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "cta_comment",
+   "start": 21.975,
+   "end": 24.471,
+   "concept": "Call to action: comment «ابدأ» for the free trial.",
+   "accept": {},
+   "key_times": [
+    22.275,
+    22.775,
+    23.275
+   ]
+  },
+  {
+   "id": "end",
+   "component": "end_card",
+   "start": 24.471,
+   "end": 26.97,
+   "concept": "End card: the V mark, VEYROX AI, and the keyword pill.",
+   "accept": {},
+   "key_times": [
+    25.071,
+    26.071
+   ]
+  }
+ ],
+ "scenes": 15,
+ "events": 81
+}

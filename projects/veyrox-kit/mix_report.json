@@ -1,0 +1,714 @@
+{
+ "effects": [
+  {
+   "t": 0.0,
+   "kind": "slam",
+   "title": "Gear metallic lock sound",
+   "added_db": 23.3,
+   "needed_db": 6.0,
+   "gain": 0.281,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 0.238,
+   "kind": "slam",
+   "title": "On or off light switch tap",
+   "added_db": 7.0,
+   "needed_db": 6.0,
+   "gain": 0.211,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 0.737,
+   "kind": "slam",
+   "title": "Hard pop click",
+   "added_db": 13.5,
+   "needed_db": 6.0,
+   "gain": 0.257,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 1.236,
+   "kind": "slam",
+   "title": "Exciting fast hit",
+   "added_db": 15.1,
+   "needed_db": 6.0,
+   "gain": 1.724,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 1.736,
+   "kind": "cut",
+   "title": "Cartoon bubble pop",
+   "added_db": 8.3,
+   "needed_db": 3.0,
+   "gain": 0.449,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 2.235,
+   "kind": "cut",
+   "title": "Wrong answer fail notification",
+   "added_db": 7.0,
+   "needed_db": 3.0,
+   "gain": 0.175,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 2.734,
+   "kind": "glitch",
+   "title": "Glitch static",
+   "added_db": 7.2,
+   "needed_db": 4.0,
+   "gain": 0.276,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 3.233,
+   "kind": "cut",
+   "title": "Clock ticker single",
+   "added_db": 1.1,
+   "needed_db": 3.0,
+   "gain": 4.0,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 3.732,
+   "kind": "slam",
+   "title": "Electric pop",
+   "added_db": 9.3,
+   "needed_db": 6.0,
+   "gain": 0.35,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 4.232,
+   "kind": "cut",
+   "title": "Wrong answer bass buzzer",
+   "added_db": 11.7,
+   "needed_db": 3.0,
+   "gain": 0.194,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 4.731,
+   "kind": "transition",
+   "title": "Fast small sweep transition",
+   "added_db": 18.5,
+   "needed_db": 2.0,
+   "gain": 0.346,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 4.831,
+   "kind": "riser",
+   "title": "Cinematic trailer riser",
+   "added_db": 1.6,
+   "needed_db": 1.0,
+   "gain": 0.55,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 4.981,
+   "kind": "cut",
+   "title": "Page turn single",
+   "added_db": 4.3,
+   "needed_db": 3.0,
+   "gain": 0.305,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 5.23,
+   "kind": "cut",
+   "title": "Paper quick slice",
+   "added_db": 8.3,
+   "needed_db": 3.0,
+   "gain": 1.031,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 5.629,
+   "kind": "transition",
+   "title": "Air zoom vacuum",
+   "added_db": 9.9,
+   "needed_db": 2.0,
+   "gain": 0.232,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 5.43,
+   "kind": "type",
+   "title": "Writing pencil",
+   "added_db": 11.1,
+   "needed_db": 1.5,
+   "gain": 0.158,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 5.729,
+   "kind": "slam",
+   "title": "Light button",
+   "added_db": 11.5,
+   "needed_db": 6.0,
+   "gain": 0.443,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 6.229,
+   "kind": "type",
+   "title": "Paper quick slice",
+   "added_db": 8.8,
+   "needed_db": 1.5,
+   "gain": 0.692,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.229,
+   "kind": "notify",
+   "title": "Magic bubbles spell",
+   "added_db": 7.0,
+   "needed_db": 3.0,
+   "gain": 0.138,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.999,
+   "kind": "pop",
+   "title": "Fast air transition sweep",
+   "added_db": 12.1,
+   "needed_db": 3.0,
+   "gain": 0.271,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.5,
+   "kind": "drop",
+   "title": "Horror impact",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.76,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 7.498,
+   "kind": "pop",
+   "title": "Egg bubble pop",
+   "added_db": 4.9,
+   "needed_db": 3.0,
+   "gain": 1.51,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 7.998,
+   "kind": "pop",
+   "title": "Liquid bubble",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.548,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.168,
+   "kind": "pop",
+   "title": "Soap bubble sound",
+   "added_db": 3.0,
+   "needed_db": 3.0,
+   "gain": 0.412,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.338,
+   "kind": "pop",
+   "title": "Cartoon bubbles popping",
+   "added_db": 5.0,
+   "needed_db": 3.0,
+   "gain": 0.181,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.497,
+   "kind": "notify",
+   "title": "Achievement bell",
+   "added_db": 3.3,
+   "needed_db": 3.0,
+   "gain": 0.223,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 9.495,
+   "kind": "click",
+   "title": "Fast transitions swoosh",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.593,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 9.994,
+   "kind": "pop",
+   "title": "Quick swoosh accent",
+   "added_db": 3.2,
+   "needed_db": 3.0,
+   "gain": 0.633,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 10.274,
+   "kind": "pop",
+   "title": "Liquid bubble",
+   "added_db": 3.9,
+   "needed_db": 3.0,
+   "gain": 0.291,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 11.492,
+   "kind": "click",
+   "title": "Technology transition slide",
+   "added_db": 3.6,
+   "needed_db": 3.0,
+   "gain": 1.489,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 11.991,
+   "kind": "notify",
+   "title": "A couple of glasses clink",
+   "added_db": 2.9,
+   "needed_db": 3.0,
+   "gain": 2.636,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.99,
+   "kind": "click",
+   "title": "Fast air zoom",
+   "added_db": 3.6,
+   "needed_db": 3.0,
+   "gain": 0.501,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 13.29,
+   "kind": "notify",
+   "title": "Magical coin win",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.695,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 14.487,
+   "kind": "slam",
+   "title": "Break tech impact",
+   "added_db": 6.9,
+   "needed_db": 6.0,
+   "gain": 0.839,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 14.687,
+   "kind": "click",
+   "title": "Clock knob spin",
+   "added_db": 10.6,
+   "needed_db": 3.0,
+   "gain": 1.291,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 15.187,
+   "kind": "click",
+   "title": "Retract clock mechanism",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.65,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 15.486,
+   "kind": "slam",
+   "title": "Plastic bubble click",
+   "added_db": 6.2,
+   "needed_db": 6.0,
+   "gain": 0.91,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 15.636,
+   "kind": "click",
+   "title": "Classic click",
+   "added_db": 3.5,
+   "needed_db": 3.0,
+   "gain": 0.326,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 15.836,
+   "kind": "click",
+   "title": "Video game retro click",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.617,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 16.036,
+   "kind": "click",
+   "title": "Cool interface click tone",
+   "added_db": 4.0,
+   "needed_db": 3.0,
+   "gain": 0.856,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 16.236,
+   "kind": "click",
+   "title": "Modern technology select",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.617,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 16.484,
+   "kind": "slam",
+   "title": "Whoosh resonating metallic hit",
+   "added_db": 7.7,
+   "needed_db": 6.0,
+   "gain": 0.881,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 17.104,
+   "kind": "notify",
+   "title": "Winning chimes",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.814,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 18.032,
+   "kind": "slam",
+   "title": "Hard pop click",
+   "added_db": 7.5,
+   "needed_db": 6.0,
+   "gain": 0.476,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 18.282,
+   "kind": "pop",
+   "title": "Fast transitions swoosh",
+   "added_db": 3.1,
+   "needed_db": 3.0,
+   "gain": 0.689,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 18.464,
+   "kind": "pop",
+   "title": "Game coin touch",
+   "added_db": 4.6,
+   "needed_db": 3.0,
+   "gain": 0.801,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 18.666,
+   "kind": "pop",
+   "title": "Gold coin prize",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.384,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 18.722,
+   "kind": "pop",
+   "title": "Soap bubble sound",
+   "added_db": 3.6,
+   "needed_db": 3.0,
+   "gain": 0.197,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 18.868,
+   "kind": "pop",
+   "title": "Coins sound",
+   "added_db": 5.2,
+   "needed_db": 3.0,
+   "gain": 0.619,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 19.096,
+   "kind": "pop",
+   "title": "Game treasure coin",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.455,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 20.978,
+   "kind": "air",
+   "title": "Cinematic whoosh stutter",
+   "added_db": 7.0,
+   "needed_db": 1.5,
+   "gain": 0.117,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 19.082,
+   "kind": "riser",
+   "title": "Short sci-fi swell",
+   "added_db": 1.2,
+   "needed_db": 1.0,
+   "gain": 0.669,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 19.602,
+   "kind": "notify",
+   "title": "Sparkle hybrid transition",
+   "added_db": 3.3,
+   "needed_db": 3.0,
+   "gain": 1.042,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 19.978,
+   "kind": "transition",
+   "title": "Quick swoosh accent",
+   "added_db": 2.7,
+   "needed_db": 2.0,
+   "gain": 1.126,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 20.878,
+   "kind": "transition",
+   "title": "Sci fi warp slide",
+   "added_db": 7.7,
+   "needed_db": 2.0,
+   "gain": 0.554,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 20.128,
+   "kind": "slam",
+   "title": "Deep heartbeat impact",
+   "added_db": 7.2,
+   "needed_db": 6.0,
+   "gain": 0.633,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 20.278,
+   "kind": "glitch",
+   "title": "Cinematic glitch trailer",
+   "added_db": 5.9,
+   "needed_db": 4.0,
+   "gain": 0.45,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 20.178,
+   "kind": "slam",
+   "title": "Electric pop",
+   "added_db": 6.7,
+   "needed_db": 6.0,
+   "gain": 0.392,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 20.398,
+   "kind": "slam",
+   "title": "Impact of a blow",
+   "added_db": 8.1,
+   "needed_db": 6.0,
+   "gain": 0.361,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 20.558,
+   "kind": "glitch",
+   "title": "Small electric glitch",
+   "added_db": 6.3,
+   "needed_db": 4.0,
+   "gain": 0.809,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 20.638,
+   "kind": "slam",
+   "title": "Futuristic bass hit",
+   "added_db": 6.5,
+   "needed_db": 6.0,
+   "gain": 1.084,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 21.478,
+   "kind": "notify",
+   "title": "Light spell",
+   "added_db": 3.2,
+   "needed_db": 3.0,
+   "gain": 1.415,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 21.328,
+   "kind": "notify",
+   "title": "Winning an extra bonus",
+   "added_db": 3.5,
+   "needed_db": 3.0,
+   "gain": 0.316,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 22.125,
+   "kind": "pop",
+   "title": "Fast air sweep transition",
+   "added_db": 7.7,
+   "needed_db": 3.0,
+   "gain": 0.21,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 21.995,
+   "kind": "slam",
+   "title": "Metal hit woosh",
+   "added_db": 6.3,
+   "needed_db": 6.0,
+   "gain": 0.813,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 22.905,
+   "kind": "click",
+   "title": "Air zoom vacuum",
+   "added_db": 6.5,
+   "needed_db": 3.0,
+   "gain": 0.205,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 22.475,
+   "kind": "type",
+   "title": "Smartphone typing",
+   "added_db": 0.7,
+   "needed_db": 1.5,
+   "gain": 0.355,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 22.975,
+   "kind": "slam",
+   "title": "Long pop",
+   "added_db": 6.4,
+   "needed_db": 6.0,
+   "gain": 1.708,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 24.471,
+   "kind": "slam",
+   "title": "Drum deep impact",
+   "added_db": 6.7,
+   "needed_db": 6.0,
+   "gain": 1.129,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 24.771,
+   "kind": "transition",
+   "title": "Fast small sweep transition",
+   "added_db": 8.0,
+   "needed_db": 2.0,
+   "gain": 0.263,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 24.921,
+   "kind": "notify",
+   "title": "Attention bell ding",
+   "added_db": 12.7,
+   "needed_db": 3.0,
+   "gain": 0.159,
+   "strict": false,
+   "layer": false
+  }
+ ]
+}

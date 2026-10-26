@@ -1,5 +1,16 @@
 # Building the composition in HyperFrames
 
+**Default path: the component kit.** A video is `projects/<slug>/storyboard.json` (beat grid, variables, ordered components with parameters). `python scripts/kit_build.py projects/<slug>` writes `index.html` and `timeline.json`, vendors fonts and GSAP into the project, and runs the frame QA. Components live in `scripts/hfkit/components/`; the generated reference is `references/components.md`; `projects/veyrox-kit/storyboard.json` is a complete example (15 beats, 27 s, Arabic, five library styles).
+
+## Extending the kit (when no component shows the idea)
+1. Add `scripts/hfkit/components/<name>.py` with `@component("<name>")` and `fn(v, uid, at, end, bg, *, params...)`. Build the HTML with `v.scene(uid, at, end, bg, html)`, styles with `v.css(key, scoped(uid, css))`, animation with `v.js(code)`, text with `v.wd(...)` (it fits real browser widths), and sound with `v.ev(t, kind, intensity, label=..., sound=..., note=...)`.
+2. Prefix every id with `uid` so the component can be used twice; scope CSS to the scene (`scoped(uid, css)`); animate Arabic per word only; keep readable text out of the top 12 % and bottom 22 % (Reels zones) and at least 28 px.
+3. Register it in `components/__init__.py`, add an example to `EXAMPLES` in `scripts/selftest_kit.py`, run `python scripts/selftest_kit.py` and `python scripts/kit_build.py --docs`, and add the style card's "HyperFrames implementation notes".
+4. A change to a component that alters an existing video must update that video's golden frames on purpose: `python scripts/visual_regression.py <project> --golden tests/golden/<name> --update` after looking at the diff.
+5. Known limit: components are written for 9:16 (1080x1920). Other formats need layout variants (roadmap).
+
+The rest of this file describes the hand-written path (still valid for one-off pieces).
+
 Work inside `projects/<slug>/` (a HyperFrames project created by `new_project.py`). Read `CLAUDE.md` there once.
 The CLI is pinned: `npx -y hyperframes@0.8.189 <command>`.
 

@@ -1,4 +1,9 @@
+# Direct dependencies of the video-styles tool (Python 3.9+). The exact versions that were tested are in requirements.lock.txt.
+numpy
+opencv-python-headless
+scenedetect
+faster-whisper
 google-genai
 yt-dlp
-scenedetect[opencv-headless]
-faster-whisper  # optional: local speech transcript for videos with speech
+# optional: much cleaner music separation on videos that have a voice (pulls in PyTorch, several hundred MB)
+# demucs

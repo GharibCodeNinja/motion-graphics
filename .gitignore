@@ -48,3 +48,5 @@ music/clips/
 # audio taken from reference videos stays local (catalogs are committed)
 music/refs/files/
 sfx/refs/files/
+projects/*/assets/fonts/
+projects/*/assets/vendor/

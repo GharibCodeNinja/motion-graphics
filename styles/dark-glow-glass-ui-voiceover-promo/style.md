@@ -55,7 +55,7 @@ UI cards for the product's 3 to 4 key moments (selector, form, chat, schedule), 
 5. Faceted glass logo with a single tagline to close.
 
 ## HyperFrames implementation notes
-To be filled in during Phase 3. Glass cards are CSS (border, backdrop blur, gradients); the light bar is a gradient with blur.
+Component: `flow_demo` (chat card to pipeline card with step captions), and `cta_comment` for a comment call to action. See projects/veyrox-kit/storyboard.json.
 
 ## Conflicts and uncertainty
 Read from the overview and sheets 3 and 6 (9.2 to 13.3, 23.1 to 26.9 s); other stretches from the overview only. Closest existing style: glass-orb-3d-brand-film (blue-violet glass) but that one is wordless, 3D and 16:9; this is a vertical, UI-led, voiced promo. One reference.

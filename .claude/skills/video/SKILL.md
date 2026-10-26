@@ -12,8 +12,8 @@ Everything lives in `projects/<slug>/`. The flow is resumable: read `python scri
 names or clearly continues an existing project, `show` it and resume at its `stage`. Otherwise start a new one.
 
 ```
-brief -> script -> (storyboard prompts, only if needed) -> style -> audio -> build -> render -> done
-  gate 1     gate 2            gate 3                      gate 4                          gate 5
+brief -> script -> (storyboard prompts, only if needed) -> style -> TREATMENT (animatic) -> audio -> build -> render -> done
+  gate 1     gate 2            gate 3                      gate 4        gate 4b (new)                          gate 5
 ```
 
 ## Ground rules
@@ -29,6 +29,8 @@ brief -> script -> (storyboard prompts, only if needed) -> style -> audio -> bui
 10. **Comprehension beats cleverness.** If a beat shows a process (chat to CRM, steps, a flow), every step needs about 1.5 s on screen with its own caption; the viewer who sees it once must be able to say what happened in each step. A client who "can barely follow" a beat is a failed beat, not a taste issue: lengthen it, caption it, and re-time everything after it (see `references/script-craft.md`, "Demo beats").
 11. **Sound is designed, not placed.** Never use one file for a repeated event, never leave a pitched sound out of the music's key, and tag every event with what is happening on screen (`sound`). See `references/sfx-guide.md`. Report the variety numbers that `sfx_plan.py` prints.
 12. **Client feedback is a lesson, not just a fix.** When feedback exposes a general weakness (robotic sound, an unreadable beat, wrong spacing), fix the project AND the tool, reference or skill that allowed it, then tell the client which files changed.
+13. **Build from components.** A new video is a `storyboard.json` of components (`references/components.md`), not a new hand-written generator. If no component shows the idea, extend the kit (one new component, with a test and golden frames) rather than writing a one-off; hand-written generators are for genuinely unique pieces.
+14. **Nothing ships without the gates:** frame QA with 0 errors, an approved animatic, sound verification, and `scripts/doctor.py` clean on a new machine.
 
 ## Stage 1: Brief (the agency interview)
 Read `references/interview.md` and follow it: up to three short rounds, adapted to what you already know.
@@ -64,7 +66,16 @@ Read `references/script-craft.md`, `niches/<niche>/niche.md` and the best two or
 3. The client chooses one style or a **blend**: one dominant style plus named borrowed traits from others ("hard flips from X, the circle wipe from Y"). Keep one dominant palette and typeface.
 4. Write `projects/<slug>/style_choice.json`: `{"primary": id, "borrow": [{"style": id, "traits": [...]}], "reasons": [...], "format_note": ""}`.
 5. If the best style was seen in another aspect ratio, say what that means (re-composition) rather than hiding it.
-6. `set <slug> style=<primary-id> stage=audio`
+6. `set <slug> style=<primary-id> stage=treatment`
+
+## Stage 4b: Treatment (gate 4b): the client approves what they will SEE before anything is mixed or rendered
+This is the stage that prevents "the visual is not relevant" and "I can barely follow it". It is cheap because videos are built from components.
+1. Write `projects/<slug>/storyboard.json` (template: `templates/storyboard.json`; components: `references/components.md`; list with `python scripts/kit_build.py --list`). One beat per script row, in order, each with a `concept`: what the viewer sees and why it fits THOSE words. Pick the component whose picture shows the idea (scale = coins and shops; stress to calm = a silhouette); if none fits, say so and add one (see `references/build-notes.md`, "Extending the kit"). Give the beat grid from the music if it is already chosen, otherwise a provisional one.
+2. `python scripts/kit_build.py projects/<slug>` builds the composition and runs the frame QA. Fix every error (text cut off, collisions, sound cues without a picture, text under the Reels interface); for warnings you decide to keep, record them in the beat: `"accept": {"read-time": "why"}`.
+3. `python scripts/animatic.py projects/<slug>` writes `animatic/animatic.html` (a page with real frames per beat, the on-screen text, the sound plan and a comment box per beat) and `animatic/contact_sheet.jpg`. Look at the contact sheet yourself first. If the client is remote, publish the page with the Artifact tool (private by default) and send the link; otherwise show the contact sheet and the beat list.
+4. **Gate:** the client approves or writes changes per beat. Apply them to `storyboard.json` (change a component, a word, a time, an `at`/`end`), rebuild, regenerate the animatic, and show only what changed. Do not move on until it is approved.
+5. Anything that changes timing (a longer beat) changes the script: write the next script version too.
+6. `set <slug> stage=audio`
 
 ## Stage 5: Audio
 Music and effects are decided now so the build can be cut to them.
@@ -75,13 +86,13 @@ Music and effects are decided now so the build can be cut to them.
 3b. Detect the music's key for the segment you use (`python scripts/music_key.py <track> --start <s> --dur <s>`); `sfx_plan.py` does this itself from `audio.json`, but say the key in the delivery note.
 4. `set <slug> stage=build`
 
-## Stage 6: Build
-Read `references/build-notes.md` first. Summary of the loop:
-1. Write `projects/<slug>/build.py` that generates `index.html` and `timeline.json` from the script's beats (animation and sound events from the same numbers), in the chosen style, with the client's assets.
-2. `npx -y hyperframes@0.8.189 check` in the project folder; fix every error; read the warnings.
-3. `npx -y hyperframes@0.8.189 snapshot --at <hook, each beat, the drop, the end>` and look at the contact sheets. Fix what looks wrong (layout, contrast, a blank first frame, clipped text).
+## Stage 6: Build (the storyboard is the source of truth)
+Read `references/build-notes.md` first. The approved `storyboard.json` already builds the video; this stage adds the sound and the final render.
+1. Set the real beat grid in the storyboard (`grid`: period, offset, drop) once the track is chosen, then `python scripts/kit_build.py projects/<slug>`: it must report 0 QA errors. Never edit the generated `index.html` by hand; change the storyboard or the component.
+2. `npx -y hyperframes@0.8.189 check` in the project folder (the kit already vendors fonts and GSAP into the project, so it renders offline).
+3. Look at the changed frames (`python scripts/animatic.py` again gives the contact sheet) and compare against the approved animatic.
 4. Sound: every event in `timeline.json` has `kind`, `label` and (nearly always) `sound`; rising things get `note: 0, 1, 2...`. Then `python scripts/sfx_plan.py projects/<slug> --profile <profile>` and read its variety summary: expect roughly one different file per 1 to 2 events, no file repeated back to back in a pool, most hits pitch-varied. If a pool is overused, add files to `sfx/pools.json` or give events a different `sound`; do not accept 15 hits from 2 files. Then `python scripts/mixdown.py projects/<slug>`, put the single tag from `mix_audio.html` in the composition's root, and read the mix summary: edit-carrying effects must clear the music bed.
-4b. Every `t` in `timeline.json` must lie inside the scene it belongs to. A past project put a phrase's sound exactly on the next scene's first frame (offsets doubled by mistake), so the phrase was never seen. `sfx_plan.py` warns about events outside the video; also compare each event with the scene list in the generator.
+4b. Every `t` in `timeline.json` must lie inside the scene it belongs to. A past project put a phrase's sound exactly on the next scene's first frame, so the phrase was never seen. The frame QA now checks this automatically: a cue whose label is on-screen text must find that text on screen around its time, and `render_variants.py` refuses to render while the QA reports errors (override only with `--skip-qa` and a stated reason).
 5. Re-run `check` once more with the audio in place.
 `set <slug> stage=render`
 
@@ -105,7 +116,9 @@ Ask which styles (propose two or three from the ranking, each with what makes it
 | interview questions | `references/interview.md` |
 | script formats and craft | `references/script-craft.md`, `templates/script.md`, `templates/brief.json` |
 | sound design | `references/sfx-guide.md`, `sfx/curated.json`, `sfx/catalog.json` |
-| HyperFrames rules and the loop | `references/build-notes.md`, `studio/gen_website_standout.py` (worked example) |
+| components and the storyboard | `references/components.md` (generated), `templates/storyboard.json`, `scripts/hfkit/`, `projects/veyrox-kit/storyboard.json` (a full worked example) |
+| HyperFrames rules and the loop | `references/build-notes.md`, `studio/gen_website_standout.py` (a hand-written example, for videos no component fits) |
+| quality gates | `python scripts/frame_qa.py`, `scripts/visual_regression.py`, `scripts/doctor.py`, `scripts/selftest_flow.py` |
 | styles and niches | `styles/index.json`, `styles/<id>/style.md`, `niches/index.json`, `library/affinity.json` |
 | self-test of the plumbing | `python scripts/selftest_flow.py` (renders a small project end to end) |
 

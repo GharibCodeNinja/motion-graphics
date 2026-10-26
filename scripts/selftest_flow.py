@@ -108,9 +108,9 @@ HTML = f"""<!doctype html><html><head><meta charset="UTF-8"/><meta name="viewpor
 <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
 <div id="bg"></div>
 <div class="clip w" id="a" data-start="0" data-duration="1.5" data-track-index="1">HEY</div>
-<div class="clip w" id="b" data-start="1.5" data-duration="1.5" data-track-index="1" style="color:#0A0A0A;font-size:170px">STOP<br>SCROLLING</div>
+<div class="clip w" id="b" data-start="1.5" data-duration="1.5" data-track-index="1" style="color:#0A0A0A;font-size:120px">STOP<br>SCROLLING</div>
 <div class="clip w" id="c" data-start="3" data-duration="2" data-track-index="1" style="font-size:120px">WAIT FOR IT</div>
-<div class="clip w" id="d" data-start="5" data-duration="3" data-track-index="1" style="color:#0A0A0A;font-size:200px">BUY<br>NOW</div>
+<div class="clip w" id="d" data-start="5" data-duration="3" data-track-index="1" style="color:#0A0A0A;font-size:200px;line-height:1.1">BUY<br>NOW</div>
 {audio_tag}
 </div>
 <script>
@@ -146,5 +146,7 @@ print("   ", [l for l in r.stdout.splitlines() if l.startswith("[render]")])
 py("verify_render.py", str(P / "variants" / "alt"), str(P / "renders" / "_selftest--alt.mp4"))
 py("verify_render.py", str(P / "variants" / "alt2"), str(P / "renders" / "_selftest--alt2.mp4"))
 step("audio extraction (ground truth)", PY + [str(S / "selftest_audio.py")])
+step("frame QA (planted defects)", PY + [str(S / "selftest_qa.py")])
+step("component kit (quick)", PY + [str(S / "selftest_kit.py"), "--quick"])
 print("\nSELFTEST", "PASSED" if not fails else f"FAILED: {fails}")
 sys.exit(1 if fails else 0)

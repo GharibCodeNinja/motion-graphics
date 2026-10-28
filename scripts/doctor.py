@@ -147,6 +147,19 @@ def check_libraries() -> None:
     missing_out = [p.name for p in sorted((ROOT / "projects").iterdir()) if p.is_dir() and not p.name.startswith("_") and (p / "renders" / f"{p.name}.mp4").exists()
                    and not (ROOT / "output" / p.name / f"{p.name}.mp4").exists()]
     rec("ok" if not missing_out else "WARN", "output: every rendered project has its output folder", ", ".join(missing_out[:4]) if missing_out else "", "python scripts/publish_output.py <slug>")
+    # optional abilities (never a failure)
+    try:
+        import cv2
+        rec("ok" if hasattr(cv2, "CascadeClassifier") else "WARN", "footage mode: automatic face finding", "available" if hasattr(cv2, "CascadeClassifier") else
+            f"not available in OpenCV {cv2.__version__}: broll_inspect.py needs --keep-clear x0,y0,x1,y1 (optional)", "or install opencv-python-headless<5 in the venv")
+    except Exception:
+        pass
+    try:
+        import torch  # noqa: F401
+        import transformers  # noqa: F401
+        rec("ok", "SAM 2 cut-outs (optional)", "PyTorch and transformers are installed; the model downloads on first use with --allow-download")
+    except ImportError as e:
+        rec("WARN", "SAM 2 cut-outs (optional)", f"not installed ({e.name} missing): scripts/cutout.py --engine sam is unavailable, GrabCut still works", ".venv/bin/pip install torch transformers   (optional, several hundred MB)")
     # licence snapshot
     lj = ROOT / "music" / "licences.json"
     if lj.exists():

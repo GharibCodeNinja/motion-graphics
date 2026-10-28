@@ -1,11 +1,12 @@
 """Cut a subject out of a photo that has a fairly plain background (a product on a table or a seamless sheet, a person against a wall).
 
-    python scripts/cutout.py <photo> <out.png> [--margin 0.04] [--rect x,y,w,h] [--feather 2] [--check <true-alpha.png>]
+    python scripts/cutout.py <photo> <out.png> [--margin 0.04] [--rect x,y,w,h] [--feather 2] [--check <true-alpha.png>] [--engine grabcut|sam|auto] [--points "x,y,1;x,y,0"] [--allow-download]
 
 Method: OpenCV GrabCut, started from a rectangle (the whole picture minus a margin, or --rect around the subject), then the biggest connected region is kept,
 small holes are closed (large ones, like the gap in a handle, are kept), and the edge is feathered. It is a classical method, not a learned one: it works well on clear subjects against a plain or softly
 shaded background and badly on busy backgrounds, hair, glass or a subject the same colour as the background. ALWAYS look at the result. For hard photos
 a soft shadow under the subject is often kept as part of it; for hard photos use a dedicated background-removal tool and give this kit the PNG.
+--engine sam uses SAM 2 (scripts/cutout_sam.py: opt-in, needs PyTorch, not tested on the machine it was written on); auto tries it and falls back to GrabCut with a message.
 --check compares the result with a known alpha mask (a PNG with transparency) and prints the overlap (IoU); the test fixtures use it.
 """
 from __future__ import annotations
@@ -80,12 +81,27 @@ def main() -> None:
     ap.add_argument("--rect")
     ap.add_argument("--feather", type=float, default=2.0)
     ap.add_argument("--check")
+    ap.add_argument("--engine", default="grabcut", choices=["grabcut", "sam", "auto"])
+    ap.add_argument("--points")
+    ap.add_argument("--allow-download", action="store_true")
     a = ap.parse_args()
     img = cv2.imread(a.photo)
     if img is None:
         raise SystemExit(f"cannot read {a.photo}")
     rect = tuple(int(x) for x in a.rect.split(",")) if a.rect else None
-    out = cutout(img, a.margin, rect, a.feather)
+    out = None
+    if a.engine in ("sam", "auto"):
+        import cutout_sam
+        try:
+            pts, lbl = cutout_sam.parse_points(a.points) if a.points else cutout_sam.pick_points(img)
+            out = cutout_sam.segment(img, pts, lbl, allow_download=a.allow_download)
+            print("[cutout] engine: SAM 2")
+        except cutout_sam.SamUnavailable as e:
+            if a.engine == "sam":
+                raise SystemExit(f"[cutout] {e}")
+            print(f"[cutout] SAM 2 is not available ({e}); using GrabCut")
+    if out is None:
+        out = cutout(img, a.margin, rect, a.feather)
     cv2.imwrite(a.out, out)
     cover = float((out[:, :, 3] > 127).mean())
     print(f"[cutout] {a.out}: subject covers {cover * 100:.0f}% of the picture")

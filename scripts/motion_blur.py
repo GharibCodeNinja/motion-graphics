@@ -3,8 +3,8 @@
     python scripts/motion_blur.py <slug> [--samples 4] [--shutter 180] [--fps 30] [--out NAME] [--quality looks]
 
 HyperFrames renders every frame as a sharp still, which makes fast motion (slams, wipes, camera pushes) look crisp and a little "digital". This renders the
-composition at fps x samples, averages the sub-frames that fall inside the shutter opening (shutter 180 degrees = the first half of each frame interval; with
-4 samples, sub-frames 1 and 2 of 4) and keeps one blended frame per output frame. The audio is the one HyperFrames rendered, copied untouched, so sync cannot
+composition at fps x samples, averages the sub-frames that fall inside the shutter opening (shutter 180 degrees = half of each frame interval; with 4 samples,
+2 sub-frames, centred on the frame's time) and keeps one blended frame per output frame. `--fps 60` makes a 60 fps blurred video (a 240 fps capture, the renderer's maximum). The audio is the one HyperFrames rendered, copied untouched, so sync cannot
 drift. Cost: about `samples` times the render time. Output: projects/<slug>/renders/<NAME>.mp4 (default <slug>-blur.mp4); the sharp render is left alone.
 
 Why not blend at 30 fps? Blurring needs the in-between positions, and only a higher-rate render has them.
@@ -34,9 +34,10 @@ def render_blur(proj: Path, out: Path, samples: int = 4, shutter: float = 180.0,
         raise SystemExit("high-rate render failed:\n" + (r.stdout + r.stderr)[-800:])
     t_render = time.time() - t0
     open_n = max(1, round(samples * shutter / 360.0))          # sub-frames inside the shutter opening
-    weights = " ".join(["1"] * open_n + ["0"] * (samples - open_n))
     t1 = time.time()
-    vf = f"tmix=frames={samples}:weights='{weights}',select='eq(mod(n\\,{samples})\\,{samples - 1})',setpts=N/({fps}*TB)"
+    # the shutter is CENTRED on the frame time: output frame n averages the sub-frames just before and at n x samples (the last `open_n` ones ending there), so a blurred
+    # frame sits within half a sub-frame (about 4 ms at 30 fps) of its real time instead of leading it by half a shutter
+    vf = f"tmix=frames={open_n}:weights='{' '.join(['1'] * open_n)}',select='eq(mod(n\\,{samples})\\,0)',setpts=N/({fps}*TB)"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(hi), "-vf", vf, "-r", str(fps), "-map", "0:v", "-map", "0:a?", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(out)], capture_output=True, text=True)
     if r.returncode != 0:

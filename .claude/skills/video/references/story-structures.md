@@ -13,6 +13,8 @@ the niche files hold the evidence for what a given field actually does.
 | **Tutorial** | the product is the story | the result first, step 1 to 4, the result again, CTA | typing_ui (a prompt typed, a click, steps ticking, a result), flow_demo, ui_card, statement |
 | **Teaser / reveal** | a launch, an event, a product drop | a question or a hidden thing, clues, the reveal, the date | statement, question_word, stat_reveal |
 | **Testimonial** | trust beats cleverness (local business, coaching) | the problem in the client's own words, the turn, the result, the quote, CTA | quote_card, stat_reveal, statement |
+| **One-take journey** | the product is a workflow of 3 to 5 steps and the viewer should feel it as one continuous move | the hero falls in, each step reacts as it lands, the pull-out shows the whole course, CTA | hero_journey, then end_card |
+| **Explainer** | a claim backed by numbers or by who it works with | the claim, the chart or the logos, the rotating "for every ..." line, CTA | chart_reveal, logo_cloud, rotating_word, kinetic_triplet, tilted_card |
 | **Manifesto** | a brand or personal brand with a point of view | one belief, three lines that build, the brand, the line to remember | statement, silhouette_calm, end_card |
 | **Comparison** | the buyer is choosing between options | the choice, option A's cost, option B's cost, the verdict, CTA | compare_split, list_reveal |
 | **Story arc** | a founder or customer story | a person, a struggle, a turning point, the result, the invitation | quote_card, statement, silhouette_calm, ui_card |

@@ -79,6 +79,12 @@ A passing check does not show how it looks; the snapshots do.
 - Have a native speaker read all on-screen Arabic and name the dialect in the brief (Egyptian, Gulf, Levantine, or simple Modern Standard).
 - Columns and flows run right to left: a lead moving "forward" in a pipeline moves LEFT.
 
+## Footage mode, transparent pages and the journey (step 3)
+- `storyboard.json` accepts `"transparent": true` (the page has no background, no depth layers and no HUD; the beat sits on a plate of its own ground colour so it reads over any footage) and `"region": [x0, y0, x1, y1]` (the only part of the frame the beat may use; `v.safe()` returns it, and the frame QA reports text outside it as `outside-region`). `scripts/broll.py` uses both; `hyperframes render --format mov` gives ProRes 4444 with alpha.
+- `hero_journey`: the path is computed in Python (`hfkit/journey_path.py`: constant gravity of 2600 px/s2, parabolic hops from station to station, squash on landing, a camera spring of w = 7.5 that looks a quarter of a second ahead) and baked at 60 samples a second; the page only reads the arrays. Test the numbers, not the look: the hero stays in the middle two thirds of the frame while followed, the camera's change of speed stays under 25 screen px per frame, contacts are in order. What it does NOT do: loop, slow-motion launch, or text overlays other than the stations' own labels. The pull-out is a map-like overview: on a tall course text in it is small by design.
+- Seamless loop: `"loop": true` makes `kit_build.py` compare the last frame with the first (`scripts/loop_check.py`) and warn when they differ by more than the threshold.
+- A stat or a figure on screen is the client's number, with its source; `chart_reveal` refuses non-numbers and negatives so nothing is made up.
+
 ## Style-break beats (borrowing a different library style for one beat)
 - A beat can use a completely different style from the rest when the client asks for it or the story needs a break (a "solution" beat in paper and brush after dark UI beats; a benefit beat in a flat yellow infographic). Read the donor card's Transitions, Typography, Graphics and Color sections, pick its palette and its signature moves, and give the beat its own scene with its own background colour set by the BG list.
 - Return to the main look with a deliberate transition (an ink circle that grows to cover the page, a hard flip) so the break feels designed.

@@ -7,6 +7,7 @@ output/<slug>/
   poster.jpg                 a frame from the middle of the video, for a thumbnail
   delivery.json              what the delivery is: title, format, size, duration, treatment, music, and for every video its loudness and peak
   README.md                  a human index of the folder
+  compare.html               a synced before/after player (earlier version against now, or sharp against motion blur), when there is something to compare
   script.md, style_choice.json, treatment.json, animatic.html, animatic_contact_sheet.jpg, SOUND.md, CREDITS.txt, delivery_note.md
                              the supporting documents, copied when they exist (the animatic and SOUND.md come from their own steps)
   previous/                  earlier versions of a video: when a render changes, the old file moves here with its date instead of being overwritten
@@ -117,6 +118,12 @@ def publish(slug: str, quiet: bool = False) -> Path:
             docs.append(name)
         elif (out / name).exists() and rel.startswith(("animatic", "sound")):
             pass
+    try:                                                   # a before/after page when there is an earlier version or a blur render
+        from compare_page import write as write_compare
+        write_compare(slug)
+        docs.append("compare.html")
+    except SystemExit:
+        pass
     pj = json.loads((proj / "project.json").read_text()) if (proj / "project.json").exists() else {}
     tj = json.loads((proj / "treatment.json").read_text()) if (proj / "treatment.json").exists() else {}
     src_music = json.loads((proj / "track_source.json").read_text()) if (proj / "track_source.json").exists() else None

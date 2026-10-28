@@ -49,7 +49,7 @@ PRELUDE_JS = """
 const tl = gsap.timeline({paused:true});
 const q = (s) => document.querySelector(s);
 tl.set('#cam',{x:0,y:0},0); tl.set('#flash',{opacity:0},0);
-BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
+if (document.getElementById('bg')) BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
 const slam = (sel,t,from=1.4,dur=0.1) => tl.fromTo(sel,{scale:from,opacity:0},{scale:1,opacity:1,duration:dur,ease:'power4.out'},t);
 const kick = (t,a=10,k=0) => tl.fromTo('#cam',{x:(k%2?1:-1)*a,y:((k%3)-1)*a*0.5},{x:0,y:0,duration:0.14,ease:'power3.out'},t);
 const flash = (t,a=0.5,d=0.1) => tl.fromTo('#flash',{opacity:a},{opacity:0,duration:d,ease:'power2.out'},t);
@@ -91,7 +91,8 @@ html,body{width:@W@px;height:@H@px;overflow:hidden;background:@DARK@}
 
 class Video:
     def __init__(self, project: Path | str, duration: float, *, w: int = 1080, h: int = 1920, grid: Grid | None = None, colors: dict | None = None,
-                 font: str = "Alexandria", lang: str = "ar", direction: str = "rtl", title: str = "", legacy_layout: bool = False, treatment: dict | None = None):
+                 font: str = "Alexandria", lang: str = "ar", direction: str = "rtl", title: str = "", legacy_layout: bool = False, treatment: dict | None = None,
+                 transparent: bool = False, region: tuple[int, int, int, int] | None = None):
         from . import treatment as tr
         self.project = Path(project)
         self.w, self.h, self.duration = w, h, float(duration)
@@ -110,6 +111,8 @@ class Video:
         self.color_override = dict(colors or {})         # brand colours chosen for the video win over every treatment's palette, also for a beat from another style
         self.colors = {**base_colors, **self.color_override}
         self.font, self.lang, self.dir, self.title = font, lang, direction, title or self.project.name
+        self.transparent = transparent                   # footage mode: the page has no background, so the render (a MOV with alpha) can be laid over the client's footage
+        self.region = tuple(region) if region else None  # footage mode: the only part of the frame the beat may use (clear of the speaker); safe() returns it
         self.legacy = legacy_layout                      # reproduce the layout of the first shipped Veyrox video (before the QA fixes)
         self.scenes: list[dict] = []
         self.bg_extra: list[tuple[float, str]] = []
@@ -173,6 +176,13 @@ class Video:
         if self.t:       # per-scene typography so a beat can come from another style than the rest of the video
             case = "uppercase" if self.case == "upper" else "lowercase" if self.case == "lower" else "none"
             style = f"font-family:'{self.font}',sans-serif;--w:{self.weight};--case:{case};--tr:{self.tracking}em;--radius:{self.t['shape']['radius']}px;--stroke:{self.t['shape']['stroke']}px;"
+        if self.transparent:       # a plate of the beat's own ground colour behind the content: whatever the footage does, the words sit on a known colour
+            x0, y0, x1, y1 = self.region or (0, 0, self.w, self.h)
+            pad = 28
+            html = (f'<div id="plate_{sid}" style="position:absolute;left:{x0 - pad}px;top:{y0 - pad}px;width:{x1 - x0 + 2 * pad}px;height:{y1 - y0 + 2 * pad}px;border-radius:{40 if self.region else 0}px;'
+                    f'background:{self.color(bg)};opacity:0.9;box-shadow:0 20px 60px rgba(0,0,0,.35)"></div>') + html
+            self.js(f"tl.fromTo('#plate_{sid}',{{opacity:0,y:24}},{{opacity:0.9,y:0,duration:0.3,ease:'power2.out'}},{round(start, 3)});"
+                    f"tl.to('#plate_{sid}',{{opacity:0,duration:0.25}},{round(end - 0.3, 3)});")
         self.scenes.append({"id": sid, "start": round(start, 3), "end": round(end, 3), "bg": self.color(bg), "html": html, "style": style})
 
     def bg_at(self, t: float, color: str) -> None:
@@ -213,6 +223,8 @@ class Video:
 
     def safe(self) -> tuple[int, int, int, int]:
         """The rectangle (x0, y0, x1, y1) where text should stay: clear of the Reels/Shorts interface on 9:16, margins elsewhere."""
+        if self.region:
+            return self.region
         if self.h > self.w:
             return int(self.w * 0.06), int(self.h * 0.135), int(self.w * 0.88), int(self.h * 0.76)
         return int(self.w * 0.06), int(self.h * 0.09), int(self.w * 0.94), int(self.h * 0.91)
@@ -336,7 +348,7 @@ class Video:
     def hud(self, uid: str, bg: str, at: float, end: float, label: str = "") -> str:
         """The viewfinder frame some treatments ask for (texture.hud = 'viewfinder'): corner brackets, SCENE nn / total, a label and a running timecode.
         Decoration only: the text is marked so the frame QA and the layout check ignore it. Returns HTML for the scene; registers the timecode animation."""
-        if not (self.t and self.t["texture"].get("hud") == "viewfinder"):
+        if not (self.t and self.t["texture"].get("hud") == "viewfinder") or self.transparent:
             return ""
         from .components._util import luminance
         col = "#FFFFFF" if luminance(self.color(bg)) < 0.5 else "#111111"
@@ -388,7 +400,7 @@ class Video:
 
     def depth_layers(self, uid: str, bg: str) -> str:
         """Background decoration for a scene by the treatment's depth and texture: grain, paper dust, vignette, glow."""
-        if not self.t:
+        if not self.t or self.transparent:
             return ""
         from .components._util import luminance, rgba
         depth, tx = self.t["depth"], self.t["texture"]
@@ -476,6 +488,8 @@ class Video:
         bg += [[t, c] for t, c in self.bg_extra]
         bg.sort(key=lambda x: x[0])
         css = BASE_CSS + "\n".join(self._css.values())
+        if self.transparent:
+            css += "\nhtml,body,#root,#bg{background:transparent !important}"
         if self.t:
             sh = self.t["shape"]
             css += f"\n#root{{--w:{self.weight};--case:{'uppercase' if self.case == 'upper' else 'lowercase' if self.case == 'lower' else 'none'};--tr:{self.tracking}em;--radius:{sh['radius']}px;--stroke:{sh['stroke']}px}}"
@@ -498,7 +512,7 @@ class Video:
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{self.duration:g}" data-width="{self.w}" data-height="{self.h}">
 {audio}
-<div id="bg"></div>
+{'' if self.transparent else '<div id="bg"></div>'}
 <div id="cam">
 {scenes_html}
 </div>

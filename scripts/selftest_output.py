@@ -60,6 +60,25 @@ def main() -> None:
         check("a changed render moves the old file to previous/ with its date", len(prev) == 1, str([p.name for p in prev]))
         publish(slug, quiet=True)
         check("publishing again without changes adds nothing to previous/", len(list((out / "previous").glob("*.mp4"))) == 1)
+        # the compare page: earlier version of the MAIN video against now (a stale blur render must not be picked)
+        cmp_ = out / "compare.html"
+        page = cmp_.read_text() if cmp_.exists() else ""
+        check("a compare page is written when an earlier version exists", cmp_.exists() and "compare.html" in json.loads((out / "delivery.json").read_text())["documents"])
+        check("it compares the earlier main version with the current one, in three views",
+              f'src="previous/{prev[0].name}"' in page and f'src="{slug}.mp4"' in page and all(m in page for m in ('data-mode="side"', 'data-mode="stack"', 'data-mode="wipe"')))
+        mjs = out / "drive.mjs"
+        mjs.write_text(f"""import {{ launch }} from '{(ROOT / "scripts" / "_browser.mjs").as_posix()}';
+const b = await launch(); const p = await b.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('file://{cmp_.as_posix()}'); await new Promise((r) => setTimeout(r, 1200));
+await p.click('[data-mode=wipe]'); await p.click('[data-mode=stack]'); await p.click('[data-snd=b]');
+console.log(JSON.stringify({{ errs, videos: (await p.$$('video')).length, pressed: await p.evaluate(() => document.querySelector('[data-snd=b]').getAttribute('aria-pressed')) }})); await b.close();""")
+        r = subprocess.run(["node", str(mjs)], capture_output=True, text=True)
+        mjs.unlink()
+        try:
+            res = json.loads(r.stdout.strip().splitlines()[-1])
+        except Exception:
+            res = {"errs": [r.stderr[-150:]], "videos": 0, "pressed": None}
+        check("the page runs in a browser without errors, with four players and working controls", not res["errs"] and res["videos"] == 4 and res["pressed"] == "true", json.dumps(res)[:150])
         # git: media ignored, text tracked
         ign = lambda p: subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", p]).returncode == 0
         check("output videos are git-ignored", ign("output/some-project/some-project.mp4") and ign("output/some-project/poster.jpg"))

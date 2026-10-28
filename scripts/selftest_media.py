@@ -76,6 +76,31 @@ def main() -> None:
     r = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "scripts" / "cutout.py"), str(PROJECT / "assets/images/mug-photo.png"), str(PROJECT / "assets/images/mug-auto.png"),
                         "--check", str(PROJECT / "assets/images/mug-cutout.png")], capture_output=True, text=True)
     check("cutout.py reproduces a known outline (overlap >= 0.9)", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[-150:])
+    # SAM 2 (opt-in): what can be tested without PyTorch is the click-point choice, the point syntax and the fallback
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import cutout_sam
+    img = cv2.imread(str(PROJECT / "assets/images/mug-photo.png"))
+    truth = cv2.imread(str(PROJECT / "assets/images/mug-cutout.png"), cv2.IMREAD_UNCHANGED)[:, :, 3] > 127
+    pts, lbl = cutout_sam.pick_points(img)
+    check("SAM click points: positives are on the subject, negatives on the background", len(pts) >= 2 and all(bool(truth[y, x]) == bool(l) for (x, y), l in zip(pts, lbl)), f"{list(zip(map(tuple, pts), lbl))}")
+    try:
+        cutout_sam.parse_points("10,20,2")
+        check("SAM points with a bad label are refused", False)
+    except SystemExit:
+        check("SAM points with a bad label are refused", True)
+    have_torch = True
+    try:
+        import torch  # noqa: F401
+    except ImportError:
+        have_torch = False
+    if not have_torch:
+        r = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "scripts" / "cutout.py"), str(PROJECT / "assets/images/mug-photo.png"), str(PROJECT / "assets/images/mug-sam.png"), "--engine", "sam"], capture_output=True, text=True)
+        check("--engine sam without PyTorch stops and says what to install", r.returncode != 0 and "pip install torch" in (r.stdout + r.stderr), (r.stdout + r.stderr).strip()[-120:])
+        r = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "scripts" / "cutout.py"), str(PROJECT / "assets/images/mug-photo.png"), str(PROJECT / "assets/images/mug-auto2.png"), "--engine", "auto",
+                            "--check", str(PROJECT / "assets/images/mug-cutout.png")], capture_output=True, text=True)
+        check("--engine auto without PyTorch falls back to GrabCut (overlap >= 0.9)", r.returncode == 0 and "using GrabCut" in r.stdout, r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[-150:])
+    else:
+        print("  note: PyTorch is installed; the SAM 2 run itself is not part of this test (it downloads a model); try it by hand with scripts/cutout.py --engine sam --allow-download")
     print(f"[media] {'PASS' if not failures else 'FAIL: ' + ', '.join(failures)}")
     sys.exit(1 if failures else 0)
 

@@ -84,9 +84,13 @@ def typing_ui(v, uid, at, end, bg="light", *, prompt, button="Go", steps=(), res
     js += f"tl.fromTo('#{uid}_cr',{{opacity:1}},{{opacity:0,duration:0.5,ease:'steps(1)',repeat:{max(1, int((clk - t0) / 0.5))},yoyo:true}},{t0});\n"
     js += f"tl.set('#{uid}_cr',{{opacity:0}},{clk});\n"
     js += f"tl.set('#{uid}_cu',{{opacity:1,x:{cstart[0] - (bx + bw // 2 - 8)},y:{cstart[1] - (by_ + bh // 2 - 4)}}},{round(c_in - 0.01, 3)});\n"
-    js += f"tl.to('#{uid}_cu',{{x:0,y:0,duration:0.62,ease:SPRING(9,1)}},{c_in});\n"
+    # the cursor travels on a gentle arc (a hand does not move in a straight line): position = the straight line plus a sideways bulge that peaks mid-way
+    sx, sy = cstart[0] - (bx + bw // 2 - 8), cstart[1] - (by_ + bh // 2 - 4)
+    js += (f"{{const o={{u:0}},L=Math.hypot({sx},{sy})||1,nx=-{sy}/L,ny={sx}/L;tl.to(o,{{u:1,duration:0.62,ease:SPRING(9,1),onUpdate:()=>{{const u=o.u,b=Math.sin(Math.PI*Math.max(0,Math.min(1,u)))*0.09*L;"
+           f"gsap.set('#{uid}_cu',{{x:{sx}*(1-u)+nx*b,y:{sy}*(1-u)+ny*b}});}}}},{c_in});}}\n")
     js += (f"tl.to('#{uid}_bt',{{scale:0.93,duration:0.08,ease:'power2.out'}},{clk});tl.to('#{uid}_bt',{{scale:1,duration:{v.sp(0.3)},ease:SPRING(18,0.6)}},{round(clk + 0.08, 3)});\n"
            f"tl.fromTo('#{uid}_rip',{{opacity:0.9,scale:0.2}},{{opacity:0,scale:1.6,duration:0.45,ease:'power2.out'}},{clk});\n"
+           f"tl.to('#{uid}_cu',{{scale:0.86,duration:0.07,ease:'power2.out'}},{round(clk - 0.06, 3)});tl.to('#{uid}_cu',{{scale:1,duration:0.18,ease:SPRING(18,0.6)}},{round(clk + 0.04, 3)});\n"
            f"tl.to('#{uid}_cu',{{opacity:0,duration:0.25}},{round(clk + 0.5, 3)});\n")
     for i, st in enumerate(steps):
         js += v.enter(f"#{uid}_s{i}", s_t[i], "rise", idx=i)

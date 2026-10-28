@@ -56,7 +56,7 @@ def runs(flags: list[bool], times: list[float]) -> list[tuple[float, float]]:
     return out
 
 
-def analyse(data: dict, events: list[dict], platform: str, slop: float = 2.0) -> list[dict]:
+def analyse(data: dict, events: list[dict], platform: str, slop: float = 2.0, region: list[int] | None = None) -> list[dict]:
     W, H, DUR = data["info"]["w"], data["info"]["h"], data["info"]["dur"]
     fps = data["fps"]
     scale = W / 1080
@@ -95,6 +95,16 @@ def analyse(data: dict, events: list[dict], platform: str, slop: float = 2.0) ->
             for a, b in runs(near, times):
                 if b - a >= 0.5:
                     add("warn", "edge", f'"{text[:40]}" is within 24 px of the frame edge from {a:.2f}s to {b:.2f}s', a, b)
+        # 1b footage mode: text must stay inside the region the plan gave the clip (the rest of the frame is the speaker's)
+        if region:
+            rx0, ry0, rx1, ry1 = region[0] - 28 - slop, region[1] - 28 - slop, region[2] + 28 + slop, region[3] + 28 + slop
+            outside = [bool(readable(it) and not bleed and (it["x"] < rx0 or it["x"] + it["w"] > rx1 or it["y"] < ry0 or it["y"] + it["h"] > ry1)) for it in seq]
+            for a, b in runs(outside, times):
+                if b - a >= 0.2:
+                    worst = max((i for i in seq if i and readable(i)), key=lambda i: max(rx0 - i["x"], i["x"] + i["w"] - rx1, ry0 - i["y"], i["y"] + i["h"] - ry1))
+                    over = max(rx0 - worst["x"], worst["x"] + worst["w"] - rx1, ry0 - worst["y"], worst["y"] + worst["h"] - ry1)
+                    add("error", "outside-region", f'"{text[:40]}" is {over:.0f} px outside the region this clip may use ({region}) from {a:.2f}s to {b:.2f}s: the region is too small for this component, '
+                        f'use a bigger region or a component with less on screen', a, b)
         # 2 platform UI zone
         if zone:
             def in_zone(it):
@@ -196,7 +206,9 @@ def run(project: Path, platform: str, fps: int) -> tuple[list[dict], dict]:
     data = json.loads(out.read_text())
     tl = project / "timeline.json"
     events = json.loads(tl.read_text()).get("events", []) if tl.exists() else []
-    issues = analyse(data, events, platform)
+    sbp = project / "storyboard.json"
+    region = json.loads(sbp.read_text()).get("region") if sbp.exists() else None
+    issues = analyse(data, events, platform, region=region)
     # warnings a person has accepted on purpose (storyboard beat: "accept": {"read-time": "why"}) are kept in the report but no longer count
     man = project / "kit_manifest.json"
     if man.exists():

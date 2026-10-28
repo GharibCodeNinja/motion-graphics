@@ -46,6 +46,12 @@ EXAMPLES = {
     "cutout_parallax": ({"cutout": "assets/images/mug-cutout.png", "words": ["خريف", "مميز"], "caption": "يدوي"}, "light", 4.0),
     "typing_ui": ({"prompt": "خطط لإطلاق متجري", "button": "ابدأ", "steps": ["بدور على جمهورك", "بكتب الخطة"], "result": "الخطة جاهزة"}, "dark", 8.0),
     "signature_visual": ({"kind": "cubes", "caption": "بنينا كل حاجة"}, "dark", 4.0),
+    "kinetic_triplet": ({"words": ["أسرع", "أأمن", "أبسط"]}, "dark", 4.0),
+    "tilted_card": ({"title": "خطة", "toggle": "تلقائي", "button": "شغّل", "done": "تم", "progress": "جاري", "toast": "جاهز"}, "dark", 6.0),
+    "chart_reveal": ({"kind": "bars", "data": [{"label": "أ", "value": 10}, {"label": "ب", "value": 25}, {"label": "ج", "value": 40}]}, "light", 4.0),
+    "logo_cloud": ({"text": "بيشتغل مع أدواتك", "items": [{"name": n} for n in ("أ", "ب", "ج", "د", "هـ", "و")]}, "light", 4.0),
+    "rotating_word": ({"before": "اعمل", "words": ["بحثك", "تقاريرك"], "after": "هنا"}, "dark", 4.0),
+    "hero_journey": ({"stations": [{"kind": "toggle", "label": "الوكيل"}, {"kind": "stack", "items": ["كتابة", "معاينة"]}, {"kind": "button", "label": "انشر", "done": "تم"}]}, "dark", 9.0),
 }
 
 

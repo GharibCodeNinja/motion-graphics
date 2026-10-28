@@ -51,10 +51,11 @@ def make_variant(slug: str, vid: str) -> Path:
     return dest
 
 
-def render_one(proj: Path, out: Path, workers: int, quality: str) -> dict:
+def render_one(proj: Path, out: Path, workers: int, quality: str, fps: int | None = None) -> dict:
     t0 = time.time()
     log = out.with_suffix(".log")
-    r = subprocess.run(["npx", "-y", HF, "render", "-o", str(out), "-w", str(workers), "-q", quality], cwd=proj, capture_output=True, text=True)
+    cmd = ["npx", "-y", HF, "render", "-o", str(out), "-w", str(workers), "-q", quality] + (["-f", str(fps)] if fps else [])
+    r = subprocess.run(cmd, cwd=proj, capture_output=True, text=True)
     log.write_text(r.stdout + r.stderr)
     ok = r.returncode == 0 and out.exists()
     info = {}
@@ -74,6 +75,7 @@ def main() -> None:
     ap.add_argument("--make-variant")
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--quality", default="standard", choices=["draft", "standard", "high"])
+    ap.add_argument("--fps", type=int, help="frame rate of the render (default: the composition's, 30). 60 is smoother for fast motion; check the platform accepts it. Combine with scripts/motion_blur.py --fps 60 for a 60 fps blurred version (240 fps capture)")
     ap.add_argument("--skip-qa", action="store_true", help="render even if the frame QA finds errors")
     ap.add_argument("--platform", default="reels", choices=["reels", "none"], help="interface zones the frame QA keeps text out of (vertical videos)")
     a = ap.parse_args()
@@ -100,7 +102,7 @@ def main() -> None:
             if errs:
                 sys.exit(f"[qa] not rendering {tdir.name}: fix the errors above (or pass --skip-qa)")
     if not a.variants:
-        res = [render_one(main_dir, renders / f"{a.slug}.mp4", 4, a.quality)]
+        res = [render_one(main_dir, renders / f"{a.slug}.mp4", 4, a.quality, a.fps)]
     else:
         ids = [v.strip() for v in a.variants.split(",") if v.strip()]
         for v in ids:
@@ -110,7 +112,7 @@ def main() -> None:
         print(f"[render] {len(ids)} variants, {conc} at a time (free memory about {free_gb():.1f} GB)")
         workers = 2 if conc > 1 else 4
         with ThreadPoolExecutor(conc) as ex:
-            res = list(ex.map(lambda v: render_one(main_dir / "variants" / v, renders / f"{a.slug}--{v}.mp4", workers, a.quality), ids))
+            res = list(ex.map(lambda v: render_one(main_dir / "variants" / v, renders / f"{a.slug}--{v}.mp4", workers, a.quality, a.fps), ids))
     for r in res:
         print(("OK   " if r["ok"] else "FAIL ") + json.dumps(r))
     if any(r["ok"] for r in res):                      # every finished render is copied into output/<slug>/ (one folder per project)

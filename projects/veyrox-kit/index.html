@@ -490,7 +490,7 @@ const BG = [[0.0, "#04141C"], [1.736, "#CFF3FF"], [2.235, "#04141C"], [2.734, "#
 const tl = gsap.timeline({paused:true});
 const q = (s) => document.querySelector(s);
 tl.set('#cam',{x:0,y:0},0); tl.set('#flash',{opacity:0},0);
-BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
+if (document.getElementById('bg')) BG.forEach(([t,c]) => tl.set('#bg',{backgroundColor:c},t));
 const slam = (sel,t,from=1.4,dur=0.1) => tl.fromTo(sel,{scale:from,opacity:0},{scale:1,opacity:1,duration:dur,ease:'power4.out'},t);
 const kick = (t,a=10,k=0) => tl.fromTo('#cam',{x:(k%2?1:-1)*a,y:((k%3)-1)*a*0.5},{x:0,y:0,duration:0.14,ease:'power3.out'},t);
 const flash = (t,a=0.5,d=0.1) => tl.fromTo('#flash',{opacity:a},{opacity:0,duration:d,ease:'power2.out'},t);

@@ -14,10 +14,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 
 failures: list[str] = []
+PYM = [sys.executable, "-W", "ignore"]
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
@@ -100,6 +103,15 @@ def main() -> None:
         ratio, n = sharpness_ratio(sharp, out)
         check("blur removes edge energy on the fastest-moving frames", ratio < 0.97 and n >= 3, f"ratio {ratio:.2f} over {n} frames")
         check("the sharp render is left alone", sharp.exists() and sharp.stat().st_size > 1000)
+        r60 = subprocess.run(PYM + [str(ROOT / "scripts" / "render_variants.py"), "_selftest_motion_blur", "--skip-qa", "--fps", "60", "--quality", "draft"], capture_output=True, text=True)
+        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", str(B / "renders" / "_selftest_motion_blur.mp4")], capture_output=True, text=True)
+        check("render_variants --fps 60 makes a 60 fps video", pr.stdout.strip() == "60/1", pr.stdout.strip() or (r60.stderr or r60.stdout)[-120:])
+    # the loop check on synthetic frames
+    from loop_check import difference
+    same = np.full((540, 960, 3), 40, np.uint8)
+    other = same.copy()
+    other[:, 480:] = 220
+    check("loop check: identical frames differ by 0, a half-changed frame by a lot", difference(same, same.copy()) < 0.01 and difference(same, other) > 60, f"{difference(same, other):.0f}")
     print(f"[motion] {'PASS' if not failures else 'FAIL: ' + ', '.join(failures)}")
     sys.exit(1 if failures else 0)
 

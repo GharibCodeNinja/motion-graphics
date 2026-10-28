@@ -169,7 +169,9 @@ def brand_colors(colors: list[str]) -> dict[str, str]:
         return {}
     lum = lambda c: colorsys.rgb_to_hls(*(int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)))
     dark, light = min(cs, key=lambda c: lum(c)[1]), max(cs, key=lambda c: lum(c)[1])
-    rest = sorted((c for c in cs if c not in (dark, light)), key=lambda c: -lum(c)[2] * (1 - abs(lum(c)[1] - 0.5)))
+    rest = [c for c in cs if c not in (dark, light)]
+    vivid = [c for c in rest if lum(c)[2] >= 0.2 and 0.1 <= lum(c)[1] <= 0.9]      # near-white, near-black and grey colours do not compete for the accent roles
+    rest = sorted(vivid or rest, key=lambda c: -lum(c)[2] * (1 - abs(lum(c)[1] - 0.5)))
     out = {"dark": dark, "light": light, "ink": dark, "white": light}
     if rest:
         rest.sort(key=lambda c: -(contrast(c, dark) >= 3))

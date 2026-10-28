@@ -79,7 +79,8 @@ def build(project: Path, vendor: bool = True) -> tuple[Video, list[dict]]:
     w, h = (1080, 1920) if sb.get("format", "9:16") == "9:16" else ((1080, 1080) if sb["format"] == "1:1" else (1920, 1080))
     video_t = resolve_treatment(sb.get("treatment"))
     v = Video(project, duration, w=w, h=h, grid=grid, colors=sb.get("colors"), font=sb.get("font", "Alexandria"), lang=sb.get("language", "ar"),
-              direction=sb.get("direction", "rtl"), title=sb.get("title", project.name), legacy_layout=bool(sb.get("legacy_layout", False)), treatment=video_t)
+              direction=sb.get("direction", "rtl"), title=sb.get("title", project.name), legacy_layout=bool(sb.get("legacy_layout", False)), treatment=video_t,
+              transparent=bool(sb.get("transparent", False)), region=sb.get("region"))
     beats = sb["beats"]
     manifest = []
     used: list[dict] = []
@@ -157,6 +158,10 @@ def main() -> None:
             if near[0]["similarity"] >= 0.55:
                 msg += ": too close; change the treatment or the story structure (python scripts/mix.py suggest)"
             print(msg)
+    if json.loads((project / "storyboard.json").read_text()).get("loop"):          # a looping video: the last frame must look like the first
+        from loop_check import check as loop_check
+        d, ok = loop_check(project)
+        print(f"[kit] loop: first and last frame differ by {d:.1f} of 255: " + ("the seam will not jump" if ok else "WARNING: the loop will visibly jump at the seam (end on the opening look: see scripts/loop_check.py)"))
     if not a.no_qa:
         from frame_qa import run
         issues, _ = run(project, a.platform, 25)

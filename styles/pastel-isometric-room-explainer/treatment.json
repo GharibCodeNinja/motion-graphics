@@ -1,0 +1,54 @@
+{
+ "id": "pastel-isometric-room-explainer",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#2B2346",
+  "bg_light": "#F8E9F1",
+  "ink": "#2B2346",
+  "accent": "#FF8FB1",
+  "accent2": "#7FD6C2",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "400",
+  "case": "upper",
+  "tracking": 0.1,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "pop",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.2,
+  "hit": 1.15,
+  "stagger": 0.12,
+  "camera": "static",
+  "energy": 4
+ },
+ "shape": {
+  "language": "round",
+  "radius": 22,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "slide"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#fbfbfb",
+  "#e3dfe2",
+  "#d2c8ae",
+  "#e56263"
+ ]
+}

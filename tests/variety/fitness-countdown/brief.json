@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "fitness"
+ ],
+ "topic": "fitness app, three habits video",
+ "tone": [
+  "energetic",
+  "bold",
+  "motivating"
+ ],
+ "energy": 9,
+ "format": "9:16",
+ "language": "en",
+ "duration_s": 16,
+ "voiceover": false
+}

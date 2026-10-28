@@ -1,0 +1,26 @@
+{
+ "_simulation": "Kiln & Clay is a FICTIONAL client invented to test the /video flow end to end. Every answer below was made up by the assistant playing both sides; nothing here is real. Images are illustrations drawn by tests/dummy_client/make_assets.py.",
+ "answers": {
+  "client": "Kiln & Clay (simulated)",
+  "business": "A small ceramics studio that hand-throws stoneware mugs and bowls in small batches and sells them through its own online shop.",
+  "goal": "Announce a limited launch (the autumn drop) and get people to set a reminder for the shop opening.",
+  "audience": "Gift buyers and handmade lovers, 25 to 45, who scroll Instagram Reels in the evening and already follow small makers.",
+  "platform": "Instagram Reels",
+  "format": "9:16",
+  "duration_s": 22,
+  "offer_or_message": "The autumn drop: 40 hand-thrown mugs in three glazes (teal, cream, terracotta). One small batch. Date and price: [to confirm].",
+  "cta": "Save the date: link in bio.",
+  "tone": ["warm", "handmade"],
+  "energy": 4,
+  "niches": ["e-commerce-and-retail"],
+  "topic": "handmade ceramic mug limited launch",
+  "voiceover": false,
+  "music": "pick for me: soft and warm, a gentle build, no hard drop",
+  "brand": {"colors": ["#C8643B", "#F3E9DC", "#2A2320", "#2F6F6B", "#E3A857"], "fonts": [], "logo": "", "name_to_show": "Kiln & Clay"},
+  "assets_available": ["kiln.png", "wheel.png", "shelf.png", "mug-cutout.png", "backdrop.png"],
+  "references_liked": [],
+  "must_include": ["40 pieces", "three glazes", "the date as a placeholder until confirmed"],
+  "must_avoid": ["discount language", "claims about temperature or materials that were not supplied"],
+  "avoid_styles": []
+ }
+}

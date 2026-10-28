@@ -1,0 +1,184 @@
+{
+ "duration_s": 22.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "whoosh_s",
+   "label": "Fresh from"
+  },
+  {
+   "t": 0.6,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "whoosh_s",
+   "label": "the kiln"
+  },
+  {
+   "t": 2.4,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "wipe"
+  },
+  {
+   "t": 2.45,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 2.714,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Out of the fire"
+  },
+  {
+   "t": 4.6,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "brush",
+   "label": "tear"
+  },
+  {
+   "t": 4.65,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 4.914,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Shaped by hand"
+  },
+  {
+   "t": 6.8,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "wipe"
+  },
+  {
+   "t": 6.85,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "whoosh_s",
+   "label": "Autumn"
+  },
+  {
+   "t": 7.03,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "whoosh_s",
+   "label": "Drop"
+  },
+  {
+   "t": 7.51,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 8.11,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Hand-thrown stoneware"
+  },
+  {
+   "t": 8.17,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime"
+  },
+  {
+   "t": 11.35,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "suck",
+   "label": "iris"
+  },
+  {
+   "t": 11.45,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 11.67,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Teal. Cream. Terracotta."
+  },
+  {
+   "t": 14.2,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "wipe"
+  },
+  {
+   "t": 14.26,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "chime_big"
+  },
+  {
+   "t": 14.3,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 14.54,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 14.78,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 15.02,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 15.26,
+   "kind": "click",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 17.2,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "brush",
+   "label": "tear"
+  },
+  {
+   "t": 17.26,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "whoosh_s",
+   "label": "Save the date"
+  },
+  {
+   "t": 17.86,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "whoosh_s",
+   "label": "[date to confirm]"
+  }
+ ]
+}

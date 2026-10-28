@@ -20,6 +20,7 @@ from common import ROOT
 
 PY = [str(ROOT / ".venv" / "bin" / "python"), "-W", "ignore"]
 P = ROOT / "projects" / "_selftest_kit"
+DUMMY = ROOT / "projects" / "_selftest_kit_dummy"        # the dummy client's drawn pictures, made once per run
 fails: list[str] = []
 
 # component -> (params, bg, seconds, grid)
@@ -34,6 +35,17 @@ EXAMPLES = {
     "silhouette_calm": ({"word": "من غير وجع دماغ"}, "#270442", 2.4),
     "cta_comment": ({"top_text": "سيب كومنت", "keyword": "ابدأ", "line_a": "وخد", "line_b": "تجربتك المجانية"}, "dark", 2.8),
     "end_card": ({"keyword": "ابدأ"}, "dark", 3.0),
+    # treatment-native and media components (built here without a treatment, which exercises their defaults; selftest_treatments / selftest_media cover real treatments)
+    "statement": ({"lines": ["كل يوم", "نفس الشغل"], "emph": 1}, "dark", 3.0),
+    "list_reveal": ({"title": "ليه ينفع", "items": ["أسرع", "أبسط", "أوضح"]}, "light", 3.4),
+    "stat_reveal": ({"value": "240%", "label": "رقم تجريبي"}, "dark", 3.0),
+    "ui_card": ({"title": "النهارده", "rows": ["رد", "سجل", "ابعت"], "active": 1, "caption": "بضغطة"}, "light", 3.4),
+    "compare_split": ({"before": "ساعات شغل", "after": "دقايق بس"}, "dark", 3.4),
+    "quote_card": ({"lines": ["بيشتغل", "وخلاص"], "who": "اسم تجريبي"}, "light", 3.4),
+    "media_window": ({"image": "assets/images/kiln.png", "caption": "من النار"}, "dark", 3.0),
+    "cutout_parallax": ({"cutout": "assets/images/mug-cutout.png", "words": ["خريف", "مميز"], "caption": "يدوي"}, "light", 4.0),
+    "typing_ui": ({"prompt": "خطط لإطلاق متجري", "button": "ابدأ", "steps": ["بدور على جمهورك", "بكتب الخطة"], "result": "الخطة جاهزة"}, "dark", 8.0),
+    "signature_visual": ({"kind": "cubes", "caption": "بنينا كل حاجة"}, "dark", 4.0),
 }
 
 
@@ -49,6 +61,9 @@ def make(storyboard: dict, copy_assets: bool = True) -> None:
     (P / "storyboard.json").write_text(json.dumps(storyboard, ensure_ascii=False))
     if copy_assets:
         shutil.copytree(ROOT / "projects" / "veyrox-kit" / "assets" / "images", P / "assets" / "images")
+        if DUMMY.exists():
+            for f in (DUMMY / "assets" / "images").glob("*.png"):
+                shutil.copy(f, P / "assets" / "images" / f.name)
     for f in ("hyperframes.json", "package.json", "meta.json"):
         shutil.copy(ROOT / "projects" / "veyrox-kit" / f, P / f)
 
@@ -67,7 +82,9 @@ def main() -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
     from hfkit import COMPONENTS
     check("every registered component has an example in this test", set(EXAMPLES) == set(COMPONENTS), f"missing: {sorted(set(COMPONENTS) - set(EXAMPLES))}")
-    # 1. isolation
+    # 1. isolation (the media components need pictures: the dummy client's drawn assets)
+    DUMMY.mkdir(parents=True, exist_ok=True)
+    run(PY + [str(ROOT / "tests" / "dummy_client" / "make_assets.py"), str(DUMMY)])
     for name, (params, bg, secs) in EXAMPLES.items():
         make(single(name, params, bg, secs))
         r = run(PY + [str(ROOT / "scripts" / "kit_build.py"), str(P), "--no-vendor"])

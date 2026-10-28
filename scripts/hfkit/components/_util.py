@@ -37,3 +37,46 @@ UI_CSS = """
 .tick{display:block;width:44px;height:44px;border-radius:50%;background:@ACCENT2@;position:relative;margin-right:auto}
 .tick:after{content:"";position:absolute;left:12px;top:8px;width:12px;height:22px;border:solid @DARK@;border-width:0 6px 6px 0;transform:rotate(40deg)}
 """
+
+
+def rgba(hex_color: str, a: float) -> str:
+    h = hex_color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r},{g},{b},{a})"
+
+
+def contrast(a: str, b: str) -> float:
+    la, lb = luminance(a) + 0.05, luminance(b) + 0.05
+    return max(la, lb) / min(la, lb)
+
+
+def readable(v, bg: str, *prefs: str, minimum: float = 3.0) -> str:
+    """The first palette colour among `prefs` that reads on `bg` (contrast >= minimum); falls back to black or white."""
+    base = v.color(bg)
+    for p in prefs:
+        if contrast(v.color(p), base) >= minimum:
+            return p
+    return "#111111" if luminance(base) > 0.5 else "#FFFFFF"
+
+
+def image_size(path) -> tuple[int, int]:
+    """(width, height) of a PNG or JPEG file, read from its header (no imaging library needed)."""
+    import struct
+    from pathlib import Path
+    b = Path(path).read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", b[16:24])
+    if b[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(b):
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    raise ValueError(f"{path}: not a PNG or JPEG file")

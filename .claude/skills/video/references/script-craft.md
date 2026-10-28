@@ -51,5 +51,7 @@ Offer: accept, regenerate (a genuinely different angle, not a reword), or edit a
 - If total length is fixed, cut a benefit beat before squeezing a demo; a rushed demo teaches nothing.
 - When the client asks for a beat to be longer, treat it as a script edit: write the next version, show the new beat times, and move everything after it.
 
+- A typed prompt (the `typing_ui` component) runs at about 22 characters per second; budget `characters / 22` seconds for the typing, 1.1 s for the click, 0.75 s per step and 1.3 s for the result, so a 25-character prompt with 3 steps is a 7 to 8 s beat. The component refuses a beat that is too short and says how long it needs.
+
 ## The visual concept column
 Every beat needs a visual concept that names a picture tied to THOSE words (not a generic motif): "scale" shows coins piling and shops multiplying; "without the headache" shows a stressed figure relaxing. If the concept would fit under any heading it is decoration; rewrite it. The concept is what the client approves in the animatic (`SKILL.md`, Stage 4b), so write it for a non-designer in one sentence.

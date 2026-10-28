@@ -1,0 +1,54 @@
+{
+ "id": "neon-isometric-scene-loop",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#230C54",
+  "bg_light": "#E9E1FA",
+  "ink": "#230C54",
+  "accent": "#860FD6",
+  "accent2": "#44A3DB",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "600",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "pop",
+  "exit": "cut",
+  "ease": "smooth",
+  "speed": 1.1,
+  "hit": 1.15,
+  "stagger": 0.2,
+  "camera": "drift",
+  "energy": 6
+ },
+ "shape": {
+  "language": "round",
+  "radius": 20,
+  "stroke": 3,
+  "motif": "none"
+ },
+ "depth": "neon",
+ "layout": "diagonal",
+ "transitions": [
+  "slide"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#860fd6",
+  "#230c54",
+  "#a15bd4",
+  "#e6cdc1"
+ ]
+}

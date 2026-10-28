@@ -1,0 +1,108 @@
+"""Self-test of the motion vocabulary: spring easing, the push camera, the viewfinder HUD, carried-shape transitions, Lucide icons, typing_ui, signature_visual,
+and the motion-blur render.
+
+    python scripts/selftest_motion.py [--no-blur]
+
+Each treatment feature is built on the sample video and checked in the generated page (and by the frame QA: 0 errors; `hyperframes check` for the new components).
+Refusals are tested too: a typing scene that is too short, an icon that is not vendored, an unknown visual kind. The blur test renders a short project at 4 sub-frames
+and requires that the fastest-moving frames lose edge energy, that duration and frame rate are kept, and that the sharp render is untouched.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT  # noqa: E402
+
+failures: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    print(f"  {'ok  ' if ok else 'FAIL'} {name}" + (f": {detail}" if detail else ""))
+    if not ok:
+        failures.append(name)
+
+
+def hf_check(project: Path) -> tuple[bool, str]:
+    r = subprocess.run(["npx", "-y", "hyperframes@0.8.189", "check"], cwd=project, capture_output=True, text=True)
+    bad = [l.strip()[:140] for l in (r.stdout + r.stderr).splitlines() if "✗" in l]
+    return r.returncode == 0 and not bad, "; ".join(bad[:2])
+
+
+def main() -> None:
+    from frame_qa import run as qa_run
+    from kit_build import build
+    from mix_preview import run as preview
+    # 1. treatment features, each on the sample video
+    for sid, needle, what in (("flat-icon-explainer-short", "SPRING(14,0.8)", "spring easing"), ("clean-grey-ui-card-explainer", "transformOrigin:'0 0'", "push camera"),
+                              ("showreel-montage", "SCENE 03 / 07", "viewfinder HUD"), ("flat-object-morph-journey", "carry", "carried-shape transition")):
+        r = preview(sid, {}, "en", "9:16", qa=True, sheet=False)
+        proj = Path(r["project"])
+        html = (proj / "index.html").read_text() + (proj / "timeline.json").read_text()
+        check(f"{what} ({sid}): present in the page", needle in html)
+        check(f"{what}: frame QA", not r["errors"], "; ".join(e["message"][:90] for e in r["errors"][:2]))
+        ok, why = hf_check(proj)
+        check(f"{what}: HyperFrames check", ok, why)
+    # 2. new components, icons
+    P = ROOT / "projects" / "_selftest_motion"
+    P.mkdir(parents=True, exist_ok=True)
+    sb = {"title": "motion test", "format": "9:16", "language": "en", "direction": "ltr", "treatment": {"primary": "dark-glow-glass-ui-voiceover-promo"}, "grid": {"period": 0.5}, "duration": "31.0",
+          "beats": [
+              {"id": "typing", "component": "typing_ui", "at": 0, "end": 9.5, "bg": "dark", "concept": "typing", "params": {"prompt": "Plan a launch for my shop", "button": "Generate", "steps": ["Finding your audience", "Writing the plan", "Booking the posts"], "result": "Your plan is ready"}},
+              {"id": "cubes", "component": "signature_visual", "at": 9.5, "end": 14.0, "bg": "dark", "concept": "cubes", "params": {"kind": "cubes", "caption": "Built block by block"}},
+              {"id": "parts", "component": "signature_visual", "at": 14.0, "end": 18.5, "bg": "light", "concept": "particles", "params": {"kind": "particles"}},
+              {"id": "blob", "component": "signature_visual", "at": 18.5, "end": 23.0, "bg": "dark", "concept": "blob", "params": {"kind": "blob", "caption": "Flexible by design"}},
+              {"id": "list", "component": "list_reveal", "at": 23.0, "end": 27.0, "bg": "light", "concept": "icons in markers", "params": {"title": "Why it works", "items": ["Faster", "Safer", "Clearer"], "icons": ["zap", "shield-check", "search"]}},
+              {"id": "ui", "component": "ui_card", "at": 27.0, "end": 31.0, "bg": "dark", "concept": "icon rows", "params": {"title": "Today", "rows": [{"text": "Reply", "icon": "message-circle"}, {"text": "Book", "icon": "calendar"}, {"text": "Send", "icon": "send"}], "active": 1}}]}
+    (P / "storyboard.json").write_text(json.dumps(sb, indent=1))
+    build(P, vendor=False)
+    issues, _ = qa_run(P, "reels", 25)
+    errs = [i for i in issues if i["severity"] == "error"]
+    check("typing_ui, signature_visual (3 kinds), icons: frame QA", not errs, "; ".join(e["message"][:90] for e in errs[:2]))
+    html = (P / "index.html").read_text()
+    icons = json.loads((ROOT / "scripts" / "hfkit" / "icons" / "lucide.json").read_text())["icons"]
+    check("Lucide icons are drawn (list markers and ui rows)", all(icons[n] in html for n in ("zap", "shield-check", "message-circle", "calendar")))
+    ok, why = hf_check(P)
+    check("new components: HyperFrames check", ok, why)
+    # 3. refusals
+    def refuses(beat: dict, needle: str, name: str) -> None:
+        bad = dict(sb)
+        bad["beats"] = [beat]
+        bad["duration"] = str(beat["end"])
+        (P / "storyboard.json").write_text(json.dumps(bad))
+        try:
+            build(P, vendor=False)
+            check(name, False, "it built")
+        except SystemExit as e:
+            check(name, needle in str(e), str(e)[:110])
+    refuses({"id": "t", "component": "typing_ui", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"prompt": "A fairly long prompt to type out", "steps": ["a", "b", "c"]}}, "needs at least", "a typing scene that is too short is refused")
+    refuses({"id": "l", "component": "list_reveal", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"items": ["a", "b"], "icons": ["not-an-icon", "zap"]}}, "not vendored", "an icon that is not vendored is refused")
+    refuses({"id": "s", "component": "signature_visual", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"kind": "fireworks"}}, "must be one of", "an unknown visual kind is refused")
+    # 4. motion blur
+    if "--no-blur" not in sys.argv:
+        from motion_blur import render_blur, sharpness_ratio
+        B = ROOT / "projects" / "_selftest_motion_blur"
+        B.mkdir(parents=True, exist_ok=True)
+        (B / "storyboard.json").write_text(json.dumps({"title": "blur", "format": "9:16", "language": "en", "direction": "ltr", "treatment": {"primary": "mono-beat-flip-kinetic-type"}, "grid": {"period": 0.5},
+                                                      "duration": "4.0", "beats": [{"id": "a", "component": "statement", "at": 0, "end": 2.0, "bg": "dark", "concept": "x", "params": {"lines": ["Fast", "motion"], "emph": 1}},
+                                                                                   {"id": "b", "component": "statement", "at": 2.0, "end": 4.0, "bg": "light", "concept": "x", "params": {"lines": ["Blurred", "edges"], "emph": 1}}]}))
+        build(B, vendor=False)
+        (B / "renders").mkdir(exist_ok=True)
+        sharp = B / "renders" / "sharp.mp4"
+        r = subprocess.run(["npx", "-y", "hyperframes@0.8.189", "render", "-o", str(sharp), "-q", "draft"], cwd=B, capture_output=True, text=True)
+        check("sharp render works", r.returncode == 0 and sharp.exists(), "" if sharp.exists() else (r.stderr or "")[-120:])
+        out = B / "renders" / "blur.mp4"
+        info = render_blur(B, out, samples=4, shutter=180, fps=30, quality="draft")
+        check("blurred render keeps duration and frame rate", abs(info["duration"] - 4.0) < 0.15 and info["fps"] == "30/1", f"{info['duration']} s, {info['fps']}")
+        ratio, n = sharpness_ratio(sharp, out)
+        check("blur removes edge energy on the fastest-moving frames", ratio < 0.97 and n >= 3, f"ratio {ratio:.2f} over {n} frames")
+        check("the sharp render is left alone", sharp.exists() and sharp.stat().st_size > 1000)
+    print(f"[motion] {'PASS' if not failures else 'FAIL: ' + ', '.join(failures)}")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

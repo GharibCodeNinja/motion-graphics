@@ -14,7 +14,7 @@ import sys
 from common import ROOT
 
 PROJECTS = ROOT / "projects"
-STAGES = ["brief", "script", "assets", "style", "audio", "build", "render", "done"]
+STAGES = ["brief", "script", "assets", "style", "treatment", "audio", "build", "render", "done"]
 
 
 def main() -> None:

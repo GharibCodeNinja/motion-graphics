@@ -1,0 +1,55 @@
+{
+ "id": "glass-orb-3d-brand-film",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#070B22",
+  "bg_light": "#E8EEFF",
+  "ink": "#070B22",
+  "accent": "#5B7CFF",
+  "accent2": "#9B6BFF",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "300",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "rise",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.6,
+  "hit": 1.05,
+  "stagger": 0.15,
+  "camera": "drift",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 44,
+  "stroke": 2,
+  "motif": "none"
+ },
+ "depth": "glass",
+ "layout": "bottom",
+ "transitions": [
+  "flash",
+  "zoom"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.35,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#f0f2fb",
+  "#040510",
+  "#b0afef",
+  "#1f1868"
+ ]
+}

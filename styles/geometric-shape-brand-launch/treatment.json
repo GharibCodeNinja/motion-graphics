@@ -1,0 +1,55 @@
+{
+ "id": "geometric-shape-brand-launch",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#17402A",
+  "bg_light": "#F4EBD0",
+  "ink": "#17402A",
+  "accent": "#4CBF6B",
+  "accent2": "#F47B20",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "rounded",
+  "weight": "700",
+  "case": "lower",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slide",
+  "exit": "cut",
+  "ease": "spring",
+  "speed": 1.1,
+  "hit": 1.2,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 999,
+  "stroke": 0,
+  "motif": "dots"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "carry",
+  "slide"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#f0edd3",
+  "#f0c1b0",
+  "#55bb6f",
+  "#362f2b"
+ ]
+}

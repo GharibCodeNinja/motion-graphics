@@ -6,6 +6,11 @@ help:
 	@echo "make doctor     check this machine and the libraries"
 	@echo "make test       run every self-test (about 4 minutes)"
 	@echo "make test-quick the fast subset"
+	@echo "make test-treatments  every style's treatment on the sample video (about 15 minutes)"
+	@echo "make test-motion       springs, push camera, HUD, carried transitions, icons, typing_ui, signature_visual, motion blur"
+	@echo "make test-sound        kick check, mono and encoded peak, licences, swaps, audition page, mix and sound report"
+	@echo "make test-media        media components, cut-out tool, transitions and the HyperFrames lint"
+	@echo "make test-variety     six different briefs must come out as six different videos"
 	@echo "make docs       regenerate the component reference"
 
 setup:
@@ -18,6 +23,26 @@ doctor:
 test:
 	$(PY) scripts/selftest_flow.py
 	$(PY) scripts/selftest_kit.py
+	$(PY) scripts/selftest_treatments.py --quick
+	$(PY) scripts/selftest_media.py
+	$(PY) scripts/selftest_motion.py
+	$(PY) scripts/selftest_sound.py
+	$(PY) scripts/selftest_variety.py
+
+test-motion:
+	$(PY) scripts/selftest_motion.py
+
+test-sound:
+	$(PY) scripts/selftest_sound.py
+
+test-media:
+	$(PY) scripts/selftest_media.py
+
+test-treatments:
+	$(PY) scripts/selftest_treatments.py
+
+test-variety:
+	$(PY) scripts/selftest_variety.py
 
 test-quick:
 	$(PY) scripts/selftest_qa.py

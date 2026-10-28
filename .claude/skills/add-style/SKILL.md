@@ -76,6 +76,8 @@ Record both labels, which also rebuilds `styles/index.json`, `niches/index.json`
   --topics "a,b,c" --kind <content-kind> --niche-source <source> --confidence <level> --summary "one line"
 ```
 
+**Treatment.** A new style also needs `styles/<style-id>/treatment.json`, the card's look as data so the `/video` kit can draw any scene in it and mix it with other styles (`.claude/skills/video/references/mixing-styles.md`). Copy a similar style's file (`scripts/seed_treatments.py` shows the evidence used for each axis) and fill the eight axes from the card's Typography, Motion language, Graphics, Colors and Transitions sections: palette (use the measured colours in `raw/<REF_ID>/measurements.json`), type family and case, motion (enter, ease, speed, camera, energy), shape language and motif, depth, layout, transitions, texture. Set `"edited": true` so the seed script never overwrites it. Check it with `.venv/bin/python scripts/doctor.py` (every style must have a valid treatment and stay distinct from the others), and look at it with `.venv/bin/python scripts/mix_preview.py <style-id>`. If the reference has an idea that is more than an axis (a signature transition, a text effect), say so: it is a candidate component.
+
 Report: style id and why; niche id and the evidence it came from (with confidence); the five most important style traits; low-confidence areas. Do not build a HyperFrames template here; that is a separate phase.
 
 ## 6. Audio: music and sound effects of the reference (automatic, then review)

@@ -1,0 +1,146 @@
+{
+ "title": "Kiln & Clay: the autumn drop",
+ "format": "9:16",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.6415,
+  "offset": 0.558,
+  "drop": 6.8
+ },
+ "vars": {},
+ "duration": "22.0",
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "at": 0,
+   "end": 2.4,
+   "bg": "dark",
+   "concept": "The hook: 'Fresh from the kiln' lands in two lines, the last in the accent colour, so the first frame already says what this is about.",
+   "params": {
+    "lines": [
+     "Fresh from",
+     "the kiln"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "kiln",
+   "component": "media_window",
+   "at": 2.4,
+   "end": 4.6,
+   "bg": "dark",
+   "concept": "The kiln glowing: the studio's own picture opens and pushes in slowly, so the viewer sees where the mugs come from.",
+   "params": {
+    "image": "assets/images/kiln.png",
+    "caption": "Out of the fire",
+    "label": "01",
+    "focus": [
+     50,
+     62
+    ]
+   }
+  },
+  {
+   "id": "wheel",
+   "component": "media_window",
+   "at": 4.6,
+   "end": 6.8,
+   "bg": "light",
+   "concept": "The wheel: clay taking shape under the maker's hands. Making is the proof of 'hand-thrown'.",
+   "params": {
+    "image": "assets/images/wheel.png",
+    "caption": "Shaped by hand",
+    "label": "02",
+    "focus": [
+     50,
+     60
+    ]
+   }
+  },
+  {
+   "id": "reveal",
+   "component": "cutout_parallax",
+   "at": 6.8,
+   "end": 11.4,
+   "bg": "light",
+   "concept": "The reveal: the hero mug rises in front of the giant words 'Autumn Drop', which drift behind it. The whole video builds to this frame.",
+   "params": {
+    "cutout": "assets/images/mug-cutout.png",
+    "backdrop": "assets/images/backdrop.png",
+    "words": [
+     "Autumn",
+     "Drop"
+    ],
+    "caption": "Hand-thrown stoneware",
+    "overlap": 0.38
+   }
+  },
+  {
+   "id": "shelf",
+   "component": "media_window",
+   "at": 11.4,
+   "end": 14.2,
+   "bg": "dark",
+   "concept": "The three glazes on the shelf: the colours are the point, so the caption names them. This beat comes from another style on purpose (circle frame, iris reveal) to break the rhythm before the numbers.",
+   "params": {
+    "image": "assets/images/shelf.png",
+    "caption": "Teal. Cream. Terracotta.",
+    "frame": "circle",
+    "focus": [
+     50,
+     40
+    ]
+   },
+   "style": "product-cutout-circle-wipe-ad"
+  },
+  {
+   "id": "count",
+   "component": "stat_reveal",
+   "at": 14.2,
+   "end": 17.2,
+   "bg": "dark",
+   "concept": "The number: 40 counts up. A small batch is the reason to act now.",
+   "params": {
+    "value": "40",
+    "label": "hand-thrown mugs",
+    "sub": "one small batch"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "statement",
+   "at": 17.2,
+   "end": 22.0,
+   "bg": "dark",
+   "concept": "The call to action holds for the last 4.8 s: 'Save the date' and the date as its own large line (a placeholder until the client confirms), then 'link in bio'.",
+   "params": {
+    "lines": [
+     "Save the date",
+     "[date to confirm]"
+    ],
+    "emph": [
+     0,
+     1
+    ],
+    "sub": "link in bio"
+   }
+  }
+ ],
+ "treatment": {
+  "primary": "grunge-paper-kinetic-type",
+  "borrow": {
+   "motion": "dark-glow-glass-ui-voiceover-promo"
+  }
+ },
+ "colors": {
+  "dark": "#2A2320",
+  "light": "#F3E9DC",
+  "ink": "#2A2320",
+  "white": "#F3E9DC",
+  "accent": "#E3A857",
+  "accent2": "#C8643B"
+ }
+}

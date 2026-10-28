@@ -1,0 +1,91 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "teaser / reveal",
+ "_option": "Faithful",
+ "title": "restaurant-teaser",
+ "format": "9:16",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "18.0",
+ "beats": [
+  {
+   "id": "q",
+   "component": "statement",
+   "at": 0,
+   "end": 3.0,
+   "bg": "dark",
+   "concept": "A hidden thing: the question.",
+   "params": {
+    "lines": [
+     "Something",
+     "is cooking"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "clue",
+   "component": "list_reveal",
+   "at": 3.0,
+   "end": 6.4,
+   "bg": "light",
+   "concept": "Clues, one at a time.",
+   "params": {
+    "title": "On the menu",
+    "items": [
+     "Fire",
+     "Smoke",
+     "Salt"
+    ]
+   }
+  },
+  {
+   "id": "when",
+   "component": "stat_reveal",
+   "at": 6.4,
+   "end": 9.6,
+   "bg": "dark",
+   "concept": "The date counts in (placeholder).",
+   "params": {
+    "value": "12",
+    "label": "days to opening",
+    "sub": "[date to confirm]"
+   }
+  },
+  {
+   "id": "name",
+   "component": "statement",
+   "at": 9.6,
+   "end": 13.0,
+   "bg": "light",
+   "concept": "The reveal: the name.",
+   "params": {
+    "lines": [
+     "[Brand name]",
+     "opens soon"
+    ],
+    "emph": 0
+   }
+  },
+  {
+   "id": "cta",
+   "component": "statement",
+   "at": 13.0,
+   "end": 18.0,
+   "bg": "dark",
+   "concept": "Where to follow.",
+   "params": {
+    "lines": [
+     "Save the date"
+    ],
+    "emph": 0,
+    "sub": "[handle]"
+   }
+  }
+ ]
+}

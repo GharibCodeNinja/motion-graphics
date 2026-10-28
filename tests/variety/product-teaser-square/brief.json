@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "technology products"
+ ],
+ "topic": "gadget launch teaser",
+ "tone": [
+  "sleek",
+  "futuristic",
+  "premium"
+ ],
+ "energy": 5,
+ "format": "1:1",
+ "language": "en",
+ "duration_s": 15,
+ "voiceover": false
+}

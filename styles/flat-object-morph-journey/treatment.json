@@ -1,0 +1,57 @@
+{
+ "id": "flat-object-morph-journey",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#1B3A1F",
+  "bg_light": "#FBF5E3",
+  "ink": "#2B2B2B",
+  "accent": "#4C8C2B",
+  "accent2": "#E58A2B",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "600",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "mask",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.6,
+  "hit": 1.05,
+  "stagger": 0.15,
+  "camera": "static",
+  "energy": 3
+ },
+ "shape": {
+  "language": "organic",
+  "radius": 60,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "carry",
+  "wipe"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#090d15",
+  "#f6fbfd",
+  "#acda56",
+  "#547231",
+  "#faf8eb",
+  "#e9e2c8"
+ ]
+}

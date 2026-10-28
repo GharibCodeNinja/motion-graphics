@@ -1,0 +1,264 @@
+{
+ "effects": [
+  {
+   "t": 0.0,
+   "kind": "pop",
+   "title": "Fast swipe zoom",
+   "added_db": 5.9,
+   "needed_db": 3.0,
+   "gain": 0.331,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 0.6,
+   "kind": "pop",
+   "title": "Air zoom vacuum",
+   "added_db": 4.2,
+   "needed_db": 3.0,
+   "gain": 0.341,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 2.4,
+   "kind": "transition",
+   "title": "Fast air transition sweep",
+   "added_db": 4.1,
+   "needed_db": 2.0,
+   "gain": 0.467,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 2.45,
+   "kind": "transition",
+   "title": "Fast air sweep transition",
+   "added_db": 4.7,
+   "needed_db": 2.0,
+   "gain": 0.295,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 2.714,
+   "kind": "pop",
+   "title": "Modern click box check",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.722,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 4.6,
+   "kind": "transition",
+   "title": "Short transition sweep",
+   "added_db": 5.5,
+   "needed_db": 2.0,
+   "gain": 0.551,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 4.65,
+   "kind": "transition",
+   "title": "Technology transition slide",
+   "added_db": 5.9,
+   "needed_db": 2.0,
+   "gain": 0.982,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 4.914,
+   "kind": "pop",
+   "title": "Light button",
+   "added_db": 4.8,
+   "needed_db": 3.0,
+   "gain": 0.198,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.85,
+   "kind": "pop",
+   "title": "Fast small sweep transition",
+   "added_db": 3.1,
+   "needed_db": 3.0,
+   "gain": 0.289,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 7.03,
+   "kind": "pop",
+   "title": "Futuristic slide",
+   "added_db": 5.3,
+   "needed_db": 3.0,
+   "gain": 0.287,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.8,
+   "kind": "transition",
+   "title": "Quick swoosh accent",
+   "added_db": 4.4,
+   "needed_db": 2.0,
+   "gain": 0.369,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 7.51,
+   "kind": "transition",
+   "title": "Fast transitions swoosh",
+   "added_db": 2.6,
+   "needed_db": 2.0,
+   "gain": 1.117,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 8.11,
+   "kind": "pop",
+   "title": "Interface device click",
+   "added_db": 4.2,
+   "needed_db": 3.0,
+   "gain": 0.191,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.17,
+   "kind": "notify",
+   "title": "Winning a coin, video game",
+   "added_db": 3.3,
+   "needed_db": 3.0,
+   "gain": 0.281,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 11.35,
+   "kind": "transition",
+   "title": "Air zoom vacuum",
+   "added_db": 3.0,
+   "needed_db": 2.0,
+   "gain": 0.455,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 11.45,
+   "kind": "transition",
+   "title": "Fast air zoom",
+   "added_db": 2.1,
+   "needed_db": 2.0,
+   "gain": 0.78,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 11.67,
+   "kind": "pop",
+   "title": "Modern technology select",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.529,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 14.2,
+   "kind": "transition",
+   "title": "Fast swipe zoom",
+   "added_db": 2.9,
+   "needed_db": 2.0,
+   "gain": 0.467,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 14.26,
+   "kind": "slam",
+   "title": "Winning chimes",
+   "added_db": 6.5,
+   "needed_db": 6.0,
+   "gain": 0.637,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 14.54,
+   "kind": "click",
+   "title": "Interface device click",
+   "added_db": 9.0,
+   "needed_db": 3.0,
+   "gain": 0.196,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 14.78,
+   "kind": "click",
+   "title": "Light button",
+   "added_db": 6.5,
+   "needed_db": 3.0,
+   "gain": 0.246,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 15.02,
+   "kind": "click",
+   "title": "Classic click",
+   "added_db": 3.0,
+   "needed_db": 3.0,
+   "gain": 0.22,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 15.26,
+   "kind": "click",
+   "title": "Modern technology select",
+   "added_db": 3.2,
+   "needed_db": 3.0,
+   "gain": 0.353,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 17.26,
+   "kind": "pop",
+   "title": "Fast air sweep transition",
+   "added_db": 6.7,
+   "needed_db": 3.0,
+   "gain": 0.333,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 17.2,
+   "kind": "transition",
+   "title": "Technology transition slide",
+   "added_db": 3.1,
+   "needed_db": 2.0,
+   "gain": 3.442,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 17.86,
+   "kind": "pop",
+   "title": "Fast transitions swoosh",
+   "added_db": 3.6,
+   "needed_db": 3.0,
+   "gain": 0.493,
+   "strict": false,
+   "layer": false
+  }
+ ]
+}

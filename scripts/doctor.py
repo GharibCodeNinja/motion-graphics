@@ -100,6 +100,28 @@ def check_libraries() -> None:
     rec("ok" if not empty else "WARN", "library: every style has a reference", ", ".join(empty[:4]) if empty else "")
     missing_thumbs = [s for s in sid if not list((ROOT / "styles" / s / "thumbs").glob("*.jpg"))]
     rec("ok" if not missing_thumbs else "WARN", "library: every style has thumbnails", ", ".join(missing_thumbs[:4]))
+    # treatments: every style is drawable and the styles stay distinct
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from hfkit import treatment as tr
+        from hfkit.fingerprint import treatment_features
+        have = tr.all_styles()
+        missing = sorted(sid - set(have))
+        bad = []
+        for k, t in have.items():
+            f = tr.fill(t)
+            if (f["type"]["family"] not in tr.FONTS or f["motion"]["enter"] not in tr.ENTERS or f["motion"]["ease"] not in tr.EASES or f["depth"] not in tr.DEPTHS or f["motion"]["camera"] not in tr.CAMERAS or f["texture"].get("hud", "none") not in ("none", "viewfinder")
+                    or any(x not in tr.TRANSITIONS for x in f["transitions"]) or f["layout"] not in ("center", "left", "stack", "diagonal", "top", "bottom")):
+                bad.append(k)
+        rec("ok" if not missing and not bad else "FAIL", "treatments: every style has a valid treatment", f"{len(have)} of {len(sid)}" + (f"; missing {missing[:3]}" if missing else "") + (f"; invalid {bad[:3]}" if bad else ""),
+            "write styles/<id>/treatment.json (see .claude/skills/add-style/SKILL.md) or run scripts/seed_treatments.py")
+        feats = {k: treatment_features(tr.fill(t)) for k, t in have.items()}
+        names = list(feats)
+        close = [(sum(1 for q in feats[a_] if feats[a_][q] == feats[b_][q]), a_, b_) for i, a_ in enumerate(names) for b_ in names[i + 1:]]
+        worst = max(close, default=(0, "", ""))
+        rec("ok" if worst[0] <= 6 else "WARN", "treatments: styles stay distinct", f"closest pair shares {worst[0]} of 9 features ({worst[1]} / {worst[2]})", "give one of them its own motion, depth or layout")
+    except Exception as e:           # the check must never stop the doctor
+        rec("WARN", "treatments", f"could not check: {type(e).__name__}: {e}")
     # sounds
     sfx = json.loads((ROOT / "sfx" / "catalog.json").read_text())["effects"]
     gone = [c["id"] for c in sfx if not (ROOT / c["file"]).exists() or (ROOT / c["file"]).stat().st_size < 1000]
@@ -121,6 +143,14 @@ def check_libraries() -> None:
     rm = json.loads((ROOT / "music" / "refs" / "catalog.json").read_text())["tracks"] if (ROOT / "music" / "refs" / "catalog.json").exists() else []
     lost = [t["id"] for t in rm if not (ROOT / t["files"]["mix"]).exists()]
     rec("ok" if not lost else "WARN", "reference music files present (local only, not in git)", f"{len(rm)} entries" + (f"; {len(lost)} files missing here" if lost else ""), ".venv/bin/python scripts/extract_audio.py --all --force")
+    # licence snapshot
+    lj = ROOT / "music" / "licences.json"
+    if lj.exists():
+        import datetime
+        age = (datetime.date.today() - datetime.date.fromisoformat(json.loads(lj.read_text())["read"])).days
+        rec("ok" if age <= 60 else "WARN", "licence snapshot (Mixkit music and sound effects)", f"read {age} days ago", "python scripts/licences.py refresh")
+    else:
+        rec("WARN", "licence snapshot", "music/licences.json is missing", "python scripts/licences.py refresh")
     # git
     code, out = sh(["git", "-C", str(ROOT), "status", "--porcelain"])
     dirty = len([l for l in out.splitlines() if l.strip()]) if code == 0 else 0

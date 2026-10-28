@@ -20,6 +20,19 @@ Scale, made literal (library: yellow flat infographic): a diagonal white panel w
 | `char` | `'#333333'` |
 | `k` | `0` |
 
+## compare_split
+
+Formats: 9:16, 1:1, 16:9
+
+Two panels, a struck-through 'before' and a lit 'after'. In 9:16 they are stacked, in 16:9 side by side. before / after are short phrases.
+
+| parameter | default |
+|---|---|
+| `before` | **required** |
+| `after` | **required** |
+| `before_label` | `'Before'` |
+| `after_label` | `'After'` |
+
 ## cta_comment
 
 Formats: 9:16
@@ -35,6 +48,23 @@ Call to action as a comment: a headline slams in, a comment box appears and the 
 | `line_b` | **required** |
 | `post_label` | `'نشر'` |
 | `k` | `1` |
+
+## cutout_parallax
+
+Formats: 9:16, 1:1, 16:9
+
+A subject cut out of its photo (a PNG with transparency) standing in front of giant words, over an optional backdrop. The words sit BEHIND the subject
+    and the layers drift at different speeds, which gives depth. words = 1 to 3 short words; cutout and backdrop are paths inside the project.
+    The layout is worked out from the safe area: words on top, the subject below overlapping the last word by `overlap` of its height (so every word stays
+    readable), the caption under the subject. Make a cut-out from a plain-background photo with scripts/cutout.py.
+
+| parameter | default |
+|---|---|
+| `cutout` | **required** |
+| `words` | **required** |
+| `backdrop` | `None` |
+| `caption` | `None` |
+| `overlap` | `0.25` |
 
 ## end_card
 
@@ -118,6 +148,40 @@ One benefit as a word and an animated icon: kind = clock (hands wind back, ticks
 | `k` | `0` |
 | `badge_text` | `'تم البيع'` |
 
+## list_reveal
+
+Formats: 9:16, 1:1, 16:9
+
+A list of 2 to 5 points revealed one by one, each on a card whose surface (flat, floating, glass, paper, neon), corner shape and marker come from the
+    treatment. title = optional heading above the list; icons = one Lucide icon name per item ("clock", "shield-check", ...: see hfkit/icons/fetch_icons.py) shown
+    in the marker instead of the number.
+
+| parameter | default |
+|---|---|
+| `items` | **required** |
+| `title` | `None` |
+| `times` | `None` |
+| `numbered` | `True` |
+| `icons` | `None` |
+
+## media_window
+
+Formats: 9:16, 1:1, 16:9
+
+A photo (or any picture) shown in a frame, with a slow push-in so it never sits dead, and an optional caption and small label chip.
+    frame = full (edge to edge with a scrim for the caption), card, circle or arch; the default follows the treatment's shape language.
+    The reveal follows the treatment's entrance: pop opens like an iris, mask and scatter wipe, slam hits, blur resolves, slide wipes across.
+    image = a path inside the project, e.g. "assets/images/kiln.png"; focus = where to keep in view, as percentages (x, y).
+
+| parameter | default |
+|---|---|
+| `image` | **required** |
+| `caption` | `None` |
+| `label` | `None` |
+| `frame` | `None` |
+| `focus` | `(50, 50)` |
+| `zoom` | `1.14` |
+
 ## paper_beat
 
 Formats: 9:16
@@ -153,6 +217,32 @@ One giant word (a question) that slams in, then flips to the other background an
 | `flip_ink` | `'accent'` |
 | `top` | `770` |
 
+## quote_card
+
+Formats: 9:16, 1:1, 16:9
+
+A quote (1 to 4 short lines) with a large quotation mark and the speaker underneath. Use it for testimonials, a founder's line or a proverb.
+
+| parameter | default |
+|---|---|
+| `lines` | **required** |
+| `who` | **required** |
+| `role` | `None` |
+
+## signature_visual
+
+Formats: 9:16, 1:1, 16:9
+
+A visual drawn in code on a canvas: kind = cubes (a 3D field rippling from the centre while the view turns), particles (a flow that condenses into a ring, then bursts
+    outward) or blob (a liquid shape that morphs and settles). Colours come from the palette (accent, accent2 and the text colour); caption = an optional line under it.
+    Needs at least 3 s; 4 to 6 s shows the whole motion.
+
+| parameter | default |
+|---|---|
+| `kind` | `'cubes'` |
+| `caption` | `None` |
+| `seed` | `3` |
+
 ## silhouette_calm
 
 Formats: 9:16
@@ -167,3 +257,73 @@ From stress to calm in one picture (library: duotone silhouette story): a hunche
 | `lav` | `'#C6B0D8'` |
 | `calm_at` | `0.85` |
 | `k` | `0` |
+
+## stat_reveal
+
+Formats: 9:16, 1:1, 16:9
+
+One big number that counts up (when it has ASCII digits), a label under it and an optional note. value = "240%", "3x", "12K+", "+40".
+    The rule under the number is drawn in the treatment's motif.
+
+| parameter | default |
+|---|---|
+| `value` | **required** |
+| `label` | **required** |
+| `sub` | `None` |
+| `count` | `True` |
+| `at_count` | `None` |
+
+## statement
+
+Formats: 9:16, 1:1, 16:9
+
+A claim in big type: 1 to 4 lines, one or more emphasised (accent colour plus the treatment's motif: underline, bar, bracket, circle, dots or brush).
+    Layout (centred, reading-start aligned, poster stack or diagonal), entrance, easing, typeface and depth all come from the treatment.
+    lines = ["We build", "websites", "that sell"]; emph = line index or list of indices (default: the last line); sub = a small line under the text.
+    push = True makes the camera push in on the emphasised line until it spans three quarters of the frame while the other lines fade (default: on when the treatment's
+    camera is 'push'); it needs a scene of at least 2.2 s.
+
+| parameter | default |
+|---|---|
+| `lines` | **required** |
+| `emph` | `None` |
+| `sub` | `None` |
+| `size` | `190` |
+| `times` | `None` |
+| `motif_kind` | `None` |
+| `sound` | `None` |
+| `push` | `None` |
+
+## typing_ui
+
+Formats: 9:16, 1:1, 16:9
+
+Typed prompt -> cursor clicks the button -> steps tick off (spinner, then a check) -> result card. prompt = the text typed; button = its label; steps = 2 to 4 short
+    phrases; result = one line for the result card. camera = True pushes in on the input while typing, moves to the button, then pulls back. A scene of about 8 s for
+    3 steps (`typing_ui needs at least ...` tells you when it is too short). The typed text changes every frame, so the frame QA does not read it: the final text is
+    fitted to fit at the largest zoom.
+
+| parameter | default |
+|---|---|
+| `prompt` | **required** |
+| `button` | `'Go'` |
+| `steps` | `()` |
+| `result` | `None` |
+| `camera` | `True` |
+| `cps` | `22.0` |
+
+## ui_card
+
+Formats: 9:16, 1:1, 16:9
+
+A mock app window: a title bar, rows (text) with one that gets highlighted and ticked, and an optional caption under it. The window's chrome (traffic dots,
+    glass, paper outline, neon edge...) comes from the treatment's depth and shape. A row is a text or {"text": "...", "icon": "clock"} (a Lucide icon name,
+    shown in place of the tick circle).
+
+| parameter | default |
+|---|---|
+| `title` | **required** |
+| `rows` | **required** |
+| `active` | `1` |
+| `caption` | `None` |
+| `active_at` | `None` |

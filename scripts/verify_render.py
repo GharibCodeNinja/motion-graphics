@@ -21,6 +21,12 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def _measure_mono(video):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from audio_checks import measure
+    return measure(video, mono=True)
+
+
 def main() -> None:
     proj, video = Path(sys.argv[1]), sys.argv[2]
     st = json.loads(run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration", "-of", "json", video]).stdout)["streams"]
@@ -36,10 +42,27 @@ def main() -> None:
         tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)
         if lufs:
             print(f"loudness {lufs[-1]} LUFS, true peak {tp[-1] if tp else '?'} dBFS (social target about -14 LUFS, peak under -1)")
+            # a phone speaker or a mono player sums the channels: out-of-phase material can lose level or the peak can rise
+            mlufs, mtp = _measure_mono(video)
+            print(f"mono downmix {mlufs:+.1f} LUFS ({mlufs - float(lufs[-1]):+.1f} against stereo), true peak {mtp:+.1f} dBFS")
+            if mlufs - float(lufs[-1]) < -3.0:
+                problems.append(f"the mono downmix is {float(lufs[-1]) - mlufs:.1f} LU quieter than stereo: out-of-phase material")
+            if mtp > 0.0:
+                print(f"note: the worst-case mono peak is {mtp:+.1f} dBFS (a -3 dB-law downmix adds up to 3 dB to centred sounds): a mono phone speaker may clip on the loudest hits")
             if float(lufs[-1]) < -20:
                 problems.append("mix is quiet (under -20 LUFS)")
-            if tp and float(tp[-1]) > -0.5:
-                problems.append("true peak above -0.5 dBFS: clipping risk")
+            # calibrate the local AAC simulation against the real encode of THIS project (the renderer's encoder overshoots more than a plain ffmpeg one on some transients):
+            # mixdown.py reads the gap and aims that much lower on its next run
+            mixf = proj / "assets" / "audio" / "mix.wav"
+            if tp and mixf.exists():
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from audio_checks import aac_peak
+                sim = aac_peak(mixf)
+                gap = round(float(tp[-1]) - sim, 2)
+                (proj / "render_calibration.json").write_text(json.dumps({"mp4_true_peak_dbfs": float(tp[-1]), "simulated_true_peak_dbfs": sim, "encode_gap_db": gap}, indent=1))
+                print(f"encode: the delivered peak is {float(tp[-1]):+.1f} dBFS; a plain AAC encode of the mix predicted {sim:+.1f} ({gap:+.1f} dB of extra overshoot in the renderer, saved for mixdown.py)")
+            if tp and float(tp[-1]) > -1.0:
+                problems.append(f"true peak {tp[-1]} dBFS is above -1.0 after the encode: run `python scripts/mixdown.py {proj}` again (it now aims lower by the measured gap in render_calibration.json) and re-render")
     # first frame must carry content
     png = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
     if png:

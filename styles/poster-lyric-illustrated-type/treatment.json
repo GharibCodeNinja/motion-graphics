@@ -1,0 +1,55 @@
+{
+ "id": "poster-lyric-illustrated-type",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#14110F",
+  "bg_light": "#F2E6CF",
+  "ink": "#14110F",
+  "accent": "#C8321E",
+  "accent2": "#E0A526",
+  "white": "#F2E6CF"
+ },
+ "type": {
+  "family": "condensed",
+  "weight": "400",
+  "case": "upper",
+  "tracking": 0.0,
+  "scale": 1.15,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.85,
+  "hit": 1.6,
+  "stagger": 0.06,
+  "camera": "kick",
+  "energy": 8
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 4,
+  "motif": "none"
+ },
+ "depth": "paper",
+ "layout": "stack",
+ "transitions": [
+  "cut",
+  "wipe"
+ ],
+ "texture": {
+  "grain": 0.18,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#bc2536",
+  "#d8d8c0",
+  "#020101",
+  "#be867a"
+ ]
+}

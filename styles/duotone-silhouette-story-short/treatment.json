@@ -1,0 +1,55 @@
+{
+ "id": "duotone-silhouette-story-short",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#0D001D",
+  "bg_light": "#E9DDF7",
+  "ink": "#0D001D",
+  "accent": "#C6B0D8",
+  "accent2": "#704399",
+  "white": "#F3ECFA"
+ },
+ "type": {
+  "family": "rounded",
+  "weight": "800",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "blur",
+  "exit": "slide",
+  "ease": "smooth",
+  "speed": 1.4,
+  "hit": 1.1,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 4
+ },
+ "shape": {
+  "language": "round",
+  "radius": 30,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "top",
+ "transitions": [
+  "slide",
+  "iris"
+ ],
+ "texture": {
+  "grain": 0.03,
+  "vignette": 0.5,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#270442",
+  "#0d001d",
+  "#704399",
+  "#461a6c"
+ ]
+}

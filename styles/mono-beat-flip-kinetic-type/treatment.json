@@ -1,0 +1,58 @@
+{
+ "id": "mono-beat-flip-kinetic-type",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#0A0A0A",
+  "bg_light": "#F4F4F2",
+  "ink": "#0A0A0A",
+  "accent": "#C8F0FF",
+  "accent2": "#C8F0FF",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "800",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.8,
+  "hit": 1.5,
+  "stagger": 0.05,
+  "camera": "kick",
+  "energy": 7
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "flash",
+  "cut",
+  "blur"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#fcfcfc",
+  "#000000",
+  "#7d7d7d",
+  "#c5c5c5",
+  "#0c0c0c",
+  "#f7f7f7"
+ ]
+}

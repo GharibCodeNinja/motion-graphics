@@ -1,0 +1,33 @@
+{
+ "_note": "Placeholder copy for previewing treatments. Not client content: every figure and phrase here is a stand-in.",
+ "en": {"language": "en", "direction": "ltr", "title": "Treatment preview", "beats": [
+  {"id": "claim", "component": "statement", "at": 0, "end": 3.0, "bg": "dark", "concept": "The opening claim.",
+   "params": {"lines": ["Your work", "deserves", "to be seen"], "emph": 2}},
+  {"id": "points", "component": "list_reveal", "at": 3.0, "end": 6.2, "bg": "light", "concept": "Three reasons.",
+   "params": {"title": "Why it works", "items": ["Faster", "Simpler", "Clearer"]}},
+  {"id": "stat", "component": "stat_reveal", "at": 6.2, "end": 9.2, "bg": "dark", "concept": "One proof number (placeholder).",
+   "params": {"value": "240%", "label": "Sample figure", "sub": "placeholder number"}},
+  {"id": "ui", "component": "ui_card", "at": 9.2, "end": 12.6, "bg": "light", "concept": "The product in use.",
+   "params": {"title": "Today", "rows": ["Reply to messages", "Book the order", "Send the invoice"], "active": 1, "caption": "Done in one tap"}},
+  {"id": "cmp", "component": "compare_split", "at": 12.6, "end": 15.8, "bg": "dark", "concept": "Before and after.",
+   "params": {"before": "Hours of manual work", "after": "Minutes, automatically", "before_label": "Before", "after_label": "After"}},
+  {"id": "quote", "component": "quote_card", "at": 15.8, "end": 19.0, "bg": "light", "concept": "A line from the client (placeholder).",
+   "params": {"lines": ["It simply works", "for us"], "who": "Sample name", "role": "placeholder role"}},
+  {"id": "cta", "component": "statement", "at": 19.0, "end": 22.0, "bg": "dark", "concept": "Closing call to action.",
+   "params": {"lines": ["Start today"], "emph": 0, "sub": "your-link.example"}}]},
+ "ar": {"language": "ar", "direction": "rtl", "title": "معاينة الأسلوب", "beats": [
+  {"id": "claim", "component": "statement", "at": 0, "end": 3.0, "bg": "dark", "concept": "الجملة الافتتاحية.",
+   "params": {"lines": ["شغلك", "يستاهل", "يتشاف"], "emph": 2}},
+  {"id": "points", "component": "list_reveal", "at": 3.0, "end": 6.2, "bg": "light", "concept": "ثلاثة أسباب.",
+   "params": {"title": "ليه ينفع", "items": ["أسرع", "أبسط", "أوضح"]}},
+  {"id": "stat", "component": "stat_reveal", "at": 6.2, "end": 9.2, "bg": "dark", "concept": "رقم دليل (تجريبي).",
+   "params": {"value": "240%", "label": "رقم تجريبي", "sub": "ده مش رقم حقيقي"}},
+  {"id": "ui", "component": "ui_card", "at": 9.2, "end": 12.6, "bg": "light", "concept": "المنتج وهو شغال.",
+   "params": {"title": "النهارده", "rows": ["الرد على الرسايل", "تسجيل الطلب", "إرسال الفاتورة"], "active": 1, "caption": "كله بضغطة"}},
+  {"id": "cmp", "component": "compare_split", "at": 12.6, "end": 15.8, "bg": "dark", "concept": "قبل وبعد.",
+   "params": {"before": "ساعات شغل يدوي", "after": "دقايق وأوتوماتيك", "before_label": "قبل", "after_label": "بعد"}},
+  {"id": "quote", "component": "quote_card", "at": 15.8, "end": 19.0, "bg": "light", "concept": "جملة من العميل (تجريبية).",
+   "params": {"lines": ["بيشتغل وخلاص", "معانا"], "who": "اسم تجريبي", "role": "وظيفة تجريبية"}},
+  {"id": "cta", "component": "statement", "at": 19.0, "end": 22.0, "bg": "dark", "concept": "الدعوة للتحرك.",
+   "params": {"lines": ["ابدأ النهارده"], "emph": 0, "sub": "your-link.example"}}]}
+}

@@ -1,0 +1,56 @@
+{
+ "id": "apple-style-3d-product-showcase",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#111114",
+  "bg_light": "#E8E9EC",
+  "ink": "#111114",
+  "accent": "#0A84FF",
+  "accent2": "#BF5AF2",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "800",
+  "case": "none",
+  "tracking": -0.02,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "mask",
+  "exit": "cut",
+  "ease": "smooth",
+  "speed": 1.2,
+  "hit": 1.1,
+  "stagger": 0.06,
+  "camera": "drift",
+  "energy": 6
+ },
+ "shape": {
+  "language": "round",
+  "radius": 28,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "float",
+ "layout": "center",
+ "transitions": [
+  "flash",
+  "zoom",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#d5d6da",
+  "#e8e9ec",
+  "#b5b7be",
+  "#6586a6"
+ ]
+}

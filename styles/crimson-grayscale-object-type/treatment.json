@@ -1,0 +1,55 @@
+{
+ "id": "crimson-grayscale-object-type",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#1F0203",
+  "bg_light": "#F2E9E4",
+  "ink": "#1F0203",
+  "accent": "#C21F2A",
+  "accent2": "#D9C9B8",
+  "white": "#F2E9E4"
+ },
+ "type": {
+  "family": "serif-heavy",
+  "weight": "400",
+  "case": "upper",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.85,
+  "hit": 1.55,
+  "stagger": 0.07,
+  "camera": "kick",
+  "energy": 8
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "grain",
+ "layout": "stack",
+ "transitions": [
+  "cut",
+  "zoom"
+ ],
+ "texture": {
+  "grain": 0.12,
+  "vignette": 0.5,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#1f0203",
+  "#40181a",
+  "#634340",
+  "#907771"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "minimal-scatter-title-reveal",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#1A1A1A",
+  "bg_light": "#F5F5F3",
+  "ink": "#1A1A1A",
+  "accent": "#1A1A1A",
+  "accent2": "#888888",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "800",
+  "case": "upper",
+  "tracking": 0.02,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "scatter",
+  "exit": "cut",
+  "ease": "smooth",
+  "speed": 1.4,
+  "hit": 1.1,
+  "stagger": 0.06,
+  "camera": "static",
+  "energy": 3
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#e7e7e7",
+  "#cccccc",
+  "#1d1d1d",
+  "#a8a8a8"
+ ]
+}

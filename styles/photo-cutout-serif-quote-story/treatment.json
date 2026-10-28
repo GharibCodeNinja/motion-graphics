@@ -1,0 +1,55 @@
+{
+ "id": "photo-cutout-serif-quote-story",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#0E0E10",
+  "bg_light": "#F2F2F0",
+  "ink": "#1A1A1A",
+  "accent": "#E8772B",
+  "accent2": "#9A9A9A",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "serif",
+  "weight": "500",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "blur",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.4,
+  "hit": 1.1,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 4
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 2,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "grain",
+ "layout": "bottom",
+ "transitions": [
+  "flash",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.08,
+  "vignette": 0.35,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#1d1d1d",
+  "#3c3a38",
+  "#746f6f",
+  "#b4b0b0"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "countdown / list",
+ "_option": "Bold",
+ "title": "fitness-countdown",
+ "format": "9:16",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "18.0",
+ "beats": [
+  {
+   "id": "n",
+   "component": "statement",
+   "at": 0,
+   "end": 2.6,
+   "bg": "dark",
+   "concept": "The promise with a number.",
+   "params": {
+    "lines": [
+     "3 habits",
+     "that stick"
+    ],
+    "emph": 0
+   }
+  },
+  {
+   "id": "list",
+   "component": "list_reveal",
+   "at": 2.6,
+   "end": 7.6,
+   "bg": "light",
+   "concept": "Habits, one per beat.",
+   "params": {
+    "title": "Do these",
+    "items": [
+     "Move daily",
+     "Sleep first",
+     "Track it"
+    ]
+   }
+  },
+  {
+   "id": "stat",
+   "component": "stat_reveal",
+   "at": 7.6,
+   "end": 10.8,
+   "bg": "dark",
+   "concept": "Streaks are the proof (placeholder).",
+   "params": {
+    "value": "30",
+    "label": "day streak",
+    "sub": "[example only]"
+   }
+  },
+  {
+   "id": "ui",
+   "component": "ui_card",
+   "at": 10.8,
+   "end": 14.6,
+   "bg": "light",
+   "concept": "The app does the tracking.",
+   "params": {
+    "title": "Today",
+    "rows": [
+     "Walk 20 min",
+     "Stretch",
+     "Log your meal"
+    ],
+    "active": 0,
+    "caption": "Tick, done"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "statement",
+   "at": 14.6,
+   "end": 18.0,
+   "bg": "dark",
+   "concept": "Start.",
+   "params": {
+    "lines": [
+     "Start day one"
+    ],
+    "emph": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "nonprofit and community"
+ ],
+ "topic": "charity story of one family",
+ "tone": [
+  "warm",
+  "hopeful",
+  "human"
+ ],
+ "energy": 4,
+ "format": "9:16",
+ "language": "ar",
+ "duration_s": 20,
+ "voiceover": false
+}

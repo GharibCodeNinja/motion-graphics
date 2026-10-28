@@ -1,0 +1,55 @@
+{
+ "id": "yellow-flat-infographic-story",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#333333",
+  "bg_light": "#FFFFFF",
+  "ink": "#333333",
+  "accent": "#F8D90F",
+  "accent2": "#888888",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "700",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slide",
+  "exit": "slide",
+  "ease": "smooth",
+  "speed": 1.15,
+  "hit": 1.1,
+  "stagger": 0.15,
+  "camera": "static",
+  "energy": 4
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 3,
+  "motif": "bar"
+ },
+ "depth": "flat",
+ "layout": "diagonal",
+ "transitions": [
+  "slide",
+  "wipe"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#fcfcfc",
+  "#f7d909",
+  "#3b362a",
+  "#d8c690"
+ ]
+}

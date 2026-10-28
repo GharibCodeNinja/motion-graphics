@@ -1,0 +1,55 @@
+{
+ "id": "clean-grey-ui-card-explainer",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#1C1C1E",
+  "bg_light": "#E6E6E6",
+  "ink": "#1A1A1A",
+  "accent": "#2F5BFF",
+  "accent2": "#E8472B",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "700",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slide",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.25,
+  "hit": 1.1,
+  "stagger": 0.12,
+  "camera": "push",
+  "energy": 4
+ },
+ "shape": {
+  "language": "round",
+  "radius": 28,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "float",
+ "layout": "left",
+ "transitions": [
+  "slide",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#e6e6e6",
+  "#cfd0d0",
+  "#a39895",
+  "#384d75"
+ ]
+}

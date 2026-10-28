@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "legal services"
+ ],
+ "topic": "law firm explaining a common misunderstanding",
+ "tone": [
+  "calm",
+  "trustworthy",
+  "professional"
+ ],
+ "energy": 3,
+ "format": "9:16",
+ "language": "en",
+ "duration_s": 20,
+ "voiceover": false
+}

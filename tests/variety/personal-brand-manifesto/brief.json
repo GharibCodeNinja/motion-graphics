@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "creative freelancers and personal branding"
+ ],
+ "topic": "designer's personal manifesto",
+ "tone": [
+  "confident",
+  "editorial",
+  "minimal"
+ ],
+ "energy": 5,
+ "format": "16:9",
+ "language": "en",
+ "duration_s": 16,
+ "voiceover": false
+}

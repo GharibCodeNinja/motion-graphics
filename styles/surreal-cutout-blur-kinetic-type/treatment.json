@@ -1,0 +1,55 @@
+{
+ "id": "surreal-cutout-blur-kinetic-type",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#393B29",
+  "bg_light": "#E1E1E1",
+  "ink": "#1E1F18",
+  "accent": "#BDCA0F",
+  "accent2": "#979796",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "900",
+  "case": "none",
+  "tracking": -0.04,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "blur",
+  "exit": "cut",
+  "ease": "smooth",
+  "speed": 1.1,
+  "hit": 1.15,
+  "stagger": 0.1,
+  "camera": "drift",
+  "energy": 6
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "grain",
+ "layout": "bottom",
+ "transitions": [
+  "blur",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.06,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#979796",
+  "#bbbbbb",
+  "#e1e1e1",
+  "#393b29"
+ ]
+}

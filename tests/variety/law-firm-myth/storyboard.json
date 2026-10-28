@@ -1,0 +1,94 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "myth-buster",
+ "_option": "Faithful",
+ "title": "law-firm-myth",
+ "format": "9:16",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "20.0",
+ "beats": [
+  {
+   "id": "belief",
+   "component": "statement",
+   "at": 0,
+   "end": 3.6,
+   "bg": "light",
+   "concept": "The belief, stated flatly.",
+   "params": {
+    "lines": [
+     "\"I can sort it",
+     "out myself\""
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "but",
+   "component": "statement",
+   "at": 3.6,
+   "end": 6.4,
+   "bg": "dark",
+   "concept": "The turn.",
+   "params": {
+    "lines": [
+     "Until you can't"
+    ],
+    "emph": 0
+   }
+  },
+  {
+   "id": "truth",
+   "component": "compare_split",
+   "at": 6.4,
+   "end": 10.4,
+   "bg": "light",
+   "concept": "The truth: what the choice costs.",
+   "params": {
+    "before": "Fix it alone",
+    "after": "Fix it once",
+    "before_label": "Common",
+    "after_label": "Wiser"
+   }
+  },
+  {
+   "id": "proof",
+   "component": "ui_card",
+   "at": 10.4,
+   "end": 14.4,
+   "bg": "dark",
+   "concept": "What a first call looks like.",
+   "params": {
+    "title": "First call",
+    "rows": [
+     "Tell us the situation",
+     "We explain your options",
+     "You decide"
+    ],
+    "active": 1,
+    "caption": "No obligation"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "statement",
+   "at": 14.4,
+   "end": 20.0,
+   "bg": "light",
+   "concept": "Invitation.",
+   "params": {
+    "lines": [
+     "Ask before",
+     "you act"
+    ],
+    "emph": 1,
+    "sub": "[phone or link]"
+   }
+  }
+ ]
+}

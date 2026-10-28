@@ -1,0 +1,79 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "comparison",
+ "_option": "Bold",
+ "title": "product-teaser-square",
+ "format": "1:1",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "15.0",
+ "beats": [
+  {
+   "id": "choice",
+   "component": "statement",
+   "at": 0,
+   "end": 2.8,
+   "bg": "dark",
+   "concept": "The choice.",
+   "params": {
+    "lines": [
+     "Old way",
+     "or new?"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "cmp",
+   "component": "compare_split",
+   "at": 2.8,
+   "end": 6.8,
+   "bg": "light",
+   "concept": "Side by side.",
+   "params": {
+    "before": "Cables everywhere",
+    "after": "One tap",
+    "before_label": "Then",
+    "after_label": "Now"
+   }
+  },
+  {
+   "id": "ui",
+   "component": "ui_card",
+   "at": 6.8,
+   "end": 10.6,
+   "bg": "dark",
+   "concept": "It in use.",
+   "params": {
+    "title": "Setup",
+    "rows": [
+     "Open the box",
+     "Tap to pair",
+     "Done"
+    ],
+    "active": 1,
+    "caption": "Under a minute"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "statement",
+   "at": 10.6,
+   "end": 15.0,
+   "bg": "light",
+   "concept": "Date and place.",
+   "params": {
+    "lines": [
+     "[Launch date]"
+    ],
+    "emph": 0,
+    "sub": "[link]"
+   }
+  }
+ ]
+}

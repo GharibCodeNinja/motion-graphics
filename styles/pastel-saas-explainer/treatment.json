@@ -1,0 +1,55 @@
+{
+ "id": "pastel-saas-explainer",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#092B3D",
+  "bg_light": "#F0F7F8",
+  "ink": "#092B3D",
+  "accent": "#65B8D6",
+  "accent2": "#E8489A",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "600",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slide",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.2,
+  "hit": 1.1,
+  "stagger": 0.12,
+  "camera": "drift",
+  "energy": 4
+ },
+ "shape": {
+  "language": "pill",
+  "radius": 999,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "float",
+ "layout": "center",
+ "transitions": [
+  "wipe",
+  "slide"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#f0f7f8",
+  "#092b3d",
+  "#cbdee8",
+  "#325e79"
+ ]
+}

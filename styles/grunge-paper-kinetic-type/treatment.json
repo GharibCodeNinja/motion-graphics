@@ -1,0 +1,55 @@
+{
+ "id": "grunge-paper-kinetic-type",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#111111",
+  "bg_light": "#F4F4F2",
+  "ink": "#111111",
+  "accent": "#D32F2F",
+  "accent2": "#888888",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "serif",
+  "weight": "800",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "mask",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.9,
+  "hit": 1.35,
+  "stagger": 0.08,
+  "camera": "static",
+  "energy": 7
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 4,
+  "motif": "brush"
+ },
+ "depth": "paper",
+ "layout": "stack",
+ "transitions": [
+  "wipe",
+  "tear"
+ ],
+ "texture": {
+  "grain": 0.2,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#f4f4f4",
+  "#252423",
+  "#bbb4b3",
+  "#716360"
+ ]
+}

@@ -136,6 +136,8 @@ def main() -> None:
     ap.add_argument("project")
     ap.add_argument("--target-lufs", type=float, default=-14.0)
     ap.add_argument("--true-peak", type=float, default=-1.5)
+    ap.add_argument("--ceiling-db", type=float, default=-2.0, help="starting ceiling of the safety limiter (dBFS); lowered automatically until the peak after the AAC encode meets --aac-peak")
+    ap.add_argument("--aac-peak", type=float, default=-1.5, help="the true peak (dBFS) the delivered video should not exceed after the renderer's AAC encode")
     a = ap.parse_args()
     proj = Path(a.project)
     spec = json.loads((proj / "audio.json").read_text())
@@ -181,9 +183,24 @@ def main() -> None:
     m = run(["ffmpeg", "-nostats", "-i", str(tmp), "-af", f"loudnorm=I={a.target_lufs}:TP={a.true_peak}:LRA=11:print_format=json", "-f", "null", "-"]).stderr
     j = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", m, re.S).group(0))
     ln = (f"loudnorm=I={a.target_lufs}:TP={a.true_peak}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.79:level=false")
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     out = proj / "assets" / "audio" / "mix.wav"
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", ln, "-ar", str(SR), "-ac", "2", str(out)])
+    # the renderer encodes the mix to AAC, which adds overshoot (about +1 dB on a limited mix): measure the peak AFTER that encode and lower the limiter until it has headroom
+    from audio_checks import aac_peak
+    cal = proj / "render_calibration.json"                  # written by verify_render.py: how much hotter the real encode was than the local simulation
+    gap = max(0.0, float(json.loads(cal.read_text()).get("encode_gap_db", 0.0))) if cal.exists() else 0.0
+    goal = a.aac_peak - gap
+    if gap:
+        print(f"[mix] the last render's encode overshot {gap:+.1f} dB more than the local simulation: aiming the simulated peak at {goal:.1f} dBFS")
+    limit_db, aac_tp = a.ceiling_db, None
+    for attempt in range(4):
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"{ln},alimiter=limit={10 ** (limit_db / 20):.4f}:level=false", "-ar", str(SR), "-ac", "2", str(out)])
+        aac_tp = aac_peak(out)
+        if aac_tp <= goal or attempt == 3:
+            break
+        limit_db -= (aac_tp - goal) + 0.1
+    if attempt:
+        print(f"[mix] limiter ceiling lowered to {limit_db:.1f} dBFS in {attempt} step(s) so the simulated peak after the AAC encode meets {goal:.1f} dBFS")
     tmp.unlink()
     (proj / "mix_audio.html").write_text(f'<audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="{dur:g}" data-volume="1" data-track-index="9"></audio>\n')
     # report
@@ -194,7 +211,7 @@ def main() -> None:
     hard = [r for r in low if r["strict"]]
     print(f"[mix] audibility: {len(report) - len(low)} of {len(report)} effects clear the bed by their minimum; {len(hard)} of the edit-carrying ones masked"
           + (f" ({[(r['t'], r['kind']) for r in hard]})" if hard else "") + (f"; advisory: {[(r['t'], r['kind']) for r in low if not r['strict']]}" if len(low) > len(hard) else ""))
-    print(f"[mix] {out.relative_to(proj)}: {dur:g}s, {len(plan)} effects, music={'yes' if spec.get('music') else 'no'}, voiceover={'yes' if spec.get('voiceover') else 'no'} | {lufs} LUFS, true peak {tp} dBFS")
+    print(f"[mix] {out.relative_to(proj)}: {dur:g}s, {len(plan)} effects, music={'yes' if spec.get('music') else 'no'}, voiceover={'yes' if spec.get('voiceover') else 'no'} | {lufs} LUFS, true peak {tp} dBFS in the file, {aac_tp} dBFS after the AAC encode (the delivered peak)")
 
 
 if __name__ == "__main__":

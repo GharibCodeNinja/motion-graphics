@@ -1,0 +1,17 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client",
+ "niches": [
+  "food and beverage"
+ ],
+ "topic": "restaurant opening teaser",
+ "tone": [
+  "warm",
+  "appetizing",
+  "bold"
+ ],
+ "energy": 7,
+ "format": "9:16",
+ "language": "en",
+ "duration_s": 18,
+ "voiceover": false
+}

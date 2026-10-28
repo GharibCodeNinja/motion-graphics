@@ -1,0 +1,55 @@
+{
+ "id": "neon-purple-glow-motivation-reel",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#07000F",
+  "bg_light": "#F1E8FF",
+  "ink": "#07000F",
+  "accent": "#A63CFF",
+  "accent2": "#FF3CF0",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "italic-heavy",
+  "weight": "400",
+  "case": "lower",
+  "tracking": -0.02,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.9,
+  "hit": 1.4,
+  "stagger": 0.07,
+  "camera": "drift",
+  "energy": 7
+ },
+ "shape": {
+  "language": "pill",
+  "radius": 999,
+  "stroke": 2,
+  "motif": "none"
+ },
+ "depth": "neon",
+ "layout": "center",
+ "transitions": [
+  "zoom",
+  "blur"
+ ],
+ "texture": {
+  "grain": 0.03,
+  "vignette": 0.4,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#030104",
+  "#170425",
+  "#827b82",
+  "#b4acb4"
+ ]
+}

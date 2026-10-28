@@ -1,0 +1,55 @@
+{
+ "id": "vintage-paper-collage-animation",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#2A2320",
+  "bg_light": "#D9CFB8",
+  "ink": "#2A2320",
+  "accent": "#B3322A",
+  "accent2": "#2F5D8A",
+  "white": "#F6F0E1"
+ },
+ "type": {
+  "family": "serif-heavy",
+  "weight": "400",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "stepped",
+  "exit": "cut",
+  "ease": "stepped",
+  "speed": 1.0,
+  "hit": 1.2,
+  "stagger": 0.12,
+  "camera": "static",
+  "energy": 5
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 2,
+  "stroke": 3,
+  "motif": "none"
+ },
+ "depth": "paper",
+ "layout": "center",
+ "transitions": [
+  "tear",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.15,
+  "vignette": 0.4,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#0b0607",
+  "#78665d",
+  "#ae9d9a",
+  "#413533"
+ ]
+}

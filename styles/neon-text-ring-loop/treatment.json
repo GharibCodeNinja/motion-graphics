@@ -1,0 +1,54 @@
+{
+ "id": "neon-text-ring-loop",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#05060A",
+  "bg_light": "#EAFBF7",
+  "ink": "#05060A",
+  "accent": "#3DFFD0",
+  "accent2": "#FF3DB8",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "500",
+  "case": "upper",
+  "tracking": 0.18,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "pop",
+  "exit": "cut",
+  "ease": "elastic",
+  "speed": 0.85,
+  "hit": 1.3,
+  "stagger": 0.06,
+  "camera": "static",
+  "energy": 8
+ },
+ "shape": {
+  "language": "round",
+  "radius": 999,
+  "stroke": 2,
+  "motif": "circle"
+ },
+ "depth": "neon",
+ "layout": "center",
+ "transitions": [
+  "zoom"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.4,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#000102",
+  "#171d33",
+  "#373a78",
+  "#5d8ebd"
+ ]
+}

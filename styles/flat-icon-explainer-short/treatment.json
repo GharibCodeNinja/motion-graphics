@@ -1,0 +1,55 @@
+{
+ "id": "flat-icon-explainer-short",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#333E8D",
+  "bg_light": "#BFE9EA",
+  "ink": "#333E8D",
+  "accent": "#F6B73C",
+  "accent2": "#E4572E",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "condensed",
+  "weight": "400",
+  "case": "upper",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "pop",
+  "exit": "cut",
+  "ease": "spring",
+  "speed": 1.0,
+  "hit": 1.2,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 22,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "slide",
+  "morph"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#7bd1d4",
+  "#ddf2f5",
+  "#4a6fab",
+  "#333e8d"
+ ]
+}

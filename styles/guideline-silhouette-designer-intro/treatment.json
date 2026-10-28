@@ -1,0 +1,55 @@
+{
+ "id": "guideline-silhouette-designer-intro",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#0C0C1C",
+  "bg_light": "#F4F5F9",
+  "ink": "#0C0C1C",
+  "accent": "#D4895A",
+  "accent2": "#8B8FA8",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "700",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "stepped",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.9,
+  "hit": 1.2,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 5
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 4,
+  "stroke": 2,
+  "motif": "bracket"
+ },
+ "depth": "flat",
+ "layout": "left",
+ "transitions": [
+  "cut",
+  "iris"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#f3f4f8",
+  "#0c0c1a",
+  "#ce956b",
+  "#766054"
+ ]
+}

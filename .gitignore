@@ -50,3 +50,6 @@ music/refs/files/
 sfx/refs/files/
 projects/*/assets/fonts/
 projects/*/assets/vendor/
+
+projects/_variety/
+projects/_mix_preview/

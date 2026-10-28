@@ -1,0 +1,55 @@
+{
+ "id": "heavy-type-food-brand-identity-film",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#3A1F10",
+  "bg_light": "#F6E7C9",
+  "ink": "#3A1F10",
+  "accent": "#E8590C",
+  "accent2": "#D6342A",
+  "white": "#FFF6E5"
+ },
+ "type": {
+  "family": "serif-heavy",
+  "weight": "400",
+  "case": "none",
+  "tracking": -0.01,
+  "scale": 1.1,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "elastic",
+  "speed": 0.85,
+  "hit": 1.6,
+  "stagger": 0.07,
+  "camera": "kick",
+  "energy": 8
+ },
+ "shape": {
+  "language": "organic",
+  "radius": 80,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "grain",
+ "layout": "stack",
+ "transitions": [
+  "wipe",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.08,
+  "vignette": 0.2,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#efe7d6",
+  "#bd0f03",
+  "#461809",
+  "#e37f38"
+ ]
+}

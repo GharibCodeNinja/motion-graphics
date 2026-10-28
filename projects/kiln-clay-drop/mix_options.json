@@ -1,0 +1,46 @@
+[
+ {
+  "name": "Faithful",
+  "primary": "flat-icon-explainer-short",
+  "borrow": {},
+  "fit": 56.8,
+  "distance_from_faithful": 0.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "condensed type (upper), pop entrances with bounce easing at x1.0 speed (static camera), round shapes (motif none), flat depth, center layout, transitions: slide, morph; energy 5"
+ },
+ {
+  "name": "Blend",
+  "primary": "mono-beat-flip-kinetic-type",
+  "borrow": {
+   "motion": "dark-glow-glass-ui-voiceover-promo",
+   "depth": "product-cutout-circle-wipe-ad"
+  },
+  "fit": 51.0,
+  "distance_from_faithful": 0.89,
+  "coherence": {
+   "score": 94,
+   "notes": [
+    "soft floating cards with sharp corners look unfinished; use rounded corners"
+   ]
+  },
+  "describe": "geo-sans type (none), blur entrances with smooth easing at x1.2 speed (drift camera), sharp shapes (motif none), float depth, center layout, transitions: flash, cut, blur; energy 5"
+ },
+ {
+  "name": "Bold",
+  "primary": "grunge-paper-kinetic-type",
+  "borrow": {
+   "motion": "product-cutout-circle-wipe-ad",
+   "type": "duotone-silhouette-story-short"
+  },
+  "fit": 46.3,
+  "distance_from_faithful": 0.78,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "rounded type (none), slide entrances with bounce easing at x1.0 speed (static camera), sharp shapes (motif brush), paper depth, stack layout, transitions: wipe, tear; energy 5"
+ }
+]

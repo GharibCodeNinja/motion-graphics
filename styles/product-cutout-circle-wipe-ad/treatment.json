@@ -1,0 +1,55 @@
+{
+ "id": "product-cutout-circle-wipe-ad",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#123F23",
+  "bg_light": "#F1F1EF",
+  "ink": "#123F23",
+  "accent": "#2E9E48",
+  "accent2": "#F2B705",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "condensed",
+  "weight": "400",
+  "case": "upper",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slide",
+  "exit": "cut",
+  "ease": "spring-snappy",
+  "speed": 1.0,
+  "hit": 1.2,
+  "stagger": 0.1,
+  "camera": "static",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 999,
+  "stroke": 0,
+  "motif": "circle"
+ },
+ "depth": "float",
+ "layout": "center",
+ "transitions": [
+  "wipe",
+  "iris"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#e4dbd2",
+  "#cfa575",
+  "#a07141",
+  "#192215"
+ ]
+}

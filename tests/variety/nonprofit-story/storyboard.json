@@ -1,0 +1,91 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "story arc",
+ "_option": "Blend",
+ "title": "nonprofit-story",
+ "format": "9:16",
+ "language": "ar",
+ "direction": "rtl",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "20.0",
+ "beats": [
+  {
+   "id": "person",
+   "component": "statement",
+   "at": 0,
+   "end": 3.4,
+   "bg": "dark",
+   "concept": "A person, not a statistic.",
+   "params": {
+    "lines": [
+     "اسمها",
+     "أم أحمد"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "struggle",
+   "component": "statement",
+   "at": 3.4,
+   "end": 6.8,
+   "bg": "light",
+   "concept": "The struggle.",
+   "params": {
+    "lines": [
+     "كل يوم",
+     "نفس الحمل"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "turn",
+   "component": "quote_card",
+   "at": 6.8,
+   "end": 11.0,
+   "bg": "dark",
+   "concept": "The turning point, in her words (placeholder).",
+   "params": {
+    "lines": [
+     "حد وقف جنبي",
+     "وكل حاجة اتغيرت"
+    ],
+    "who": "[اسم]",
+    "role": "[دور]"
+   }
+  },
+  {
+   "id": "result",
+   "component": "stat_reveal",
+   "at": 11.0,
+   "end": 14.4,
+   "bg": "light",
+   "concept": "What it made possible (placeholder).",
+   "params": {
+    "value": "100",
+    "label": "أسرة اتساعدت",
+    "sub": "رقم تجريبي"
+   }
+  },
+  {
+   "id": "invite",
+   "component": "statement",
+   "at": 14.4,
+   "end": 20.0,
+   "bg": "dark",
+   "concept": "The invitation.",
+   "params": {
+    "lines": [
+     "كن",
+     "الحد اللي وقف جنبهم"
+    ],
+    "emph": 1
+   }
+  }
+ ]
+}

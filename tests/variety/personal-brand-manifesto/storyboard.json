@@ -1,0 +1,79 @@
+{
+ "_fixture": "fictional brand for testing variety; not a real client; every figure and name is a placeholder",
+ "_structure": "manifesto",
+ "_option": "Blend",
+ "title": "personal-brand-manifesto",
+ "format": "16:9",
+ "language": "en",
+ "direction": "ltr",
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "16.0",
+ "beats": [
+  {
+   "id": "belief",
+   "component": "statement",
+   "at": 0,
+   "end": 3.4,
+   "bg": "light",
+   "concept": "One belief.",
+   "params": {
+    "lines": [
+     "Good design",
+     "is quiet"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "b2",
+   "component": "statement",
+   "at": 3.4,
+   "end": 6.8,
+   "bg": "dark",
+   "concept": "It builds.",
+   "params": {
+    "lines": [
+     "It earns",
+     "attention"
+    ],
+    "emph": 1
+   }
+  },
+  {
+   "id": "quote",
+   "component": "quote_card",
+   "at": 6.8,
+   "end": 10.6,
+   "bg": "light",
+   "concept": "A client line (placeholder).",
+   "params": {
+    "lines": [
+     "It felt obvious",
+     "once it was done"
+    ],
+    "who": "[client name]",
+    "role": "[role]"
+   }
+  },
+  {
+   "id": "name",
+   "component": "statement",
+   "at": 10.6,
+   "end": 16.0,
+   "bg": "dark",
+   "concept": "The name to remember.",
+   "params": {
+    "lines": [
+     "[Your name]",
+     "designer"
+    ],
+    "emph": 0,
+    "sub": "[portfolio link]"
+   }
+  }
+ ]
+}

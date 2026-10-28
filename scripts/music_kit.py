@@ -1,7 +1,7 @@
 """Find a music track by tempo, genre and where its drop falls (Mixkit "Stock Music Free License").
 
     python scripts/music_kit.py build                      # list Mixkit tracks, analyse each (downloaded temporarily), write music/catalog.json
-    python scripts/music_kit.py find [--bpm 110-140] [--genre trap,edm] [--drop 4-14] [--min-build] [--top 10]
+    python scripts/music_kit.py find [--bpm 110-140] [--genre trap,edm] [--drop 4-14] [--min-build] [--soft] [--top 10]
     python scripts/music_kit.py pick <id> --project <dir> [--drop-at 6.5] [--duration 15]
 
 catalog entry: id, title, artist, genre, dur_s, bpm, drop_s (first strong bass hit after an audible build, or null),
@@ -156,8 +156,14 @@ def find(a) -> None:
         if a.min_build and not r.get("has_build"):
             continue
         res.append(r)
-    res.sort(key=lambda r: -(r.get("drop_strength") or 0))
+    if a.soft:      # calm briefs: the gentlest tracks first (small drop, little bass, steady level)
+        res.sort(key=lambda r: (r.get("drop_strength") or 0) + 60 * (r.get("low_ratio") or 0) + 2 * (r.get("dynamics_db") or 0))
+    else:
+        res.sort(key=lambda r: -(r.get("drop_strength") or 0))
     for r in res[: a.top]:
+        if a.soft:
+            print(f"{r['id']:>5} {r['title'][:28]:28} {r['genre']:11} {r['artist'][:14]:14} bpm {r['bpm']:>3} key {r.get('key')} {r.get('mode')} bass {r.get('low_ratio')} dyn {r.get('dynamics_db')} drop {r.get('drop_s')} strength {r.get('drop_strength')} build {'yes' if r.get('has_build') else 'no '} {r['dur_s']}s")
+            continue
         print(f"{r['id']:>5} {r['title'][:28]:28} {r['genre']:11} {r['artist'][:14]:14} bpm {r['bpm']:>3} drop {str(r.get('drop_s')):>6} strength {str(r.get('drop_strength')):>5} build {'yes' if r.get('has_build') else 'no '} {r['dur_s']}s")
     print(f"({len(res)} matches)")
 
@@ -231,6 +237,9 @@ def pick(a) -> None:
         block["start"] = 0.0
         print(f"[music] {r['title']} ({r['bpm']} BPM): entering from the start (no drop alignment requested)")
     print("audio.json music block:", json.dumps(block))
+    # remember where the track came from: scripts/sound_report.py writes it into CREDITS.txt and checks it against the licence
+    (proj / "track_source.json").write_text(json.dumps({"id": r["id"], "title": r["title"], "artist": r["artist"], "genre": r.get("genre"), "url": r["url"],
+                                                               "licence": "Mixkit Stock Music Free License", "drop_file_s": r.get("drop_s")}, indent=1, ensure_ascii=False))
     print("Tip: refine the exact hit with studio/analyze_track.py <file> <coarse_drop_s>.")
 
 
@@ -243,6 +252,7 @@ if __name__ == "__main__":
     f.add_argument("--genre")
     f.add_argument("--drop")
     f.add_argument("--min-build", action="store_true")
+    f.add_argument("--soft", action="store_true", help="gentlest first, for calm briefs (small drop, little bass, steady level)")
     f.add_argument("--top", type=int, default=10)
     rf = sub.add_parser("refs", help="music extracted from reference videos")
     rf.add_argument("--bpm")

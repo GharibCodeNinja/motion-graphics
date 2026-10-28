@@ -1,0 +1,55 @@
+{
+ "id": "dark-glow-glass-ui-voiceover-promo",
+ "source": "style",
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette": {
+  "bg_dark": "#05151D",
+  "bg_light": "#E7F6FB",
+  "ink": "#05151D",
+  "accent": "#19B6FF",
+  "accent2": "#3AE0D0",
+  "white": "#F2FBFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "600",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "blur",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.2,
+  "hit": 1.1,
+  "stagger": 0.12,
+  "camera": "drift",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 40,
+  "stroke": 3,
+  "motif": "none"
+ },
+ "depth": "glass",
+ "layout": "center",
+ "transitions": [
+  "slide",
+  "blur"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "palette_measured": [
+  "#000001",
+  "#05151d",
+  "#163d59",
+  "#3aabca"
+ ]
+}

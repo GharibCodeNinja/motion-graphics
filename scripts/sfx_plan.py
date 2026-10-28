@@ -148,12 +148,17 @@ class Pools:
         self.rng = random.Random(seed)
         self.pools: dict[str, list[str]] = {}
         self.dropped: list[str] = []
+        rj = ROOT / "sfx" / "rejected.json"          # files someone marked "never use" in the audition page: taste memory that outlives a project
+        self.rejected = set(map(str, json.loads(rj.read_text()).get("ids", []))) if rj.exists() else set()
         for name, ids in raw.items():
             if name.startswith("_"):
                 continue
             ok = []
             for i in map(str, ids):
                 c = self.by_id.get(i)
+                if i in self.rejected:
+                    self.dropped.append(f"{name}:{i} (rejected)")
+                    continue
                 if c is None or c.get("foley") or c.get("loud_db", 0) < -30:
                     self.dropped.append(f"{name}:{i}")
                     continue
@@ -203,7 +208,10 @@ def place_layer(c: dict, align: str, t: float, t_end: float | None, delay: float
             "pitch_st": round(pitch_st, 2), "pan": round(pan, 2) if pan is not None else 0.0, "hit_at": round(start - media_start + hit, 3), "layer": not strict}
 
 
-def plan(project: Path, profile: str, density: float, seed: int) -> tuple[list[dict], dict]:
+def plan(project: Path, profile: str, density: float, seed: int, swaps: dict | None = None) -> tuple[list[dict], dict]:
+    """`swaps` maps a slot ("<event index>.<layer index>", as written in sfx_plan.json) to a catalog id, or to "auto" for another file from the same pool.
+    Event indices count the timeline's events sorted by time and kind, so they stay stable while the timeline does."""
+    swaps = swaps or {}
     tl = json.loads((project / "timeline.json").read_text())
     catalog = load()
     pools = Pools(catalog, seed)
@@ -227,7 +235,7 @@ def plan(project: Path, profile: str, density: float, seed: int) -> tuple[list[d
     thin = {"n": 0}
     last_t_by_kind: dict[str, float] = {}
     shift_profile = PROFILE_PITCH.get(profile, 0.0)
-    for ev in events:
+    for ei, ev in enumerate(events):
         kind = ev["kind"]
         if kind not in KINDS:
             raise SystemExit(f"unknown event kind {kind!r}; use one of {', '.join(KINDS)}")
@@ -251,6 +259,14 @@ def plan(project: Path, profile: str, density: float, seed: int) -> tuple[list[d
             if li > 0 and inten == 1 and recipe_name in ("hit_l", "drop"):
                 continue
             c = pools.draw(pool, avoid=used_here)
+            slot = f"{ei}.{li}"
+            want = swaps.get(slot)
+            if want == "auto":
+                c = pools.draw(pool, avoid=used_here | {c["id"]})
+            elif want:
+                if str(want) not in pools.by_id:
+                    raise SystemExit(f"swap for slot {slot}: '{want}' is not in the sound catalog")
+                c = pools.by_id[str(want)]
             used_here.add(c["id"])
             note = ev.get("note")
             if pitch == "tune":
@@ -273,6 +289,10 @@ def plan(project: Path, profile: str, density: float, seed: int) -> tuple[list[d
             item = place_layer(c, align, t, t_end, delay, db, scale * jitter, p, pn, kind, ev.get("label"), t, strict=(li == 0 and not heavier))
             item["sound"] = recipe_name
             item["pool"] = pool
+            item["slot"] = slot
+            item["event"] = ei
+            if want:
+                item["swapped"] = True
             placed.append(item)
     placed.sort(key=lambda e: (e["start"], e["sfx_id"]))
     return placed, {"key": key, "pools_dropped": pools.dropped, "used": {f"{k[0]}:{k[1]}": v for k, v in pools.used.items()}}
@@ -326,9 +346,22 @@ def main() -> None:
     ap.add_argument("--density", type=float, default=1.0, help="below 1 thins out cuts, clicks and pops that have no `sound`")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--music", help="(deprecated) music loudness is handled by mixdown.py")
+    ap.add_argument("--swaps", help="swaps.json from the audition page (scripts/sfx_audition.py): per-slot choices, and files to never use again")
     a = ap.parse_args()
     project = Path(a.project)
-    placed, meta = plan(project, a.profile, a.density, a.seed)
+    swaps = {}
+    if a.swaps:
+        sw = json.loads(Path(a.swaps).read_text())
+        swaps = {str(k): v for k, v in sw.get("swaps", {}).items()}
+        rej = [str(x) for x in sw.get("reject", [])]
+        if rej:
+            rj = ROOT / "sfx" / "rejected.json"
+            cur = json.loads(rj.read_text()) if rj.exists() else {"ids": [], "note": "files marked never-use in the audition page; sfx_plan skips them in every pool"}
+            new = sorted(set(map(str, cur["ids"])) | set(rej))
+            rj.write_text(json.dumps({**cur, "ids": new}, indent=1))
+            print(f"[sfx] {len(set(rej) - set(map(str, cur['ids'])))} file(s) added to sfx/rejected.json (never used again): {', '.join(rej)}")
+        print(f"[sfx] applying {len(swaps)} swap(s)")
+    placed, meta = plan(project, a.profile, a.density, a.seed, swaps)
     write(project, placed)
     tl = json.loads((project / "timeline.json").read_text())
     rep = report(placed, float(tl.get("duration_s", 20)))

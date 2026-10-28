@@ -113,6 +113,9 @@ def main() -> None:
             res = list(ex.map(lambda v: render_one(main_dir / "variants" / v, renders / f"{a.slug}--{v}.mp4", workers, a.quality), ids))
     for r in res:
         print(("OK   " if r["ok"] else "FAIL ") + json.dumps(r))
+    if any(r["ok"] for r in res):                      # every finished render is copied into output/<slug>/ (one folder per project)
+        from publish_output import publish
+        publish(a.slug)
     sys.exit(0 if all(r["ok"] for r in res) else 1)
 
 

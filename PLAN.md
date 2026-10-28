@@ -127,6 +127,9 @@ Step 2d (sound measurement and delivery, from the same review):
 - Licence facts read from mixkit.co/license on 2026-10-28: the music licence does NOT allow TV and radio broadcast, video games, or CDs and DVDs, and forbids remixing, claiming, or registering with a rights service; the sound-effects licence is broader (TV, games and films included) but forbids redistributing files on their own, as stock, in a tool or template, or with source files. Both point to User Terms that the tool does not read.
 - Not done: SAM 2 cut-outs, a motion-broll mode, Veyrox's grid-period correction.
 
+Step 2e (delivery folder): `output/<slug>/` per project, filled by `publish_output.py` (hooked into `render_variants.py`, `motion_blur.py`, `sound_report.py`; `new_project.py` creates the folder), with previous versions kept, `delivery.json`, and the doctor warning when a rendered project has no output folder. Publishing the three existing projects exposed a stale file: Kiln & Clay's blur version still carried the old mix (peak -1.0 against -3.0 dBFS), so it was re-rendered; the skill now says to re-render the blur version after any remix.
+- A second look at the reviewed repo's `explainer-engaging`, `explainer-high-energy` and `motion-broll` (read in full after a first pass that skipped their later sections): not yet adopted are the one-take "hero travels through stations" video (physics path with parabolic hops landing on beats, squash and stretch, a slow-motion launch, a camera that blends following with fixed framings, a 3D-tilted pull-out reveal, a seamless-loop rule), 60 fps finals, and the "one shape that morphs, driven by a cursor" scene model.
+
 ## Status
 
 - Phase 0: done except HyperFrames check and a real reference video (Gemini key verified) (see Open questions). Python deps live in `.venv` (system Python is 3.9, so config is JSON, not TOML).

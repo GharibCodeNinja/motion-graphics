@@ -143,6 +143,10 @@ def check_libraries() -> None:
     rm = json.loads((ROOT / "music" / "refs" / "catalog.json").read_text())["tracks"] if (ROOT / "music" / "refs" / "catalog.json").exists() else []
     lost = [t["id"] for t in rm if not (ROOT / t["files"]["mix"]).exists()]
     rec("ok" if not lost else "WARN", "reference music files present (local only, not in git)", f"{len(rm)} entries" + (f"; {len(lost)} files missing here" if lost else ""), ".venv/bin/python scripts/extract_audio.py --all --force")
+    # finished videos: every project with a final render has its output folder (scripts/publish_output.py fills it)
+    missing_out = [p.name for p in sorted((ROOT / "projects").iterdir()) if p.is_dir() and not p.name.startswith("_") and (p / "renders" / f"{p.name}.mp4").exists()
+                   and not (ROOT / "output" / p.name / f"{p.name}.mp4").exists()]
+    rec("ok" if not missing_out else "WARN", "output: every rendered project has its output folder", ", ".join(missing_out[:4]) if missing_out else "", "python scripts/publish_output.py <slug>")
     # licence snapshot
     lj = ROOT / "music" / "licences.json"
     if lj.exists():

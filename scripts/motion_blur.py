@@ -90,6 +90,9 @@ def main() -> None:
         ratio, n = sharpness_ratio(sharp, out, a.fps)
         print(f"[blur] edge energy on the {n} fastest-moving frames: {ratio:.2f} of the sharp render (below 1.00 means the blur is doing something)")
     print(f"[blur] check it: python scripts/verify_render.py projects/{a.slug} {out}")
+    if out.name == f"{a.slug}-blur.mp4":
+        from publish_output import publish
+        publish(a.slug)
 
 
 if __name__ == "__main__":

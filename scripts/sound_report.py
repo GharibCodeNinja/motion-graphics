@@ -243,6 +243,11 @@ def main() -> None:
     cr += ["", "Sound effects (Mixkit Sound Effects Free License, https://mixkit.co/free-sound-effects/):"] + [f"  - #{i}: {t}" for i, t in sorted(used.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)]
     (out / "CREDITS.txt").write_text("\n".join(cr) + "\n")
     print(f"[sound] {out / 'SOUND.md'} ({len(rows)} cues, {len(proofs)} proof pictures) and CREDITS.txt ({len(used)} effects)")
+    try:                                              # the report joins the delivery folder if the project has been rendered
+        from publish_output import publish
+        publish(proj.name, quiet=True)
+    except SystemExit:
+        pass
     for l in lic_lines:
         print("   " + l.replace("**", ""))
     for r in top:

@@ -1,0 +1,37 @@
+{
+ "slug": "veyrox-ai-ar",
+ "title": "Veyrox AI: workflow + CRM (Arabic)",
+ "format": "9:16",
+ "script_version": 5,
+ "stage": "done",
+ "treatment": null,
+ "music": {
+  "id": "836",
+  "title": "Let's Move",
+  "artist": "Michael Ramir C.",
+  "licence": "Mixkit Stock Music Free License",
+  "url": "https://assets.mixkit.co/music/836/836.mp3"
+ },
+ "videos": [
+  {
+   "file": "veyrox-ai-ar.mp4",
+   "kind": "final",
+   "mb": 7.5,
+   "sha256_12": "bc225f3a3928",
+   "size": "1080x1920",
+   "fps": 30.0,
+   "duration_s": 26.0,
+   "audio": true,
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.2,
+   "mono_lufs": -14.8
+  }
+ ],
+ "documents": [
+  "script.md",
+  "style_choice.json"
+ ],
+ "previous_versions": [],
+ "updated": "2026-10-28T15:51:25",
+ "repo_commit_when_published": "4d5cd9b"
+}

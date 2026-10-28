@@ -51,6 +51,7 @@ def main() -> None:
     for d in ("footage", "images", "audio", "sfx"):
         (dest / "assets" / d).mkdir(parents=True, exist_ok=True)
     (dest / "renders").mkdir(exist_ok=True)
+    (ROOT / "output" / a.slug).mkdir(parents=True, exist_ok=True)            # finished videos are collected here, one folder per project (scripts/publish_output.py)
     (dest / "project.json").write_text(json.dumps({
         "slug": a.slug, "title": a.title or a.slug, "format": a.format, "duration_s": a.duration, "stage": "brief",
         "created": datetime.date.today().isoformat(), "script_version": 0, "script_accepted": False,

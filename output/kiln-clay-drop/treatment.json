@@ -1,0 +1,169 @@
+{
+ "id": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+ "source": "mix",
+ "palette": {
+  "bg_dark": "#111111",
+  "bg_light": "#F4F4F2",
+  "ink": "#111111",
+  "accent": "#D32F2F",
+  "accent2": "#888888",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "serif",
+  "weight": "800",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "blur",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.2,
+  "hit": 1.1,
+  "stagger": 0.12,
+  "camera": "drift",
+  "energy": 5
+ },
+ "shape": {
+  "language": "sharp",
+  "radius": 0,
+  "stroke": 4,
+  "motif": "brush"
+ },
+ "depth": "paper",
+ "layout": "stack",
+ "transitions": [
+  "wipe",
+  "tear"
+ ],
+ "texture": {
+  "grain": 0.2,
+  "vignette": 0.3,
+  "hud": "none"
+ },
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette_measured": [
+  "#f4f4f4",
+  "#252423",
+  "#bbb4b3",
+  "#716360"
+ ],
+ "provenance": {
+  "palette": "grunge-paper-kinetic-type",
+  "type": "grunge-paper-kinetic-type",
+  "motion": "dark-glow-glass-ui-voiceover-promo",
+  "shape": "grunge-paper-kinetic-type",
+  "depth": "grunge-paper-kinetic-type",
+  "layout": "grunge-paper-kinetic-type",
+  "transitions": "grunge-paper-kinetic-type",
+  "texture": "grunge-paper-kinetic-type"
+ },
+ "coherence": {
+  "score": 100,
+  "notes": []
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  },
+  {
+   "beat": "kiln",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  },
+  {
+   "beat": "wheel",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  },
+  {
+   "beat": "reveal",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  },
+  {
+   "beat": "shelf",
+   "treatment": "product-cutout-circle-wipe-ad",
+   "provenance": {
+    "palette": "product-cutout-circle-wipe-ad",
+    "type": "product-cutout-circle-wipe-ad",
+    "motion": "product-cutout-circle-wipe-ad",
+    "shape": "product-cutout-circle-wipe-ad",
+    "depth": "product-cutout-circle-wipe-ad",
+    "layout": "product-cutout-circle-wipe-ad",
+    "transitions": "product-cutout-circle-wipe-ad",
+    "texture": "product-cutout-circle-wipe-ad"
+   }
+  },
+  {
+   "beat": "count",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  },
+  {
+   "beat": "cta",
+   "treatment": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "grunge-paper-kinetic-type",
+    "type": "grunge-paper-kinetic-type",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "grunge-paper-kinetic-type",
+    "depth": "grunge-paper-kinetic-type",
+    "layout": "grunge-paper-kinetic-type",
+    "transitions": "grunge-paper-kinetic-type",
+    "texture": "grunge-paper-kinetic-type"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "primary": "grunge-paper-kinetic-type",
+ "borrow": {"motion": "dark-glow-glass-ui-voiceover-promo"},
+ "beats_from_other_styles": {"shelf": "product-cutout-circle-wipe-ad"},
+ "reasons": [
+  "Warm and handmade brief (energy 4): paper depth, grain and a serif face read as craft; the soft blur and slow drift of the dark-glow motion keep it calm where grunge-paper alone is energy 7.",
+  "Faithful (flat-icon-explainer-short) and Bold (mono-beat-flip) both read as tech explainers in the preview.",
+  "The shelf beat borrows the circle frame and iris reveal of product-cutout-circle-wipe-ad: it is the one beat that breaks the pattern."
+ ],
+ "weaknesses": ["Every style here is a single-reference snapshot.", "The previews were drawn with placeholder copy; the real look depends on the client's photos."],
+ "brand_colours": "mapped from brief.json by mix.py apply",
+ "simulated_gate": "decided by the assistant playing the client"
+}

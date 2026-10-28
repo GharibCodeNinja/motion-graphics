@@ -53,3 +53,10 @@ projects/*/assets/vendor/
 
 projects/_variety/
 projects/_mix_preview/
+
+# Finished videos: output/<slug>/ holds each project's deliverables (scripts/publish_output.py). Media is not committed; the text files are.
+output/**/*.mp4
+output/**/*.mov
+output/**/*.webm
+output/**/*.jpg
+output/_*/

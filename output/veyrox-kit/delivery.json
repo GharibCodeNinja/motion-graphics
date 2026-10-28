@@ -1,0 +1,39 @@
+{
+ "slug": "veyrox-kit",
+ "title": "veyrox-kit",
+ "format": null,
+ "script_version": null,
+ "stage": null,
+ "treatment": null,
+ "music": {
+  "id": "836",
+  "title": "Let's Move",
+  "artist": "Michael Ramir C.",
+  "licence": "Mixkit Stock Music Free License",
+  "url": "https://assets.mixkit.co/music/836/836.mp3"
+ },
+ "videos": [
+  {
+   "file": "veyrox-kit.mp4",
+   "kind": "final",
+   "mb": 7.5,
+   "sha256_12": "b9d81a5c04dc",
+   "size": "1080x1920",
+   "fps": 30.0,
+   "duration_s": 27.0,
+   "audio": true,
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.1,
+   "mono_lufs": -14.8
+  }
+ ],
+ "documents": [
+  "animatic.html",
+  "animatic_contact_sheet.jpg",
+  "SOUND.md",
+  "CREDITS.txt"
+ ],
+ "previous_versions": [],
+ "updated": "2026-10-28T15:51:26",
+ "repo_commit_when_published": "4d5cd9b"
+}

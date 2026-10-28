@@ -1,0 +1,71 @@
+{
+ "slug": "kiln-clay-drop",
+ "title": "Kiln & Clay: the autumn drop",
+ "format": "9:16",
+ "script_version": 3,
+ "stage": "build",
+ "treatment": {
+  "id": "grunge-paper-kinetic-type+dark-glow-glass-ui-voiceover-promo",
+  "provenance": {
+   "palette": "grunge-paper-kinetic-type",
+   "type": "grunge-paper-kinetic-type",
+   "motion": "dark-glow-glass-ui-voiceover-promo",
+   "shape": "grunge-paper-kinetic-type",
+   "depth": "grunge-paper-kinetic-type",
+   "layout": "grunge-paper-kinetic-type",
+   "transitions": "grunge-paper-kinetic-type",
+   "texture": "grunge-paper-kinetic-type"
+  }
+ },
+ "music": {
+  "id": "993",
+  "title": "Finding Myself",
+  "artist": "Michael Ramir C.",
+  "licence": "Mixkit Stock Music Free License",
+  "url": "https://assets.mixkit.co/music/993/993.mp3"
+ },
+ "videos": [
+  {
+   "file": "kiln-clay-drop-blur.mp4",
+   "kind": "motion blur",
+   "mb": 13.5,
+   "sha256_12": "fbd04c7b746f",
+   "size": "1080x1920",
+   "fps": 30.0,
+   "duration_s": 22.0,
+   "audio": true,
+   "lufs": -14.2,
+   "true_peak_dbfs": -3.0,
+   "mono_lufs": -16.4
+  },
+  {
+   "file": "kiln-clay-drop.mp4",
+   "kind": "final",
+   "mb": 11.4,
+   "sha256_12": "48dac6e4c53b",
+   "size": "1080x1920",
+   "fps": 30.0,
+   "duration_s": 22.0,
+   "audio": true,
+   "lufs": -14.2,
+   "true_peak_dbfs": -3.0,
+   "mono_lufs": -16.4
+  }
+ ],
+ "documents": [
+  "script.md",
+  "style_choice.json",
+  "treatment.json",
+  "delivery_note.md",
+  "animatic.html",
+  "animatic_contact_sheet.jpg",
+  "SOUND.md",
+  "CREDITS.txt"
+ ],
+ "previous_versions": [
+  "kiln-clay-drop-blur.20261028-130901.mp4",
+  "kiln-clay-drop.v2.mp4"
+ ],
+ "updated": "2026-10-28T15:53:34",
+ "repo_commit_when_published": "4d5cd9b"
+}

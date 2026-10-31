@@ -66,7 +66,11 @@ def make(storyboard: dict, copy_assets: bool = True) -> None:
     (P / "assets").mkdir(parents=True)
     (P / "storyboard.json").write_text(json.dumps(storyboard, ensure_ascii=False))
     if copy_assets:
-        shutil.copytree(ROOT / "projects" / "veyrox-kit" / "assets" / "images", P / "assets" / "images")
+        veyrox = ROOT / "projects" / "veyrox-kit" / "assets" / "images"       # the Veyrox pictures are git-ignored: a fresh clone does not have them, so the dummy client's drawn ones must be enough
+        if veyrox.exists():
+            shutil.copytree(veyrox, P / "assets" / "images")
+        else:
+            (P / "assets" / "images").mkdir(parents=True)
         if DUMMY.exists():
             for f in (DUMMY / "assets" / "images").glob("*.png"):
                 shutil.copy(f, P / "assets" / "images" / f.name)
@@ -119,7 +123,9 @@ def main() -> None:
     r = run(PY + [str(ROOT / "scripts" / "kit_build.py"), str(P), "--no-vendor", "--no-qa"])
     check("unsupported format is refused", r.returncode != 0 and "supports" in (r.stderr + r.stdout))
     shutil.rmtree(P, ignore_errors=True)
-    if not quick:
+    if not quick and not (ROOT / "projects" / "veyrox-kit" / "assets" / "images").exists():
+        print("NOTE golden-frame checks skipped: projects/veyrox-kit/assets/images (the Veyrox logos, git-ignored client material) is not on this machine, and the end card needs them")
+    elif not quick:
         # 4 and 5: golden frames
         kit = ROOT / "projects" / "veyrox-kit"
         r = run(PY + [str(ROOT / "scripts" / "kit_build.py"), str(kit), "--no-qa"])

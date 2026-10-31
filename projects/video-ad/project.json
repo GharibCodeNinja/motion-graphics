@@ -1,0 +1,13 @@
+{
+ "slug": "video-ad",
+ "title": "Video agency ad",
+ "format": "9:16",
+ "duration_s": 15.0,
+ "stage": "treatment",
+ "created": "2026-10-31",
+ "script_version": 2,
+ "script_accepted": true,
+ "images_needed": false,
+ "style": "neon-text-ring-loop",
+ "variants_requested": false
+}

@@ -1,0 +1,165 @@
+{
+ "duration_s": 15.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "pop",
+   "label": "BLANK"
+  },
+  {
+   "t": 0.425,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "pop",
+   "label": "TIMELINE?"
+  },
+  {
+   "t": 1.365,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 1.66,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_s",
+   "label": "JUST"
+  },
+  {
+   "t": 2.01,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "hit_l",
+   "label": "DESCRIBE IT."
+  },
+  {
+   "t": 2.647,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 3.9,
+   "kind": "type",
+   "intensity": 1,
+   "sound": "type",
+   "t_end": 4.9
+  },
+  {
+   "t": 5.75,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 6.1,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 6.68,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 6.85,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 7.43,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 7.6,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 8.18,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 8.22,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "chime_big"
+  },
+  {
+   "t": 9.433,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 11.05,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 11.45,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 11.81,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 12.02,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 12.23,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 12.4,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime"
+  },
+  {
+   "t": 12.44,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3
+  },
+  {
+   "t": 12.5,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping"
+  }
+ ]
+}

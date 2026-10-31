@@ -1,0 +1,73 @@
+{
+ "duration": 15.0,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "start": 0.0,
+   "end": 1.6,
+   "concept": "The hook: 'BLANK TIMELINE?' with the phrase in rings turning round it; the camera swings in from the top left and flies through the rings, so the very first frame is already moving.",
+   "accept": {},
+   "style": "neon-text-ring-loop+crimson-grayscale-object-type",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    0.35,
+    0.8,
+    1.3
+   ]
+  },
+  {
+   "id": "describe",
+   "component": "statement",
+   "start": 1.6,
+   "end": 3.0,
+   "concept": "The turn on the drop: a hard flip to a light ground, 'JUST DESCRIBE IT.' slams in and the camera kicks and settles, drawn in a different style from the hook so the beat feels like a change of scene.",
+   "accept": {},
+   "style": "mono-beat-flip-kinetic-type",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    1.95,
+    2.3,
+    2.7
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "start": 3.0,
+   "end": 9.8,
+   "concept": "The whole agency in one gesture: a descriptive prompt (format, length and subject) is typed in a glass card, you click, three steps tick off with a caption each (it writes the script, you approve it, it adds music and sound), and a result card says the video is ready.",
+   "accept": {},
+   "style": "dark-glow-glass-ui-voiceover-promo",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    3.9,
+    6.74,
+    9.4
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "start": 9.8,
+   "end": 15.0,
+   "concept": "The call to action as an animation: a UI card tilted in 3D, a cursor flips 'Clone the repo', presses 'Try it', progress fills, the button says 'Ready', and the GitHub address lands in big type under the card while the camera drifts round it.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    10.6,
+    12.66,
+    14.6
+   ]
+  }
+ ],
+ "treatment": "neon-text-ring-loop+crimson-grayscale-object-type",
+ "notes": [],
+ "scenes": 4,
+ "events": 24
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "video-ad",
+ "title": "Video agency ad",
+ "format": "9:16",
+ "script_version": 2,
+ "stage": "treatment",
+ "treatment": {
+  "id": "neon-text-ring-loop+crimson-grayscale-object-type",
+  "provenance": {
+   "palette": "neon-text-ring-loop",
+   "type": "neon-text-ring-loop",
+   "motion": "neon-text-ring-loop",
+   "shape": "neon-text-ring-loop",
+   "depth": "neon-text-ring-loop",
+   "layout": "neon-text-ring-loop",
+   "transitions": "crimson-grayscale-object-type",
+   "texture": "neon-text-ring-loop"
+  }
+ },
+ "music": {
+  "id": "1012",
+  "title": "Take this Higher",
+  "artist": "Michael Ramir C.",
+  "licence": "Mixkit Stock Music Free License",
+  "url": "https://assets.mixkit.co/music/1012/1012.mp3"
+ },
+ "videos": [
+  {
+   "file": "video-ad.mp4",
+   "kind": "final",
+   "mb": 6.8,
+   "sha256_12": "498e69d5065c",
+   "size": "1080x1920",
+   "fps": 30.0,
+   "duration_s": 15.0,
+   "audio": true,
+   "lufs": -15.0,
+   "true_peak_dbfs": -1.8,
+   "mono_lufs": -15.7
+  }
+ ],
+ "documents": [
+  "script.md",
+  "style_choice.json",
+  "treatment.json",
+  "animatic.html",
+  "animatic_contact_sheet.jpg",
+  "SOUND.md",
+  "CREDITS.txt",
+  "compare.html"
+ ],
+ "previous_versions": [
+  "video-ad.20261031-142349.mp4",
+  "video-ad.20261031-143435.mp4",
+  "video-ad.20261031-144816.mp4"
+ ],
+ "updated": "2026-10-31T14:53:05",
+ "repo_commit_when_published": "c514767"
+}

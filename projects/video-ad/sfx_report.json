@@ -1,0 +1,40 @@
+{
+ "entries": 32,
+ "events": 24,
+ "unique_files": 23,
+ "unique_per_pool": {
+  "bubble": 2,
+  "whoosh_short": 4,
+  "tick_hit": 8,
+  "thump_small": 1,
+  "sparkle_hit": 3,
+  "snap_hit": 1,
+  "sub_short": 1,
+  "typing": 1,
+  "win": 1,
+  "chime_ui": 1
+ },
+ "uses_per_pool": {
+  "bubble": 2,
+  "whoosh_short": 4,
+  "tick_hit": 17,
+  "thump_small": 1,
+  "sparkle_hit": 3,
+  "snap_hit": 1,
+  "sub_short": 1,
+  "typing": 1,
+  "win": 1,
+  "chime_ui": 1
+ },
+ "longest_same_file_streak": 1,
+ "gap_s": {
+  "min": 0.04,
+  "median": 0.36,
+  "distinct_gaps": 11
+ },
+ "pitch_varied": 25,
+ "panned": 17,
+ "coverage_pct": 65.0,
+ "key": "D minor",
+ "pools_dropped": []
+}

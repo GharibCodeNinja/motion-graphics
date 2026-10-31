@@ -1,0 +1,128 @@
+{
+ "id": "neon-text-ring-loop+crimson-grayscale-object-type",
+ "source": "mix",
+ "palette": {
+  "bg_dark": "#05060A",
+  "bg_light": "#EAFBF7",
+  "ink": "#05060A",
+  "accent": "#3DFFD0",
+  "accent2": "#FF3DB8",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "geo-sans",
+  "weight": "500",
+  "case": "upper",
+  "tracking": 0.18,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "pop",
+  "exit": "cut",
+  "ease": "elastic",
+  "speed": 0.85,
+  "hit": 1.3,
+  "stagger": 0.06,
+  "camera": "static",
+  "energy": 8
+ },
+ "shape": {
+  "language": "round",
+  "radius": 999,
+  "stroke": 2,
+  "motif": "circle"
+ },
+ "depth": "neon",
+ "layout": "center",
+ "transitions": [
+  "cut",
+  "zoom"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.4,
+  "hud": "none"
+ },
+ "edited": true,
+ "written": "2026-10-26, by hand from the style card",
+ "palette_measured": [
+  "#000102",
+  "#171d33",
+  "#373a78",
+  "#5d8ebd"
+ ],
+ "note": "2026-10-31: camera changed from static to push after the client review (the reference's camera flies through the rings); use rings=... on statement and camera paths on the beats",
+ "provenance": {
+  "palette": "neon-text-ring-loop",
+  "type": "neon-text-ring-loop",
+  "motion": "neon-text-ring-loop",
+  "shape": "neon-text-ring-loop",
+  "depth": "neon-text-ring-loop",
+  "layout": "neon-text-ring-loop",
+  "transitions": "crimson-grayscale-object-type",
+  "texture": "neon-text-ring-loop"
+ },
+ "coherence": {
+  "score": 100,
+  "notes": []
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "treatment": "neon-text-ring-loop+crimson-grayscale-object-type",
+   "provenance": {
+    "palette": "neon-text-ring-loop",
+    "type": "neon-text-ring-loop",
+    "motion": "neon-text-ring-loop",
+    "shape": "neon-text-ring-loop",
+    "depth": "neon-text-ring-loop",
+    "layout": "neon-text-ring-loop",
+    "transitions": "crimson-grayscale-object-type",
+    "texture": "neon-text-ring-loop"
+   }
+  },
+  {
+   "beat": "describe",
+   "treatment": "mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "mono-beat-flip-kinetic-type",
+    "type": "mono-beat-flip-kinetic-type",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "mono-beat-flip-kinetic-type",
+    "depth": "mono-beat-flip-kinetic-type",
+    "layout": "mono-beat-flip-kinetic-type",
+    "transitions": "mono-beat-flip-kinetic-type",
+    "texture": "mono-beat-flip-kinetic-type"
+   }
+  },
+  {
+   "beat": "demo",
+   "treatment": "dark-glow-glass-ui-voiceover-promo",
+   "provenance": {
+    "palette": "dark-glow-glass-ui-voiceover-promo",
+    "type": "dark-glow-glass-ui-voiceover-promo",
+    "motion": "dark-glow-glass-ui-voiceover-promo",
+    "shape": "dark-glow-glass-ui-voiceover-promo",
+    "depth": "dark-glow-glass-ui-voiceover-promo",
+    "layout": "dark-glow-glass-ui-voiceover-promo",
+    "transitions": "dark-glow-glass-ui-voiceover-promo",
+    "texture": "dark-glow-glass-ui-voiceover-promo"
+   }
+  },
+  {
+   "beat": "cta",
+   "treatment": "clean-grey-ui-card-explainer",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "clean-grey-ui-card-explainer",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "effects": [
+  {
+   "t": 0.0,
+   "kind": "pop",
+   "title": "Soap bubble sound",
+   "added_db": 13.3,
+   "needed_db": 3.0,
+   "gain": 0.163,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 0.425,
+   "kind": "pop",
+   "title": "Cartoon bubbles popping",
+   "added_db": 22.2,
+   "needed_db": 3.0,
+   "gain": 0.372,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 1.365,
+   "kind": "transition",
+   "title": "Fast transitions swoosh",
+   "added_db": 2.8,
+   "needed_db": 2.0,
+   "gain": 0.782,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 1.66,
+   "kind": "slam",
+   "title": "Small hit in a game",
+   "added_db": 7.0,
+   "needed_db": 6.0,
+   "gain": 0.352,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 2.01,
+   "kind": "slam",
+   "title": "Plastic bubble click",
+   "added_db": 7.3,
+   "needed_db": 6.0,
+   "gain": 0.504,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 2.647,
+   "kind": "transition",
+   "title": "Quick swoosh accent",
+   "added_db": 2.6,
+   "needed_db": 2.0,
+   "gain": 0.51,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 3.9,
+   "kind": "type",
+   "title": "Typing on an electronic device",
+   "added_db": 0.6,
+   "needed_db": 1.5,
+   "gain": 0.45,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 5.75,
+   "kind": "click",
+   "title": "Light button",
+   "added_db": 3.5,
+   "needed_db": 3.0,
+   "gain": 0.728,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.1,
+   "kind": "pop",
+   "title": "On or off light switch tap",
+   "added_db": 4.1,
+   "needed_db": 3.0,
+   "gain": 0.287,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.68,
+   "kind": "pop",
+   "title": "Classic click",
+   "added_db": 3.9,
+   "needed_db": 3.0,
+   "gain": 0.473,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 6.85,
+   "kind": "pop",
+   "title": "Video game retro click",
+   "added_db": 4.3,
+   "needed_db": 3.0,
+   "gain": 1.217,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 7.43,
+   "kind": "pop",
+   "title": "Modern technology select",
+   "added_db": 3.6,
+   "needed_db": 3.0,
+   "gain": 0.688,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 7.6,
+   "kind": "pop",
+   "title": "Cool interface click tone",
+   "added_db": 3.3,
+   "needed_db": 3.0,
+   "gain": 0.434,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.18,
+   "kind": "pop",
+   "title": "Modern click box check",
+   "added_db": 3.2,
+   "needed_db": 3.0,
+   "gain": 0.57,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 8.22,
+   "kind": "notify",
+   "title": "Melodic gold price",
+   "added_db": 4.2,
+   "needed_db": 3.0,
+   "gain": 0.549,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 9.433,
+   "kind": "transition",
+   "title": "Fast air sweep transition",
+   "added_db": 2.7,
+   "needed_db": 2.0,
+   "gain": 0.698,
+   "strict": true,
+   "layer": false
+  },
+  {
+   "t": 11.05,
+   "kind": "click",
+   "title": "On or off light switch tap",
+   "added_db": 3.3,
+   "needed_db": 3.0,
+   "gain": 0.737,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 11.45,
+   "kind": "click",
+   "title": "Light button",
+   "added_db": 3.2,
+   "needed_db": 3.0,
+   "gain": 0.455,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 11.81,
+   "kind": "pop",
+   "title": "Modern technology select",
+   "added_db": 3.4,
+   "needed_db": 3.0,
+   "gain": 0.41,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.02,
+   "kind": "pop",
+   "title": "Classic click",
+   "added_db": 3.0,
+   "needed_db": 3.0,
+   "gain": 0.355,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.23,
+   "kind": "pop",
+   "title": "Video game retro click",
+   "added_db": 3.7,
+   "needed_db": 3.0,
+   "gain": 0.852,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.4,
+   "kind": "notify",
+   "title": "Winning a coin, video game",
+   "added_db": 3.8,
+   "needed_db": 3.0,
+   "gain": 0.499,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.44,
+   "kind": "pop",
+   "title": "Cool interface click tone",
+   "added_db": 8.0,
+   "needed_db": 3.0,
+   "gain": 0.287,
+   "strict": false,
+   "layer": false
+  },
+  {
+   "t": 12.5,
+   "kind": "pop",
+   "title": "Glasses clinking",
+   "added_db": 2.9,
+   "needed_db": 3.0,
+   "gain": 0.546,
+   "strict": false,
+   "layer": false
+  }
+ ]
+}

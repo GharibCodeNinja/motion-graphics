@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "client": "Owner of the /video tool",
+  "business": "/video: a Claude Code skill that works like a small video agency (interviews you, writes a script you approve, picks a look from a style library, adds licensed music and sound effects, renders the video)",
+  "goal": "awareness and trial: viewers remember the idea and go to the URL/repo",
+  "audience": "Solo creators and marketers who make short videos for Reels/TikTok and dread starting from a blank timeline",
+  "platform": "Instagram Reels / TikTok (ad)",
+  "format": "9:16",
+  "duration_s": 15,
+  "offer_or_message": "Describe the video you want; get a finished one. You approve the script and the look before it renders.",
+  "cta": "/video, github.com/KarimElrafei01/motion-graphics",
+  "tone": ["bold", "fast"],
+  "energy": 8,
+  "niches": ["ai-and-automation"],
+  "topic": "AI video creation tool for creators, agent workflow, prompt to finished video",
+  "voiceover": false,
+  "music": "pick for me: driving, a drop around 1.8 s",
+  "brand": {"colors": [], "fonts": [], "logo": "", "name_to_show": "/video"},
+  "assets_available": [],
+  "references_liked": [],
+  "must_include": ["github.com/KarimElrafei01/motion-graphics"],
+  "must_avoid": ["invented numbers, speed claims, prices, testimonials, or URLs"],
+  "avoid_styles": [],
+  "notes": "Client delegated name, claim and creative choices ('you choose everything'); name '/video' and the tagline are my proposal and need confirming. CTA chosen as URL/repo but no URL given and the repo's git remote is a local path, so [URL] stays a placeholder."
+ }
+}

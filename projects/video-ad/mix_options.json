@@ -1,0 +1,43 @@
+[
+ {
+  "name": "Faithful",
+  "primary": "crimson-grayscale-object-type",
+  "borrow": {},
+  "fit": 70.0,
+  "distance_from_faithful": 0.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "serif-heavy type (upper), slam entrances with snappy easing at x0.85 speed (kick camera), sharp shapes (motif none), grain depth, stack layout, transitions: cut, zoom; energy 8"
+ },
+ {
+  "name": "Blend",
+  "primary": "neon-text-ring-loop",
+  "borrow": {
+   "transitions": "crimson-grayscale-object-type"
+  },
+  "fit": 56.7,
+  "distance_from_faithful": 0.89,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "geo-sans type (upper), pop entrances with elastic easing at x0.85 speed (static camera), round shapes (motif circle), neon depth, center layout, transitions: cut, zoom; energy 8"
+ },
+ {
+  "name": "Bold",
+  "primary": "surreal-cutout-blur-kinetic-type",
+  "borrow": {
+   "depth": "mono-beat-flip-kinetic-type",
+   "shape": "neon-purple-glow-motivation-reel"
+  },
+  "fit": 50.7,
+  "distance_from_faithful": 1.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "neo-grotesk type (none), blur entrances with smooth easing at x1.1 speed (drift camera), pill shapes (motif none), flat depth, bottom layout, transitions: blur, cut; energy 6"
+ }
+]

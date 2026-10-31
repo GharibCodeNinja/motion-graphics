@@ -117,6 +117,9 @@ class Video:
         self.scenes: list[dict] = []
         self.bg_extra: list[tuple[float, str]] = []
         self.overlays: list[str] = []
+        self.notes: list[str] = []                       # build-time observations the director must read (printed by kit_build, saved in kit_manifest.json)
+        self._camera: dict | None = None                   # a free camera path for the next scene (set by kit_build from the beat's "camera")
+        self._zoom_in: tuple[float, float] | None = None   # a zoom-through arriving: (time, duration), consumed by the next scene()
         self.focus = (w // 2, h // 2)                 # where the last scene's key element was: a carried-shape transition starts there
         self.scene_no, self.scene_total, self.scene_label = 0, 0, ""     # set by kit_build for the HUD
         self._icons: dict | None = None
@@ -183,7 +186,28 @@ class Video:
                     f'background:{self.color(bg)};opacity:0.9;box-shadow:0 20px 60px rgba(0,0,0,.35)"></div>') + html
             self.js(f"tl.fromTo('#plate_{sid}',{{opacity:0,y:24}},{{opacity:0.9,y:0,duration:0.3,ease:'power2.out'}},{round(start, 3)});"
                     f"tl.to('#plate_{sid}',{{opacity:0,duration:0.25}},{round(end - 0.3, 3)});")
+        if self._camera:                                                # a free camera over the whole scene: pans, tilts, rolls and zooms along the beat's keyframes
+            html = f'<div id="cm_{sid}" style="position:absolute;left:0;top:0;width:{self.w}px;height:{self.h}px">{html}</div>'
+            self.js(self.camera_path(f"#cm_{sid}", start, end, self._camera["keys"], bleed=self._camera.get("bleed", False)))
+            self._camera = None
+        if self._zoom_in and abs(self._zoom_in[0] - start) < 0.01:      # the camera arrives: this scene flies in from small, with a little overshoot, like the next ring coming up
+            t0, d = self._zoom_in
+            html = self._zoom_wrap(sid, html)
+            self.js(f"tl.set('#zm_{sid}',{{transformOrigin:'50% 50%'}},0);\n"
+                    f"tl.fromTo('#zm_{sid}',{{scale:0.42}},{{scale:1,duration:{d},ease:'back.out(1.5)'}},{round(t0, 3)});\n"
+                    f"tl.fromTo('#zm_{sid}',{{opacity:0}},{{opacity:1,duration:{round(d * 0.3, 3)},ease:'power1.out'}},{round(t0, 3)});\n")
+        self._zoom_in = None
         self.scenes.append({"id": sid, "start": round(start, 3), "end": round(end, 3), "bg": self.color(bg), "html": html, "style": style})
+
+    def note(self, msg: str) -> None:
+        if msg not in self.notes:
+            self.notes.append(msg)
+
+    def _zoom_wrap(self, sid: str, html: str) -> str:
+        """The scene's content in one full-frame wrapper that a zoom-through can scale (the component's own camera works on #in_<id>, inside it)."""
+        if html.startswith(f'<div id="zm_{sid}"'):          # a middle scene arrives and dives: one wrapper, or the two scales would multiply
+            return html
+        return f'<div id="zm_{sid}" style="position:absolute;left:0;top:0;width:{self.w}px;height:{self.h}px">{html}</div>'
 
     def bg_at(self, t: float, color: str) -> None:
         self.bg_extra.append((round(t, 3), self.color(color)))
@@ -331,6 +355,25 @@ class Video:
         return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="{self.color(fill) if fill != "none" else "none"}" stroke="{self.color(color)}" stroke-width="{stroke}" stroke-linecap="round" '
                 f'stroke-linejoin="round" style="display:block;flex:none">{self._icons[name]}</svg>')
 
+    def camera_path(self, sel: str, at: float, end: float, keys: list[dict], bleed: bool = False) -> str:
+        """A free camera over a whole scene (the element `sel` is the camera): it travels through keyframes, panning right and left, tilting up and down, rolling a little and
+        zooming in and out, with soft eases between them so it never stops dead. keys = [{"t": seconds from the scene start, "scale": 1.2, "focus": (x, y), "rot": -2, "ease": "sine.inOut"}, ...];
+        the focus point is brought to the centre of the frame at that scale (scale 1 and the frame centre is the resting view). bleed = the text may leave the frame while it moves
+        (the frame QA then does not report it); leave it off to have the QA check that every word stays in view."""
+        W, H = self.w, self.h
+        ks = sorted(keys, key=lambda k: k["t"])
+        def state(k: dict) -> str:
+            sc = k.get("scale", 1.0)
+            fx, fy = k.get("focus", (W / 2, H / 2))
+            return f"scale:{sc},x:{sc * (W / 2 - fx):.1f},y:{sc * (H / 2 - fy):.1f},rotation:{k.get('rot', 0)}"
+        js = f"tl.set('{sel}',{{transformOrigin:'50% 50%',{state(ks[0])}}},0);\n"
+        js += f"tl.set('{sel}',{{{state(ks[0])}}},{round(at, 3)});\n"
+        if bleed:
+            js += f"tl.set('{sel}',{{attr:{{'data-qa-bleed':'1'}}}},{round(at, 3)});\n"
+        for a, b in zip(ks, ks[1:]):
+            js += f"tl.to('{sel}',{{{state(b)},duration:{round(b['t'] - a['t'], 3)},ease:'{a.get('ease', 'sine.inOut')}'}},{round(at + a['t'], 3)});\n"
+        return js
+
     def camera(self, uid: str, at: float, moves: list[dict]) -> str:
         """Camera moves inside a scene (the scene's #in_<uid> wrapper is the camera). Each move: {"t": seconds, "scale": 1.6, "focus": (x, y), "dur": 0.9}; the focus point
         is brought to the centre of the frame at that scale; scale 1 with the frame centre is the resting view. Eases are critically damped springs (no bounce).
@@ -428,6 +471,8 @@ class Video:
     def transition(self, kind: str, t: float, color: str | None = None, dur: float = 0.32) -> None:
         """A scene change at time t (the background switches at t, the overlay hides the switch). kinds: flash, wipe, slide, iris, tear."""
         from .treatment import TRANSITION_FALLBACK
+        if kind in TRANSITION_FALLBACK:
+            self.note(f"transition-fallback: '{kind}' is not implemented, so the scene change became '{TRANSITION_FALLBACK[kind]}' at {t:g}s")
         kind = TRANSITION_FALLBACK.get(kind, kind)
         if kind == "cut":
             return
@@ -435,6 +480,23 @@ class Video:
         col = self.color(color or "accent")
         t = round(t, 3)
         dur = self.sp(dur)
+        if kind == "zoom":
+            # the camera dives into the key element of the scene that is ending (it swells until it swallows the frame), then the next scene flies in from small
+            prev = self.scenes[-1] if self.scenes else None
+            if not prev:
+                return
+            fx, fy = self.focus
+            d_out, d_in = self.sp(0.42), self.sp(0.55)
+            sel = f"#zm_{prev['id']}"
+            prev["html"] = self._zoom_wrap(prev["id"], prev["html"])
+            self.js(f"tl.set('{sel}',{{transformOrigin:'{int(fx)}px {int(fy)}px'}},0);\n"
+                    f"tl.set('{sel}',{{attr:{{'data-qa-bleed':'1'}}}},{round(t - d_out, 3)});\n"      # text is meant to leave the frame during the dive
+                    f"tl.fromTo('{sel}',{{scale:1}},{{scale:5,duration:{d_out},ease:'power3.in'}},{round(t - d_out, 3)});\n"
+                    f"tl.to('{sel}',{{opacity:0,duration:{round(d_out * 0.35, 3)},ease:'power1.in'}},{round(t - d_out * 0.35, 3)});\n"
+                    f"flash({t},0.22,{self.sp(0.14)});\n")
+            self._zoom_in = (t, d_in)
+            self.ev(t - d_out * 0.7, "transition", 2, label="zoom", sound="whoosh_m")
+            return
         if kind == "flash":
             self.js(f"flash({t},0.85,{self.sp(0.16)});\n")
             self.ev(t, "transition", 1, label="flash", sound="whoosh_s")

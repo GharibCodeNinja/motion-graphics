@@ -8,7 +8,7 @@ A treatment has eight AXES. Each axis can come from a different style of the lib
   shape        language (sharp, round, pill, organic), radius, stroke, motif (none, underline, bracket, circle, bar, dots, brush)
   depth        flat, float (soft shadows), glass, paper, grain, neon
   layout       center, left, stack, diagonal, top, bottom (top and bottom anchor the text and leave the rest open for footage or a figure)
-  transitions  a vocabulary of scene changes: cut, flash, wipe, slide, iris, tear, carry (a dot from the last key element grows into the next scene), blur, zoom, morph
+  transitions  a vocabulary of scene changes: cut, flash, wipe, slide, iris, tear, carry (a dot from the last key element grows into the next scene), zoom (the camera dives into the last key element and the next scene flies in from small), blur, morph
   texture      grain (0..1), vignette (0..1), hud ("none" or "viewfinder": corner brackets, scene counter, label, timecode)
 
 styles/<id>/treatment.json holds one per style. `compose()` builds a treatment from a primary style and axis donors.
@@ -47,8 +47,8 @@ EXITS = ("cut", "fade", "slide")
 DEPTHS = ("flat", "float", "glass", "paper", "grain", "neon")
 TRANSITIONS = ("cut", "flash", "wipe", "slide", "iris", "tear", "carry", "blur", "zoom", "morph")
 CAMERAS = ("static", "drift", "kick", "push")
-IMPLEMENTED_TRANSITIONS = ("cut", "flash", "wipe", "slide", "iris", "tear", "carry")      # the rest fall back to the nearest one (see TRANSITION_FALLBACK)
-TRANSITION_FALLBACK = {"blur": "flash", "zoom": "flash", "morph": "wipe"}
+IMPLEMENTED_TRANSITIONS = ("cut", "flash", "wipe", "slide", "iris", "tear", "carry", "zoom")      # the rest fall back to the nearest one (see TRANSITION_FALLBACK)
+TRANSITION_FALLBACK = {"blur": "flash", "morph": "wipe"}
 
 DEFAULT = {
     "id": "default", "source": "default",

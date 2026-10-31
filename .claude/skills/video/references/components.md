@@ -364,6 +364,8 @@ A claim in big type: 1 to 4 lines, one or more emphasised (accent colour plus th
     lines = ["We build", "websites", "that sell"]; emph = line index or list of indices (default: the last line); sub = a small line under the text.
     push = True makes the camera push in on the emphasised line until it spans three quarters of the frame while the other lines fade (default: on when the treatment's
     camera is 'push'); it needs a scene of at least 2.2 s.
+    rings = a phrase repeated round concentric circular paths behind the words, turning in alternate directions while the layer zooms from rings_zoom[0] to rings_zoom[1]
+    (the camera flies through them); motif_kind='none' turns the drawn motif off for this beat.
 
 | parameter | default |
 |---|---|
@@ -375,6 +377,8 @@ A claim in big type: 1 to 4 lines, one or more emphasised (accent colour plus th
 | `motif_kind` | `None` |
 | `sound` | `None` |
 | `push` | `None` |
+| `rings` | `None` |
+| `rings_zoom` | `(0.55, 1.7)` |
 
 ## tilted_card
 
@@ -382,6 +386,8 @@ Formats: 9:16, 1:1, 16:9
 
 A product micro-moment: a UI card tilted in 3D with two ghost cards behind it. A cursor flicks the toggle, presses the button, a progress bar fills with a percentage,
     the button turns to its done label and a toast slides in. All labels are yours (use the product's real wording). Needs about 5.5 s. The tilt slowly turns during the scene.
+    pace = how fast the sequence runs (0.8 = a fifth faster, needs 0.8 x 5.4 s); footer = 1 to 3 short lines in big type under the card that arrive with the toast (the address or
+    the call to action, large enough to read on a phone, while the toast itself is small).
 
 | parameter | default |
 |---|---|
@@ -392,6 +398,8 @@ A product micro-moment: a UI card tilted in 3D with two ghost cards behind it. A
 | `progress` | `'Working'` |
 | `toast` | `'Finished'` |
 | `cursor` | `True` |
+| `pace` | `1.0` |
+| `footer` | `None` |
 
 ## typing_ui
 

@@ -85,11 +85,13 @@ def kinetic_triplet(v, uid, at, end, bg="dark", *, words, styles=None, times=Non
 
 # ---------------------------------------------------------------------------------------------------------------------------------- tilted_card
 @component("tilted_card", formats=ALL, key=lambda at, end, p: [at + 0.8, at + (end - at) * 0.55, end - 0.4])
-def tilted_card(v, uid, at, end, bg="dark", *, title, toggle="Auto mode", button="Run", done="Done", progress="Working", toast="Finished", cursor=True):
+def tilted_card(v, uid, at, end, bg="dark", *, title, toggle="Auto mode", button="Run", done="Done", progress="Working", toast="Finished", cursor=True, pace=1.0, footer=None):
     """A product micro-moment: a UI card tilted in 3D with two ghost cards behind it. A cursor flicks the toggle, presses the button, a progress bar fills with a percentage,
-    the button turns to its done label and a toast slides in. All labels are yours (use the product's real wording). Needs about 5.5 s. The tilt slowly turns during the scene."""
-    if end - at < 5.4:
-        raise SystemExit(f"tilted_card '{uid}' needs at least 5.4 s (the beat is {end - at:.1f} s)")
+    the button turns to its done label and a toast slides in. All labels are yours (use the product's real wording). Needs about 5.5 s. The tilt slowly turns during the scene.
+    pace = how fast the sequence runs (0.8 = a fifth faster, needs 0.8 x 5.4 s); footer = 1 to 3 short lines in big type under the card that arrive with the toast (the address or
+    the call to action, large enough to read on a phone, while the toast itself is small)."""
+    if end - at < 5.4 * pace:
+        raise SystemExit(f"tilted_card '{uid}' needs at least {5.4 * pace:.1f} s at pace {pace} (the beat is {end - at:.1f} s)")
     x0, y0, x1, y1 = v.safe()
     sf = v.surface(bg)
     fg, pop = _fg(v, bg), _pop(v, bg)
@@ -123,9 +125,10 @@ def tilted_card(v, uid, at, end, bg="dark", *, title, toggle="Auto mode", button
     if cursor:
         html += f'<div class="tl" id="{uid}_cu" style="left:0;top:0;width:70px;height:70px;opacity:0;z-index:20">{v.icon("mouse-pointer-2", 70, "ink", 2.2, fill="white")}</div>'
     t0 = round(at + 0.2, 3)
-    t_tog = round(at + 1.5, 3)
-    t_btn = round(t_tog + 1.25, 3)
-    t_end = round(t_btn + 1.7, 3)
+    t_tog = round(at + 1.5 * pace, 3)
+    t_btn = round(t_tog + 1.25 * pace, 3)
+    t_end = round(t_btn + 1.7 * pace, 3)
+    t_done, t_toast = round(t_btn + 1.5 * pace, 3), round(t_btn + 1.75 * pace, 3)
     js = f"// tilted {uid}\ntl.set('#{uid}_wrap',{{transformPerspective:1500,rotationX:12,rotationY:-18,transformOrigin:'50% 50%'}},{at});\n"
     js += f"tl.to('#{uid}_wrap',{{rotationY:-6,rotationX:7,duration:{round(end - at, 3)},ease:'sine.inOut'}},{at});\n"
     js += v.enter(f"#{uid}_wrap", t0, "blur")
@@ -133,15 +136,15 @@ def tilted_card(v, uid, at, end, bg="dark", *, title, toggle="Auto mode", button
     kn_x = 56
     js += (f"tl.to('#{uid}_kn',{{x:{kn_x},duration:{v.sp(0.3)},ease:SPRING(18,0.7)}},{round(t_tog + 0.35, 3)});tl.to('#{uid}_sw',{{backgroundColor:'{v.color('accent')}',duration:0.25}},{round(t_tog + 0.35, 3)});\n"
            f"tl.to('#{uid}_bt',{{scale:0.94,duration:0.07}},{round(t_btn - 0.05, 3)});tl.to('#{uid}_bt',{{scale:1,duration:0.2,ease:SPRING(18,0.6)}},{round(t_btn + 0.03, 3)});\n"
-           f"{{const o={{p:0}};tl.to(o,{{p:1,duration:1.4,ease:'power1.inOut',onUpdate:()=>{{const q=Math.round(o.p*100);$('{uid}_pc').textContent=q+'%';$('{uid}_pb').style.width=q+'%';}}}},{round(t_btn + 0.15, 3)});}}\n"
-           f"tl.to('#{uid}_b1',{{opacity:0,duration:0.12}},{round(t_btn + 1.5, 3)});tl.to('#{uid}_b2',{{opacity:1,duration:0.18}},{round(t_btn + 1.55, 3)});\n"
-           f"tl.fromTo('#{uid}_ts',{{opacity:0,x:60,y:-10}},{{opacity:1,x:0,y:0,duration:{v.sp(0.4)},ease:SPRING(14,0.8)}},{round(t_btn + 1.75, 3)});\n")
+           f"{{const o={{p:0}};tl.to(o,{{p:1,duration:{round(1.4 * pace, 3)},ease:'power1.inOut',onUpdate:()=>{{const q=Math.round(o.p*100);$('{uid}_pc').textContent=q+'%';$('{uid}_pb').style.width=q+'%';}}}},{round(t_btn + 0.15, 3)});}}\n"
+           f"tl.to('#{uid}_b1',{{opacity:0,duration:0.12}},{t_done});tl.to('#{uid}_b2',{{opacity:1,duration:0.18}},{round(t_done + 0.05, 3)});\n"
+           f"tl.fromTo('#{uid}_ts',{{opacity:0,x:60,y:-10}},{{opacity:1,x:0,y:0,duration:{v.sp(0.4)},ease:SPRING(14,0.8)}},{t_toast});\n")
     v.ev(t_tog + 0.35, "click", 2, sound="click")
     v.ev(t_btn, "click", 2, sound="click")
     for k, frac in enumerate((0.25, 0.5, 0.75, 1.0)):
-        v.ev(t_btn + 0.15 + 1.4 * frac, "pop", 1, sound="tick_note", note=k)
-    v.ev(t_btn + 1.55, "notify", 2, sound="chime")
-    v.ev(t_btn + 1.75, "pop", 2, sound="ping")
+        v.ev(t_btn + 0.15 + 1.4 * pace * frac, "pop", 1, sound="tick_note", note=k)
+    v.ev(t_done + 0.05, "notify", 2, sound="chime")
+    v.ev(t_toast, "pop", 2, sound="ping")
     if cursor:
         sxy = (cx + cw + 120, cy + ch + 160)
         tog = (cx + cw - 40 - 55, cy + ty + row_h // 2 + 10)
@@ -152,6 +155,15 @@ def tilted_card(v, uid, at, end, bg="dark", *, title, toggle="Auto mode", button
                f"s=Math.sin(Math.PI*e)*0.08*L;gsap.set('#{uid}_cu',{{x:a[0]+(b[0]-a[0])*e-(b[1]-a[1])/L*s,y:a[1]+(b[1]-a[1])*e+(b[0]-a[0])/L*s}});}}}},T[0]);}}\n"
                f"tl.to('#{uid}_cu',{{scale:0.86,duration:0.07}},{round(t_tog + 0.3, 3)});tl.to('#{uid}_cu',{{scale:1,duration:0.2}},{round(t_tog + 0.4, 3)});tl.to('#{uid}_cu',{{scale:0.86,duration:0.07}},{round(t_btn - 0.07, 3)});tl.to('#{uid}_cu',{{scale:1,duration:0.2}},{round(t_btn + 0.03, 3)});\n"
                f"tl.to('#{uid}_cu',{{opacity:0,duration:0.3}},{round(t_end + 0.2, 3)});\n")
+    if footer:
+        x0_, y0_, x1_, y1_ = v.safe()
+        fy = cy + ch + 90
+        for i, ln in enumerate(footer[:3]):
+            fsz = v.fit(ln, 74, int((x1_ - x0_) * 0.8))
+            fw = v.text_w(ln, fsz) + 6
+            html += (f'<div class="tl" style="left:{(v.w - fw) // 2}px;top:{fy}px;width:{fw}px">{v.wd(f"{uid}_f{i}", ln, fsz, pop, False)}</div>')
+            js += v.enter(f"#{uid}_f{i}", round(t_toast + 0.08 * i, 3), "blur")
+            fy += int(fsz * 1.3)
     v.focus = (cx + cw // 2, cy + ch // 2)
     _scene(v, uid, at, end, bg, html)
     v.js(js + _finish(v, uid, at, end))

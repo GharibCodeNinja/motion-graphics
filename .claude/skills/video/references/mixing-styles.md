@@ -13,7 +13,7 @@ moving differently, and how a brief that fits no single reference still gets a c
 | `shape` | corners, outlines, decoration | language (sharp, round, pill, organic), radius, stroke, motif (none, underline, bar, bracket, circle, dots, brush) |
 | `depth` | what surfaces are made of | flat, float (soft shadows), glass, paper, grain, neon |
 | `layout` | where the text sits | center, left (reading-start edge), stack (poster, fills the width), diagonal, top, bottom (open space for footage or a figure) |
-| `transitions` | how scenes change | cut, flash, wipe, slide, iris, tear, **carry** (a dot appears on the last scene's key element and grows into the next scene) (blur, zoom and morph fall back to flash and wipe) |
+| `transitions` | how scenes change | cut, flash, wipe, slide, iris, tear, **carry** (a dot appears on the last scene's key element and grows into the next scene) **zoom** (the camera dives into the last key element until it swallows the frame, then the next scene flies in from small) (blur and morph fall back to flash and wipe) |
 | `texture` | grain, vignette, HUD | grain and vignette 0 to 1; `hud` = none or **viewfinder** (corner brackets, SCENE nn / total, a label, REC and a running timecode) |
 
 ## The workflow (Stage 4)
@@ -38,3 +38,9 @@ moving differently, and how a brief that fits no single reference still gets a c
 - A new style card (`/add-style`) also gets `styles/<id>/treatment.json`, written by hand from the card's sections with `"edited": true` so the seed script never overwrites it. `scripts/seed_treatments.py` shows the pattern and the evidence used for each axis.
 - A refinement you make while building (a better ease, a corner radius that looked right) goes back into that treatment file, with `"edited": true`.
 - `python scripts/doctor.py` checks that every style has a valid treatment and that no two styles share more than six of the nine fingerprint features.
+
+## Mixing means a style per beat, and a reference means its traits
+- **One lead style does not carry a whole video.** Choose the style for each beat from what that beat says: a hook in the style whose signature is the loudest (rings, kinetic type), a turn in a hard-flip style, a demo in a glass or card UI style, a call to action in a clean UI style. Set `"style"` on the beats. `direction_audit.py` asks for 2 style sources in an 8 to 12 s video and 3 beyond that.
+- **Do not force one palette on all of them.** A storyboard `colors` block overrides every style's palette (`palette-flattened`); use it only for client brand colours. Cool-toned styles (neon, glass, clean grey) sit together well on their own palettes.
+- **Read the traits, not only the axes.** The treatment axes (type, motion, shape, depth, layout, transitions, texture) are a summary; the card's "Top traits to copy" are what makes the reference recognisable. Before you say a video borrows from a style, tick each trait on screen. For `neon-text-ring-loop` the traits are rings of words the camera flies through, everything scaling together on the beat, alternating rotation: not a circle drawn round a word.
+- **Camera is a trait.** If the card's summary or motion language says zoom, push, pan, fly or orbit, the treatment's camera is not static and the beats need camera paths (`"camera"` on the beat, see build-notes.md). `reference-moves` flags a card that describes motion where the treatment says static.

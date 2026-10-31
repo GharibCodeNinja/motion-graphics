@@ -60,3 +60,6 @@ output/**/*.mov
 output/**/*.webm
 output/**/*.jpg
 output/_*/
+
+# motion drafts rendered for the animatic (contain the licensed mix)
+projects/*/animatic/draft.mp4

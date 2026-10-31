@@ -105,13 +105,49 @@ def motif(v, uid: str, kind: str, x: int, y: int, w: int, size: int, color: str,
     return "", ""
 
 
+def _rings(v, uid: str, at: float, end: float, phrase: str, *, zoom=(0.55, 1.7), count: int = 4, ease: str = "power2.inOut") -> str:
+    """The reference's signature (library: neon text-ring loop): concentric rings of the phrase, repeated round circular paths, each ring turning the other way, and the
+    whole layer zooming so the camera seems to fly through them. SVG text (seek-safe, ignored by the frame QA: it is decoration behind the words). Returns the HTML for
+    the scene and registers the motion. zoom = the layer's scale at `at` and at `end`."""
+    import math
+    cx, cy = v.w / 2, v.h / 2
+    acc, acc2 = v.color("accent"), v.color("accent2")
+    ids = []
+    body = ""
+    for i in range(count):
+        r = 330 + i * 230
+        fsz = int(r * 0.17)
+        circ = 2 * math.pi * r
+        unit = phrase.upper() + "  |  "
+        k = max(2, round(circ / (v.text_w(unit, fsz) or 1)))
+        txt = (unit * k).strip()
+        rid = f"{uid}_ring{i}"
+        ids.append(rid)
+        col = acc if i % 2 == 0 else acc2
+        body += (f'<g id="{rid}"><path id="{rid}_p" d="M {cx - r} {cy} a {r} {r} 0 1 1 {2 * r} 0 a {r} {r} 0 1 1 {-2 * r} 0" fill="none"/>'
+                 f'<text font-family="{v.font}" font-weight="600" font-size="{fsz}" letter-spacing="{fsz * 0.12:.1f}" fill="none" stroke="{col}" stroke-width="2.4" '
+                 f'opacity="{0.55 - i * 0.07:.2f}"><textPath href="#{rid}_p" textLength="{circ - 8:.0f}" lengthAdjust="spacing">{txt}</textPath></text></g>')
+    html = (f'<div id="{uid}_rings" class="mt" data-qa-ignore data-layout-ignore style="left:0;top:0;width:{v.w}px;height:{v.h}px;opacity:.9">'
+            f'<svg width="{v.w}" height="{v.h}" viewBox="0 0 {v.w} {v.h}" style="overflow:visible">{body}</svg></div>')
+    d = round(end - at, 3)
+    js = f"tl.set('#{uid}_rings',{{transformOrigin:'50% 50%'}},0);\n"
+    js += f"tl.fromTo('#{uid}_rings',{{scale:{zoom[0]}}},{{scale:{zoom[1]},duration:{d},ease:'{ease}'}},{round(at, 3)});\n"
+    for i, rid in enumerate(ids):
+        sgn = 1 if i % 2 == 0 else -1
+        js += f"tl.fromTo('#{rid}',{{rotation:{-sgn * 18},svgOrigin:'{cx} {cy}'}},{{rotation:{sgn * 18},svgOrigin:'{cx} {cy}',duration:{d},ease:'none'}},{round(at, 3)});\n"
+    v.js(js)
+    return html
+
+
 @component("statement", formats=ALL, key=lambda at, end, p: [at + 0.35, (at + end) / 2, end - 0.3])
-def statement(v, uid, at, end, bg="dark", *, lines, emph=None, sub=None, size=190, times=None, motif_kind=None, sound=None, push=None):
+def statement(v, uid, at, end, bg="dark", *, lines, emph=None, sub=None, size=190, times=None, motif_kind=None, sound=None, push=None, rings=None, rings_zoom=(0.55, 1.7)):
     """A claim in big type: 1 to 4 lines, one or more emphasised (accent colour plus the treatment's motif: underline, bar, bracket, circle, dots or brush).
     Layout (centred, reading-start aligned, poster stack or diagonal), entrance, easing, typeface and depth all come from the treatment.
     lines = ["We build", "websites", "that sell"]; emph = line index or list of indices (default: the last line); sub = a small line under the text.
     push = True makes the camera push in on the emphasised line until it spans three quarters of the frame while the other lines fade (default: on when the treatment's
-    camera is 'push'); it needs a scene of at least 2.2 s."""
+    camera is 'push'); it needs a scene of at least 2.2 s.
+    rings = a phrase repeated round concentric circular paths behind the words, turning in alternate directions while the layer zooms from rings_zoom[0] to rings_zoom[1]
+    (the camera flies through them); motif_kind='none' turns the drawn motif off for this beat."""
     t = v.t
     lay = t["layout"] if t else "center"
     x0, y0, x1, y1 = v.safe()
@@ -128,6 +164,9 @@ def statement(v, uid, at, end, bg="dark", *, lines, emph=None, sub=None, size=19
             sizes.append(v.fit(ln, int(base * (0.82 if i not in em else 1.0)), maxw))
         else:
             sizes.append(v.fit(ln, int(base), maxw))
+    for ln, sz_, want_ in zip(lines, sizes, [size * (1.22 if i in em else 1.0) * (t["type"]["scale"] if t else 1.0) for i in range(len(lines))]):
+        if lay != "stack" and want_ >= 100 and sz_ < 0.45 * want_:
+            v.note(f"text-shrunk: \"{ln}\" was fitted to {sz_}px although {int(want_)}px was asked for ({sz_ / want_:.0%}); a text that long should be split into shorter lines, or the measurement is wrong (beat {uid})")
     gap = 0.12
     heights = [int(s * 1.28) for s in sizes]
     total = sum(heights) + int(gap * size * (len(lines) - 1)) + (130 if sub else 0)
@@ -140,6 +179,8 @@ def statement(v, uid, at, end, bg="dark", *, lines, emph=None, sub=None, size=19
     y = _vy(lay, y0, y1, total)
     ts = _times(v, len(lines), at, end, times)
     html, js, boxes = "", f"// statement {uid}\n", []
+    if rings:
+        html += _rings(v, uid, at, end, rings, zoom=tuple(rings_zoom))
     for i, ln in enumerate(lines):
         w = v.text_w(ln, sizes[i]) + 6
         if lay in ("center", "stack", "top", "bottom"):

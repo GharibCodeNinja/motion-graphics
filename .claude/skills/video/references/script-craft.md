@@ -55,3 +55,9 @@ Offer: accept, regenerate (a genuinely different angle, not a reword), or edit a
 
 ## The visual concept column
 Every beat needs a visual concept that names a picture tied to THOSE words (not a generic motif): "scale" shows coins piling and shops multiplying; "without the headache" shows a stressed figure relaxing. If the concept would fit under any heading it is decoration; rewrite it. The concept is what the client approves in the animatic (`SKILL.md`, Stage 4b), so write it for a non-designer in one sentence.
+
+## Lessons from the first client review (the /video ad, 2026-10-31)
+- **A typed prompt is the viewer's first look at what the product accepts.** Write it as a real request with the subject, the format and the length ("a 15s vertical ad for my coffee shop"), at least 25 characters and 5 words; "a 15s ad" told the viewer nothing. It is a generic example, say so in the notes. The typing time grows with its length: raise `cps` (30 to 40 is fast but readable) rather than starving the steps.
+- **The call to action is an action.** Do not end on a text card in the hook's style. Show the thing being done: a card with a toggle and a button (`tilted_card`, with `footer` for the address in large type), a comment box (`cta_comment`), a typed command. Give the address its own large line; a toast is too small to read on a phone. The last line must hold 2 s (HyperFrames `check` warns `line_unread` otherwise): speed the sequence with `pace` before cutting the hold.
+- **Plan each beat's style and its camera when you write the beat table.** Add them to the visual column ("Style: mono-beat-flip-kinetic-type"; "camera flies through rings") so the client sees the mix and the movement at the script gate, not in the first render.
+- **Merge a claim into a step before making it a beat.** "You approve it, then it renders" became the second step of the demo, which freed 2 s for a call to action that could actually play.

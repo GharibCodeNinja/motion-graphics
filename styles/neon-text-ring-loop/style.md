@@ -14,7 +14,7 @@ duration_range_s: [6, 15]
 # Neon text-ring loop
 
 ## Overview
-A pure-black frame with one hero image (a classical bust recolored in neon blue and magenta) at the centre and the words of the poster ("PARTY TIME | CLUB VIBES | DRINK | DANCING") set as thin outlined caps on several concentric circular paths around it. Text glows cyan, violet and white. A tiny logo sits at the top center. No camera; the rings move.
+A pure-black frame with one hero image (a classical bust recolored in neon blue and magenta) at the centre and the words of the poster ("PARTY TIME | CLUB VIBES | DRINK | DANCING") set as thin outlined caps on several concentric circular paths around it. Text glows cyan, violet and white. A tiny logo sits at the top center. The view behaves like a camera flying through the rings: they scale up past the frame edges on each pulse and settle back, and (client review, 2026-10-31) the camera also moves right, left, up and down, zooming in and out like a hand-held dynamic camera. Treat the camera as part of the style.
 
 ## Structure (8.0 s, a loop of about 2.5 s repeated)
 - **0 to 0.8 s:** rings small and dim around the bust.
@@ -40,7 +40,7 @@ Black `#000`, neon cyan `#2FD8FF`, violet `#6A4CFF`, magenta `#C13BFF`, white hi
 Music bed (mean -17.5 dB), no speech.
 
 ## Motion language
-Elastic pulses on the beat (fast out, ease back), rings rotating in alternate directions; glow intensity tracks scale. Energy 8 of 10.
+Camera: dynamic. It pans, tilts, rolls a little and zooms in and out continuously, flying through the rings; each scene change is a dive into the key word and an arrival from small (the kit's `zoom` transition and `"camera"` paths). Elastic pulses on the beat (fast out, ease back), rings rotating in alternate directions; glow intensity tracks scale. Energy 8 of 10.
 
 ## Required assets
 A cut-out centerpiece (bust or portrait) in a duotone neon treatment; a words list for 3 to 4 rings; neon glow preset; a beat-matched track; small logo.

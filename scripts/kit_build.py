@@ -105,16 +105,20 @@ def build(project: Path, vendor: bool = True) -> tuple[Video, list[dict]]:
             vocab = [x for x in beat_t["transitions"] if x != "cut"] or ["cut"]
             kind = vocab[(i - 1) % len(vocab)] if tin == "auto" else tin
             v.transition(kind, at, color="accent" if (i % 2) else "accent2")
+        if bt.get("camera"):       # a free camera path over this beat (see Video.camera_path): "camera": {"keys": [...], "bleed": false} or just the list of keys
+            cam = bt["camera"]
+            v._camera = cam if isinstance(cam, dict) else {"keys": cam}
         comp["fn"](v, bt["id"], at, end, bt.get("bg", "dark"), **params) if "bg" in comp["fn"].__code__.co_varnames else comp["fn"](v, bt["id"], at, end, **params)
         if beat_t is not video_t:
             v.use(video_t)
         keys = comp["key"](at, end, params) if comp["key"] else [at + 0.3 * (end - at), at + 0.6 * (end - at), at + 0.9 * (end - at)]
         manifest.append({"id": bt["id"], "component": bt["component"], "start": at, "end": end, "concept": bt.get("concept", ""), "accept": bt.get("accept", {}),
+                         "style": (beat_t or {}).get("id"), "camera": "path" if bt.get("camera") else "none", "transition_in": bt.get("transition_in", "auto" if auto_tr else "cut"),
                          "key_times": [round(min(max(t, at + 0.05), end - 0.05), 3) for t in keys]})
     info = v.build(vendor=vendor)
     if video_t:
         (project / "treatment.json").write_text(json.dumps({**video_t, "beats": used}, ensure_ascii=False, indent=1))
-    (project / "kit_manifest.json").write_text(json.dumps({"duration": duration, "beats": manifest, "treatment": (video_t or {}).get("id"), **info}, ensure_ascii=False, indent=1))
+    (project / "kit_manifest.json").write_text(json.dumps({"duration": duration, "beats": manifest, "treatment": (video_t or {}).get("id"), "notes": v.notes, **info}, ensure_ascii=False, indent=1))
     return v, manifest
 
 
@@ -158,6 +162,13 @@ def main() -> None:
             if near[0]["similarity"] >= 0.55:
                 msg += ": too close; change the treatment or the story structure (python scripts/mix.py suggest)"
             print(msg)
+    for n in v.notes:
+        print(f"  NOTE  {n}")
+    from direction_audit import audit
+    findings = audit(project)
+    for f in findings:
+        print(f"  DIRECTION {f['code']:18} {('[' + f['beat'] + '] ') if f['beat'] else ''}{f['message']}")
+    print(f"[kit] direction audit: {len(findings)} finding(s)" + ("" if findings else " (styles, camera, motifs, call to action and prompt pass)"))
     if json.loads((project / "storyboard.json").read_text()).get("loop"):          # a looping video: the last frame must look like the first
         from loop_check import check as loop_check
         d, ok = loop_check(project)

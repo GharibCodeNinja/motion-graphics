@@ -1,4 +1,4 @@
-"""Self-test of the motion vocabulary: spring easing, the push camera, the viewfinder HUD, carried-shape transitions, Lucide icons, typing_ui, signature_visual,
+"""Self-test of the motion vocabulary: spring easing, the push camera, the viewfinder HUD, carried-shape and zoom-through transitions, the ring tunnel, Lucide icons, typing_ui, signature_visual,
 and the motion-blur render.
 
     python scripts/selftest_motion.py [--no-blur]
@@ -84,6 +84,35 @@ def main() -> None:
     refuses({"id": "t", "component": "typing_ui", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"prompt": "A fairly long prompt to type out", "steps": ["a", "b", "c"]}}, "needs at least", "a typing scene that is too short is refused")
     refuses({"id": "l", "component": "list_reveal", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"items": ["a", "b"], "icons": ["not-an-icon", "zap"]}}, "not vendored", "an icon that is not vendored is refused")
     refuses({"id": "s", "component": "signature_visual", "at": 0, "end": 4, "bg": "dark", "concept": "x", "params": {"kind": "fireworks"}}, "must be one of", "an unknown visual kind is refused")
+    # 3b. zoom-through transition and ring tunnel (a "zoom" used to fall back to a flash without saying so)
+    Z = ROOT / "projects" / "_selftest_zoom"
+    Z.mkdir(parents=True, exist_ok=True)
+    (Z / "storyboard.json").write_text(json.dumps({"title": "zoom", "format": "9:16", "language": "en", "direction": "ltr", "treatment": {"primary": "neon-text-ring-loop"}, "grid": {"period": 0.5},
+                                                  "duration": "5.2", "beats": [
+        {"id": "a", "component": "statement", "at": 0, "end": 2.6, "bg": "dark", "concept": "x", "params": {"lines": ["Blank", "timeline?"], "emph": 1, "size": 150, "rings": "Blank timeline?", "motif_kind": "none"}},
+        {"id": "b", "component": "statement", "at": 2.6, "end": 5.2, "bg": "dark", "concept": "x", "params": {"lines": ["Just", "describe it"], "emph": 1, "size": 150, "rings": "Just describe it", "motif_kind": "none"}}]}))
+    build(Z, vendor=False)
+    zhtml = (Z / "index.html").read_text()
+    from hfkit.treatment import TRANSITION_FALLBACK
+    check("zoom transition: the scene that ends dives (scale 5 about its key element), the next one flies in", "zm_a" in zhtml and "scale:5" in zhtml and "scale:0.42" in zhtml and "zm_b" in zhtml)
+    check("zoom transition: is no longer a flash in disguise", "zoom" not in TRANSITION_FALLBACK)
+    # free camera path on a beat, and one zoom wrapper per scene even when it both arrives and dives
+    sbz = json.loads((Z / "storyboard.json").read_text())
+    sbz["beats"][0]["camera"] = [{"t": 0, "scale": 1.2, "focus": [400, 800], "rot": -3}, {"t": 1.2, "scale": 1.0, "focus": [540, 960], "rot": 0}, {"t": 2.6, "scale": 1.1, "focus": [600, 900], "rot": 2}]
+    sbz["beats"][1]["camera"] = [{"t": 0, "scale": 1.1, "focus": [600, 900]}, {"t": 2.6, "scale": 1.0}]
+    sbz["beats"].append({"id": "c", "component": "statement", "at": 5.2, "end": 7.8, "bg": "dark", "concept": "x", "params": {"lines": ["Third"], "motif_kind": "none"}})
+    sbz["duration"] = "7.8"
+    (Z / "storyboard.json").write_text(json.dumps(sbz))
+    build(Z, vendor=False)
+    zh2 = (Z / "index.html").read_text()
+    check("camera path: keyframes become pans, tilts, rolls and zooms on a wrapper", 'id="cm_a"' in zh2 and "rotation:-3" in zh2 and "rotation:2" in zh2 and zh2.count('id="cm_b"') == 1)
+    check("a middle scene that arrives and dives has ONE zoom wrapper (two would multiply the scale)", zh2.count('id="zm_b"') == 1)
+    check("rings: concentric text rings turn in alternate directions", zhtml.count("<textPath") >= 8 and "rotation:-18" in zhtml and "rotation:18" in zhtml)
+    issues, _ = qa_run(Z, "reels", 25)
+    zerrs = [i for i in issues if i["severity"] == "error"]
+    check("zoom + rings: frame QA", not zerrs, "; ".join(e["message"][:90] for e in zerrs[:2]))
+    ok, why = hf_check(Z)
+    check("zoom + rings: HyperFrames check", ok, why)
     # 4. motion blur
     if "--no-blur" not in sys.argv:
         from motion_blur import render_blur, sharpness_ratio

@@ -71,6 +71,7 @@ def main() -> None:
     ap.add_argument("project")
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--platform", default="reels")
+    ap.add_argument("--draft", action="store_true", help="also render a quick draft video (animatic/draft.mp4) so the client can judge the camera and the motion, which stills cannot show")
     a = ap.parse_args()
     project = Path(a.project)
     man = json.loads((project / "kit_manifest.json").read_text())
@@ -85,6 +86,14 @@ def main() -> None:
     out = project / "animatic"
     out.mkdir(exist_ok=True)
 
+    from direction_audit import audit
+    findings = audit(project)
+    draft = out / "draft.mp4"
+    if a.draft:
+        import subprocess
+        r = subprocess.run(["npx", "-y", "hyperframes@0.8.189", "render", "-o", str(draft.resolve()), "-q", "draft"], cwd=project, capture_output=True, text=True)
+        if r.returncode != 0 or not draft.exists():
+            print("[animatic] draft render failed:", (r.stderr or r.stdout)[-200:])
     cards, sheet_tiles = "", []
     for b in beats:
         texts, seen = [], set()
@@ -104,6 +113,7 @@ def main() -> None:
 <p class="concept">{html.escape(b['concept'])}</p>
 <div class="frames">{imgs}</div>
 <div class="row"><small>On-screen text</small><div class="txt" dir="auto">{''.join(f'<span dir="auto">{html.escape(t)}</span>' for t in texts[:10]) or '<span>(none)</span>'}</div></div>
+<div class="row"><small>Look and motion</small>style: {html.escape(str(b.get('style') or 'video default'))} · camera: {'travels along a path (pans, tilts, zooms)' if b.get('camera') == 'path' else 'no path of its own'} · scene change in: {html.escape(str(b.get('transition_in', 'auto')))}</div>
 <div class="row"><small>Sound plan ({len(ev)} cues)</small>{html.escape(sounds) or 'none'}</div>{accept}
 <textarea data-id="{html.escape(b['id'])}" placeholder="Anything to change in this beat? (leave empty to approve)"></textarea></section>"""
         for t in b["key_times"][:3]:
@@ -112,10 +122,18 @@ def main() -> None:
     title = (project / "project.json").exists() and json.loads((project / "project.json").read_text()).get("title") or project.name
     status = [f'<span class="pill">{man["duration"]:.1f}s · {len(beats)} beats</span>', f'<span class="pill">{len(events)} sound cues</span>']
     status.append(f'<span class="pill {"err" if errs else "ok"}">frame QA: {len(errs)} error(s), {len(warns)} warning(s)</span>')
+    review_box = ""
+    if findings:
+        review_box += '<div class="row" style="border-left:4px solid #d98324"><small>Direction audit: resolve or accept each before approving</small>' + "".join(
+            f'<div><b>{html.escape(f["code"])}</b>{(" [" + html.escape(f["beat"]) + "]") if f["beat"] else ""}: {html.escape(f["message"])}</div>' for f in findings) + "</div>"
+    if draft.exists():
+        review_box += '<div class="row"><small>Motion draft (low quality): watch it, stills cannot show the camera</small><video src="draft.mp4" controls style="max-width:100%;max-height:70vh"></video></div>'
+    else:
+        review_box += '<div class="row"><small>Stills only</small>This page shows frames, not movement. Camera moves, zooms and transitions need a motion draft: run the animatic with --draft before approving a look that depends on movement.</div>'
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animatic review</title><style>{CSS}</style></head><body><div class="wrap">
 <h1>{html.escape(str(title))}</h1><p class="sub">The video as it will look and sound, beat by beat. Approve it as it is, or write what to change under any beat.</p>
-<div class="top">{''.join(status)}</div>{cards}</div>
+<div class="top">{''.join(status)}</div>{review_box}{cards}</div>
 <div class="bar"><span class="hint" id="hint">Notes are saved in this browser as you type.</span><button id="copy">Copy my notes</button></div>
 <script>{JS}</script></body></html>"""
     (out / "animatic.html").write_text(page)

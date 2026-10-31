@@ -1,7 +1,7 @@
 {
  "id": "neon-text-ring-loop",
  "source": "style",
- "edited": false,
+ "edited": true,
  "written": "2026-10-26, by hand from the style card",
  "palette": {
   "bg_dark": "#05060A",
@@ -26,7 +26,7 @@
   "speed": 0.85,
   "hit": 1.3,
   "stagger": 0.06,
-  "camera": "static",
+  "camera": "push",
   "energy": 8
  },
  "shape": {
@@ -50,5 +50,6 @@
   "#171d33",
   "#373a78",
   "#5d8ebd"
- ]
+ ],
+ "note": "2026-10-31: camera changed from static to push after the client review (the reference's camera flies through the rings); use rings=... on statement and camera paths on the beats"
 }

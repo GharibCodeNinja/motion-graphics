@@ -31,6 +31,7 @@ test:
 	$(PY) scripts/selftest_treatments.py --quick
 	$(PY) scripts/selftest_media.py
 	$(PY) scripts/selftest_motion.py
+	$(PY) scripts/selftest_direction.py
 	$(PY) scripts/selftest_sound.py
 	$(PY) scripts/selftest_output.py
 	$(PY) scripts/selftest_brand.py
@@ -38,6 +39,9 @@ test:
 	$(PY) scripts/selftest_journey.py
 	$(PY) scripts/selftest_broll.py
 	$(PY) scripts/selftest_variety.py
+
+test-direction:
+	$(PY) scripts/selftest_direction.py
 
 test-brand:
 	$(PY) scripts/selftest_brand.py

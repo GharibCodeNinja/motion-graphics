@@ -63,3 +63,14 @@ output/_*/
 
 # motion drafts rendered for the animatic (contain the licensed mix)
 projects/*/animatic/draft.mp4
+
+# PIS video projects: keep their small logo images
+!projects/2b-tender-story/assets/images/
+!projects/2b-store-rush/assets/images/
+!projects/2b-store-aisle/assets/images/
+!projects/2b-price-watch/assets/images/
+!projects/lyzr-fintech-kyc/assets/images/
+!projects/lyzr-pharma-safety/assets/images/
+!projects/lyzr-realestate-leads/assets/images/
+!projects/pharma-dossier/assets/images/
+!projects/re-collections/assets/images/

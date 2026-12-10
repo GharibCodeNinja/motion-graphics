@@ -1,0 +1,121 @@
+{
+ "duration": 35.0,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "start": 0.0,
+   "end": 3.0,
+   "concept": "Bold claim: onboarding is slow. 'takes days.' lands in the accent colour; the camera pushes in so the first frame already says the problem.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    0.35,
+    1.5,
+    2.7
+   ]
+  },
+  {
+   "id": "manual",
+   "component": "list_reveal",
+   "start": 3.0,
+   "end": 7.5,
+   "concept": "The manual checklist: four cards, each a check someone does by hand today.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    3.5,
+    5.25,
+    7.2
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "start": 7.5,
+   "end": 16.0,
+   "concept": "The agent at work: an onboarding request is typed, Run KYC is clicked, three checks tick off, and the case lands ready for an analyst. Drawn in the clean UI-card style so the product moment reads like software.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer",
+   "camera": "none",
+   "transition_in": "auto",
+   "key_times": [
+    8.4,
+    12.175,
+    15.6
+   ]
+  },
+  {
+   "id": "human",
+   "component": "ui_card",
+   "start": 16.0,
+   "end": 20.5,
+   "concept": "The human in the loop: a high-risk case window, and the row 'Analyst approves or rejects' gets highlighted.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    16.5,
+    18.25,
+    20.2
+   ]
+  },
+  {
+   "id": "compare",
+   "component": "compare_split",
+   "start": 20.5,
+   "end": 24.5,
+   "concept": "Before and after: the manual way struck through, the new way lit. A hard two-tone flip from the kinetic-type style breaks the rhythm.",
+   "accept": {},
+   "style": "mono-beat-flip-kinetic-type",
+   "camera": "none",
+   "transition_in": "zoom",
+   "key_times": [
+    20.9,
+    22.9,
+    24.2
+   ]
+  },
+  {
+   "id": "trust",
+   "component": "statement",
+   "start": 24.5,
+   "end": 28.5,
+   "concept": "The trust claim for regulated finance: private deployment and a full log, with the certifications in a small line.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    24.85,
+    26.5,
+    28.2
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "start": 28.5,
+   "end": 35.0,
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "camera": "none",
+   "transition_in": "zoom",
+   "key_times": [
+    29.3,
+    32.075,
+    34.6
+   ]
+  }
+ ],
+ "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+ "notes": [],
+ "scenes": 7,
+ "events": 40
+}

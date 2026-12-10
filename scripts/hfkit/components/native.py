@@ -370,8 +370,9 @@ def ui_card(v, uid, at, end, bg="dark", *, title, rows, active=1, caption=None, 
     ts = active_at if active_at is not None else round(at + 0.4 + len(rows) * 0.18 + 0.3, 3)
     js = f"// ui {uid}\n" + v.enter(f"#{uid}_card", at + 0.05, idx=0)
     for i in range(len(rows)):
-        js += v.enter(f"#{uid}_r{i}", at + 0.25 + i * 0.16 * (v.t["motion"]["speed"] if v.t else 1), "rise", idx=i)
-        v.ev(at + 0.25 + i * 0.16, "pop", 1, label=items[i][0], sound="click")
+        t_row = at + 0.25 + i * 0.16 * (v.t["motion"]["speed"] if v.t else 1)
+        js += v.enter(f"#{uid}_r{i}", t_row, "rise", idx=i)
+        v.ev(t_row, "pop", 1, label=items[i][0], sound="click")      # the cue follows the row's own (speed-scaled) entrance
     a = max(0, min(active, len(rows) - 1))
     js += "".join(f"tl.set('#{uid}_h{i}',{{scaleX:0}},0);\n" for i in range(len(rows)))        # the start state is set by GSAP, not by a CSS transform (HyperFrames rejects that)
     js += (f"tl.to('#{uid}_h{a}',{{scaleX:1,duration:{v.sp(0.35)},ease:{v.ease()}}},{ts});\n"

@@ -1,0 +1,265 @@
+{
+ "title": "AI agents for real estate: no lead left waiting",
+ "format": "16:9",
+ "language": "en",
+ "direction": "ltr",
+ "treatment": {
+  "primary": "geometric-shape-brand-launch",
+  "borrow": {
+   "motion": "glass-orb-3d-brand-film"
+  }
+ },
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "35.0",
+ "beats": [
+  {
+   "id": "hook",
+   "component": "rotating_word",
+   "at": 0,
+   "end": 4.0,
+   "bg": "light",
+   "concept": "The buyer's questions: one sentence whose highlighted word cycles through what buyers ask all day.",
+   "params": {
+    "before": "Buyers ask about",
+    "words": [
+     "prices",
+     "payment plans",
+     "delivery dates"
+    ],
+    "size": 110,
+    "hold": 1.05
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 2.2,
+     "scale": 1.045,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 4.0,
+     "scale": 1.05,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ],
+   "accept": {
+    "first-frame": "The sentence draws in during the first 0.3 s; the delivered poster frame is taken from 1.5 s.",
+    "read-time": "'payment plans' is a familiar two-word phrase held 0.8 s between two longer holds; the sentence stays on screen the whole beat."
+   }
+  },
+  {
+   "id": "problem",
+   "component": "statement",
+   "at": 4.0,
+   "end": 7.0,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The pain: replies come hours later; 'hours later.' in the accent colour with a push-in.",
+   "params": {
+    "lines": [
+     "Your team answers",
+     "hours later."
+    ],
+    "emph": 1,
+    "size": 150
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 1.65,
+     "scale": 1.07,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": -1.5
+    },
+    {
+     "t": 3.0,
+     "scale": 1.1,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": 0.75
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "at": 7.0,
+   "end": 16.0,
+   "bg": "light",
+   "style": "yellow-flat-infographic-story",
+   "concept": "The agent answers: a buyer's message is typed, three steps tick off (needs captured, units matched, lead scored), and the hot lead goes to sales. Drawn in the flat infographic style.",
+   "params": {
+    "prompt": "Hi, I want a 3-bedroom apartment, budget EGP 8M, with installments",
+    "button": "Send",
+    "steps": [
+     "Needs and budget captured",
+     "3 available units matched",
+     "Lead scored: hot"
+    ],
+    "result": "Hot lead sent to sales",
+    "cps": 34
+   }
+  },
+  {
+   "id": "summary",
+   "component": "ui_card",
+   "at": 16.0,
+   "end": 20.5,
+   "bg": "dark",
+   "concept": "What the sales rep receives: a lead summary card, the next step highlighted.",
+   "params": {
+    "title": "Lead summary · hot",
+    "rows": [
+     "3 bedrooms · EGP 8M budget",
+     "7-year installments",
+     "Matched: 3 available units",
+     "Sales calls today"
+    ],
+    "active": 3,
+    "caption": "Ready for your sales team",
+    "active_at": 17.9
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 2.48,
+     "scale": 1.0550000000000002,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 4.5,
+     "scale": 1.07,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ]
+  },
+  {
+   "id": "triplet",
+   "component": "kinetic_triplet",
+   "at": 20.5,
+   "end": 24.0,
+   "bg": "dark",
+   "style": "mono-beat-flip-kinetic-type",
+   "concept": "The promise in three hard cuts: answered, qualified, handed over.",
+   "params": {
+    "words": [
+     "Answered.",
+     "Qualified.",
+     "Handed over."
+    ]
+   }
+  },
+  {
+   "id": "trust",
+   "component": "statement",
+   "at": 24.0,
+   "end": 28.5,
+   "bg": "light",
+   "transition_in": "zoom",
+   "concept": "Trust: answers come from the developer's own listings, and people make the decisions.",
+   "params": {
+    "lines": [
+     "Grounded in your own listings.",
+     "A person makes the call."
+    ],
+    "emph": 1,
+    "size": 110
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 2.48,
+     "scale": 1.05,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": -1
+    },
+    {
+     "t": 4.5,
+     "scale": 1.06,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "at": 28.5,
+   "end": 35.0,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "params": {
+    "title": "Lyzr test drive",
+    "toggle": "Real estate agent",
+    "button": "Book",
+    "progress": "Setting up",
+    "done": "Booked",
+    "toast": "PIS will be in touch",
+    "footer": [
+     "Book a test drive · pis-it.com"
+    ],
+    "pace": 0.75
+   }
+  }
+ ]
+}

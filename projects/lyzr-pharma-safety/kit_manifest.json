@@ -1,0 +1,105 @@
+{
+ "duration": 33.0,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "start": 0.0,
+   "end": 3.0,
+   "concept": "Calm bold claim: every safety report has a deadline; the last line in the accent colour.",
+   "accept": {},
+   "style": "flat-object-morph-journey",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    0.35,
+    1.5,
+    2.7
+   ]
+  },
+  {
+   "id": "manual",
+   "component": "list_reveal",
+   "start": 3.0,
+   "end": 8.0,
+   "concept": "Today's reality: reports in every format, facts buried in text, manual entry case by case.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    3.5,
+    5.5,
+    7.7
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "start": 8.0,
+   "end": 16.5,
+   "concept": "The agent at work: a pharmacist's report is typed in, three steps tick off (facts extracted, seriousness flagged, case drafted), and the case is ready for expert review.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "camera": "none",
+   "transition_in": "auto",
+   "key_times": [
+    8.9,
+    12.675,
+    16.1
+   ]
+  },
+  {
+   "id": "compare",
+   "component": "compare_split",
+   "start": 16.5,
+   "end": 20.5,
+   "concept": "Before and after, in a softer glass style: hours of data entry vs case drafts in minutes.",
+   "accept": {},
+   "style": "glass-orb-3d-brand-film",
+   "camera": "none",
+   "transition_in": "zoom",
+   "key_times": [
+    16.9,
+    18.9,
+    20.2
+   ]
+  },
+  {
+   "id": "controls",
+   "component": "ui_card",
+   "start": 20.5,
+   "end": 26.0,
+   "concept": "The controls a regulated team needs, with 'Expert approval gates' highlighted.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    21.0,
+    23.25,
+    25.7
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "start": 26.0,
+   "end": 33.0,
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "accept": {},
+   "style": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "camera": "none",
+   "transition_in": "zoom",
+   "key_times": [
+    26.8,
+    29.85,
+    32.6
+   ]
+  }
+ ],
+ "treatment": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+ "notes": [],
+ "scenes": 6,
+ "events": 36
+}

@@ -1,0 +1,279 @@
+{
+ "duration_s": 35.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.4,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "pop",
+   "note": 0,
+   "label": "prices"
+  },
+  {
+   "t": 1.45,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "pop",
+   "note": 1,
+   "label": "payment plans"
+  },
+  {
+   "t": 2.5,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "pop",
+   "note": 2,
+   "label": "delivery dates"
+  },
+  {
+   "t": 3.53,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 4.06,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "card_in",
+   "label": "Your team answers"
+  },
+  {
+   "t": 4.86,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "card_in",
+   "label": "hours later."
+  },
+  {
+   "t": 7.0,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "wipe"
+  },
+  {
+   "t": 7.9,
+   "kind": "type",
+   "intensity": 1,
+   "sound": "type",
+   "t_end": 9.841
+  },
+  {
+   "t": 10.691,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 11.041,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 11.621,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 11.791,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 12.371,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 12.541,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 13.121,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 13.161,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "chime_big"
+  },
+  {
+   "t": 15.268,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "pop"
+  },
+  {
+   "t": 15.693,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "carry"
+  },
+  {
+   "t": 16.25,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "3 bedrooms · EGP 8M budget"
+  },
+  {
+   "t": 16.506,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "7-year installments"
+  },
+  {
+   "t": 16.762,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Matched: 3 available units"
+  },
+  {
+   "t": 17.018,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Sales calls today"
+  },
+  {
+   "t": 17.9,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping",
+   "label": "row selected"
+  },
+  {
+   "t": 18.2,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime",
+   "label": "done"
+  },
+  {
+   "t": 20.5,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_s",
+   "label": "Answered."
+  },
+  {
+   "t": 20.5,
+   "kind": "transition",
+   "intensity": 1,
+   "sound": "whoosh_s",
+   "label": "flash"
+  },
+  {
+   "t": 21.667,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "Qualified."
+  },
+  {
+   "t": 22.833,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "Handed over."
+  },
+  {
+   "t": 23.53,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 24.06,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "card_in",
+   "label": "Grounded in your own listings."
+  },
+  {
+   "t": 24.86,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "card_in",
+   "label": "A person makes the call."
+  },
+  {
+   "t": 28.03,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 29.975,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 30.562,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 30.974,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 31.237,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 31.5,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 31.737,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime"
+  },
+  {
+   "t": 31.762,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3
+  },
+  {
+   "t": 31.875,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping"
+  }
+ ]
+}

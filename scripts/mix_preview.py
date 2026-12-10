@@ -62,7 +62,7 @@ def run(primary: str, borrow: dict[str, str], lang: str = "en", fmt: str = "9:16
     project = ROOT / "projects" / "_mix_preview" / name
     project.mkdir(parents=True, exist_ok=True)
     (project / "storyboard.json").write_text(json.dumps(sample_storyboard({"primary": primary, "borrow": borrow}, lang, fmt, colors), ensure_ascii=False, indent=1))
-    build(project, vendor=False)
+    build(project, vendor=True)   # offline sandbox: the CDN is unreachable, so previews need the local GSAP and fonts
     result = {"project": str(project), "treatment": t, "errors": [], "warnings": []}
     if qa:
         from frame_qa import run as qa_run

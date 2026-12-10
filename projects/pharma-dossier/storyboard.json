@@ -1,0 +1,73 @@
+{
+ "title": "Pharma Dossier Agent",
+ "format": "9:16",
+ "language": "ar",
+ "direction": "rtl",
+ "font": "Alexandria",
+ "colors": {
+  "dark": "#04141C",
+  "light": "#CFF3FF",
+  "ink": "#04141C",
+  "accent": "#19B6FF",
+  "accent2": "#2DEBD0",
+  "white": "#F2FBFF"
+ },
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0,
+  "drop": 6.5
+ },
+ "vars": {},
+ "duration": "round(d(20)+2.5, 2)",
+ "beats": [
+  {
+   "id": "hook",
+   "component": "hook_stack",
+   "at": "0",
+   "end": "b(4)",
+   "bg": "dark",
+   "concept": "The hook: the first claim, one giant word at a time.",
+   "params": {
+    "lines": [
+     [
+      "WORD",
+      "WORD"
+     ],
+     [
+      "WORD?"
+     ]
+    ],
+    "times": [
+     "0",
+     "b(1)",
+     "b(2)"
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "component": "cta_comment",
+   "at": "d(14)",
+   "end": "d(19)",
+   "bg": "dark",
+   "concept": "Call to action: comment the keyword to get the offer.",
+   "params": {
+    "top_text": "TEXT",
+    "keyword": "WORD",
+    "line_a": "TEXT",
+    "line_b": "TEXT"
+   }
+  },
+  {
+   "id": "end",
+   "component": "end_card",
+   "at": "d(19)",
+   "end": "auto",
+   "bg": "dark",
+   "concept": "End card with the logo.",
+   "params": {
+    "keyword": "WORD"
+   }
+  }
+ ]
+}

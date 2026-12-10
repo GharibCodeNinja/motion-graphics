@@ -1,0 +1,155 @@
+{
+ "id": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+ "source": "mix",
+ "palette": {
+  "bg_dark": "#1C1C1E",
+  "bg_light": "#E6E6E6",
+  "ink": "#1A1A1A",
+  "accent": "#2F5BFF",
+  "accent2": "#E8472B",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "700",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "mask",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.6,
+  "hit": 1.05,
+  "stagger": 0.15,
+  "camera": "static",
+  "energy": 3
+ },
+ "shape": {
+  "language": "round",
+  "radius": 28,
+  "stroke": 0,
+  "motif": "none"
+ },
+ "depth": "float",
+ "layout": "left",
+ "transitions": [
+  "slide",
+  "cut"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette_measured": [
+  "#e6e6e6",
+  "#cfd0d0",
+  "#a39895",
+  "#384d75"
+ ],
+ "provenance": {
+  "palette": "clean-grey-ui-card-explainer",
+  "type": "clean-grey-ui-card-explainer",
+  "motion": "flat-object-morph-journey",
+  "shape": "clean-grey-ui-card-explainer",
+  "depth": "clean-grey-ui-card-explainer",
+  "layout": "clean-grey-ui-card-explainer",
+  "transitions": "clean-grey-ui-card-explainer",
+  "texture": "clean-grey-ui-card-explainer"
+ },
+ "coherence": {
+  "score": 100,
+  "notes": []
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "treatment": "flat-object-morph-journey",
+   "provenance": {
+    "palette": "flat-object-morph-journey",
+    "type": "flat-object-morph-journey",
+    "motion": "flat-object-morph-journey",
+    "shape": "flat-object-morph-journey",
+    "depth": "flat-object-morph-journey",
+    "layout": "flat-object-morph-journey",
+    "transitions": "flat-object-morph-journey",
+    "texture": "flat-object-morph-journey"
+   }
+  },
+  {
+   "beat": "manual",
+   "treatment": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "flat-object-morph-journey",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  },
+  {
+   "beat": "demo",
+   "treatment": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "flat-object-morph-journey",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  },
+  {
+   "beat": "compare",
+   "treatment": "glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  },
+  {
+   "beat": "controls",
+   "treatment": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "flat-object-morph-journey",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  },
+  {
+   "beat": "cta",
+   "treatment": "clean-grey-ui-card-explainer+flat-object-morph-journey",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "flat-object-morph-journey",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  }
+ ]
+}

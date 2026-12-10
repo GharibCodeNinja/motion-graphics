@@ -1,0 +1,212 @@
+{
+ "title": "AI agents for pharma: safety cases, ready for review",
+ "format": "16:9",
+ "language": "en",
+ "direction": "ltr",
+ "treatment": {
+  "primary": "clean-grey-ui-card-explainer",
+  "borrow": {
+   "motion": "flat-object-morph-journey"
+  }
+ },
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "33.0",
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "at": 0,
+   "end": 3.0,
+   "bg": "dark",
+   "style": "flat-object-morph-journey",
+   "concept": "Calm bold claim: every safety report has a deadline; the last line in the accent colour.",
+   "params": {
+    "lines": [
+     "Every safety report",
+     "is on a deadline."
+    ],
+    "emph": 1,
+    "size": 150
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 1.65,
+     "scale": 1.05,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 3.0,
+     "scale": 1.06,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "component": "list_reveal",
+   "at": 3.0,
+   "end": 8.0,
+   "bg": "light",
+   "transition_in": "zoom",
+   "concept": "Today's reality: reports in every format, facts buried in text, manual entry case by case.",
+   "params": {
+    "title": "Today",
+    "items": [
+     "Reports by email, calls, forms",
+     "Facts buried in free text",
+     "Manual entry, case by case"
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      560
+     ]
+    },
+    {
+     "t": 2.75,
+     "scale": 1.03,
+     "focus": [
+      960,
+      560
+     ],
+     "rot": -1
+    },
+    {
+     "t": 5.0,
+     "scale": 1.03,
+     "focus": [
+      960,
+      560
+     ],
+     "rot": 0.5
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "at": 8.0,
+   "end": 16.5,
+   "bg": "light",
+   "concept": "The agent at work: a pharmacist's report is typed in, three steps tick off (facts extracted, seriousness flagged, case drafted), and the case is ready for expert review.",
+   "params": {
+    "prompt": "Pharmacist email: patient reports a rash after starting Drug X",
+    "button": "Process",
+    "steps": [
+     "Patient, drug, reaction extracted",
+     "Seriousness flagged",
+     "Case draft prepared"
+    ],
+    "result": "Ready for expert review",
+    "cps": 32
+   }
+  },
+  {
+   "id": "compare",
+   "component": "compare_split",
+   "at": 16.5,
+   "end": 20.5,
+   "bg": "dark",
+   "style": "glass-orb-3d-brand-film",
+   "transition_in": "zoom",
+   "concept": "Before and after, in a softer glass style: hours of data entry vs case drafts in minutes.",
+   "params": {
+    "before": "Hours of data entry",
+    "after": "Case drafts in minutes"
+   }
+  },
+  {
+   "id": "controls",
+   "component": "ui_card",
+   "at": 20.5,
+   "end": 26.0,
+   "bg": "light",
+   "concept": "The controls a regulated team needs, with 'Expert approval gates' highlighted.",
+   "params": {
+    "title": "Grounded in your approved documents",
+    "rows": [
+     "Answers cite your SOPs",
+     "Expert approval gates",
+     "Full audit trail",
+     "On-premise or private"
+    ],
+    "active": 1,
+    "caption": "Control at every step",
+    "active_at": 22.4
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 3.03,
+     "scale": 1.0550000000000002,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 5.5,
+     "scale": 1.07,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "at": 26.0,
+   "end": 33.0,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "params": {
+    "title": "Lyzr test drive",
+    "toggle": "Safety agent",
+    "button": "Book",
+    "progress": "Setting up",
+    "done": "Booked",
+    "toast": "PIS will be in touch",
+    "footer": [
+     "Book a test drive · pis-it.com"
+    ],
+    "pace": 0.75
+   }
+  }
+ ]
+}

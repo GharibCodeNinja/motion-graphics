@@ -1,0 +1,43 @@
+[
+ {
+  "name": "Faithful",
+  "primary": "yellow-flat-infographic-story",
+  "borrow": {},
+  "fit": 52.8,
+  "distance_from_faithful": 0.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "geo-sans type (none), slide entrances with smooth easing at x1.15 speed (static camera), sharp shapes (motif bar), flat depth, diagonal layout, transitions: slide, wipe; energy 4"
+ },
+ {
+  "name": "Blend",
+  "primary": "glass-orb-3d-brand-film",
+  "borrow": {
+   "motion": "mono-beat-flip-kinetic-type"
+  },
+  "fit": 50.5,
+  "distance_from_faithful": 1.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "neo-grotesk type (none), slam entrances with snappy easing at x0.8 speed (kick camera), round shapes (motif none), glass depth, bottom layout, transitions: flash, zoom; energy 7"
+ },
+ {
+  "name": "Bold",
+  "primary": "geometric-shape-brand-launch",
+  "borrow": {
+   "motion": "glass-orb-3d-brand-film",
+   "depth": "vintage-paper-collage-animation"
+  },
+  "fit": 50.0,
+  "distance_from_faithful": 0.78,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "rounded type (lower), rise entrances with smooth easing at x1.6 speed (drift camera), round shapes (motif dots), paper depth, center layout, transitions: carry, slide; energy 5"
+ }
+]

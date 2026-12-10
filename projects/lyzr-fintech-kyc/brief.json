@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "client": "PIS (Proactive Integrated Solutions) with 2B, for 2B's customers",
+  "business": "PIS is an Egyptian system integrator and Lyzr partner. With 2B, it offers customized Lyzr AI agents to 2B's customers.",
+  "platform": "Email, WhatsApp, LinkedIn, 2B newsletter",
+  "format": "16:9",
+  "voiceover": false,
+  "cta": "Book a Lyzr test drive (PIS, pis-it.com)",
+  "energy": 5,
+  "niches": [
+   "ai-and-automation"
+  ],
+  "music": "none available offline (Mixkit is blocked in this workspace): silent unless the client supplies a track",
+  "brand": {
+   "colors": [],
+   "fonts": [],
+   "logo": "2B logo, Lyzr logo",
+   "name_to_show": "PIS × 2B · powered by Lyzr",
+   "note": "Client: black and orange only for 2B's own content; industry videos use the styles' own palettes."
+  },
+  "must_avoid": [
+   "invented results or numbers",
+   "claims not on lyzr.ai",
+   "Arabic, WhatsApp or named integrations",
+   "guarantees"
+  ],
+  "references_liked": [],
+  "avoid_styles": [],
+  "assets_available": [],
+  "goal": "Show fintech and banking companies how a customized Lyzr agent speeds up KYC and customer onboarding while a person stays in control",
+  "audience": "Heads of operations, compliance and digital at banks and fintechs in Egypt",
+  "duration_s": 35,
+  "offer_or_message": "KYC and onboarding agent: checks documents, screens, scores risk, prepares the case; an analyst approves high-risk cases (lyzr.ai lists KYC/onboarding, AML checks, human-in-the-loop)",
+  "tone": [
+   "confident",
+   "clear",
+   "trustworthy"
+  ],
+  "topic": "AI agent for KYC and customer onboarding",
+  "must_include": [
+   "a person approves high-risk cases",
+   "every action logged"
+  ]
+ }
+}

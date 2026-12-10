@@ -1,0 +1,169 @@
+{
+ "id": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+ "source": "mix",
+ "palette": {
+  "bg_dark": "#17402A",
+  "bg_light": "#F4EBD0",
+  "ink": "#17402A",
+  "accent": "#4CBF6B",
+  "accent2": "#F47B20",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "rounded",
+  "weight": "700",
+  "case": "lower",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "rise",
+  "exit": "fade",
+  "ease": "smooth",
+  "speed": 1.6,
+  "hit": 1.05,
+  "stagger": 0.15,
+  "camera": "drift",
+  "energy": 5
+ },
+ "shape": {
+  "language": "round",
+  "radius": 999,
+  "stroke": 0,
+  "motif": "dots"
+ },
+ "depth": "flat",
+ "layout": "center",
+ "transitions": [
+  "carry",
+  "slide"
+ ],
+ "texture": {
+  "grain": 0.0,
+  "vignette": 0.0,
+  "hud": "none"
+ },
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette_measured": [
+  "#f0edd3",
+  "#f0c1b0",
+  "#55bb6f",
+  "#362f2b"
+ ],
+ "provenance": {
+  "palette": "geometric-shape-brand-launch",
+  "type": "geometric-shape-brand-launch",
+  "motion": "glass-orb-3d-brand-film",
+  "shape": "geometric-shape-brand-launch",
+  "depth": "geometric-shape-brand-launch",
+  "layout": "geometric-shape-brand-launch",
+  "transitions": "geometric-shape-brand-launch",
+  "texture": "geometric-shape-brand-launch"
+ },
+ "coherence": {
+  "score": 100,
+  "notes": []
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "geometric-shape-brand-launch",
+    "type": "geometric-shape-brand-launch",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "geometric-shape-brand-launch",
+    "depth": "geometric-shape-brand-launch",
+    "layout": "geometric-shape-brand-launch",
+    "transitions": "geometric-shape-brand-launch",
+    "texture": "geometric-shape-brand-launch"
+   }
+  },
+  {
+   "beat": "problem",
+   "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "geometric-shape-brand-launch",
+    "type": "geometric-shape-brand-launch",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "geometric-shape-brand-launch",
+    "depth": "geometric-shape-brand-launch",
+    "layout": "geometric-shape-brand-launch",
+    "transitions": "geometric-shape-brand-launch",
+    "texture": "geometric-shape-brand-launch"
+   }
+  },
+  {
+   "beat": "demo",
+   "treatment": "yellow-flat-infographic-story",
+   "provenance": {
+    "palette": "yellow-flat-infographic-story",
+    "type": "yellow-flat-infographic-story",
+    "motion": "yellow-flat-infographic-story",
+    "shape": "yellow-flat-infographic-story",
+    "depth": "yellow-flat-infographic-story",
+    "layout": "yellow-flat-infographic-story",
+    "transitions": "yellow-flat-infographic-story",
+    "texture": "yellow-flat-infographic-story"
+   }
+  },
+  {
+   "beat": "summary",
+   "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "geometric-shape-brand-launch",
+    "type": "geometric-shape-brand-launch",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "geometric-shape-brand-launch",
+    "depth": "geometric-shape-brand-launch",
+    "layout": "geometric-shape-brand-launch",
+    "transitions": "geometric-shape-brand-launch",
+    "texture": "geometric-shape-brand-launch"
+   }
+  },
+  {
+   "beat": "triplet",
+   "treatment": "mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "mono-beat-flip-kinetic-type",
+    "type": "mono-beat-flip-kinetic-type",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "mono-beat-flip-kinetic-type",
+    "depth": "mono-beat-flip-kinetic-type",
+    "layout": "mono-beat-flip-kinetic-type",
+    "transitions": "mono-beat-flip-kinetic-type",
+    "texture": "mono-beat-flip-kinetic-type"
+   }
+  },
+  {
+   "beat": "trust",
+   "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "geometric-shape-brand-launch",
+    "type": "geometric-shape-brand-launch",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "geometric-shape-brand-launch",
+    "depth": "geometric-shape-brand-launch",
+    "layout": "geometric-shape-brand-launch",
+    "transitions": "geometric-shape-brand-launch",
+    "texture": "geometric-shape-brand-launch"
+   }
+  },
+  {
+   "beat": "cta",
+   "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "provenance": {
+    "palette": "geometric-shape-brand-launch",
+    "type": "geometric-shape-brand-launch",
+    "motion": "glass-orb-3d-brand-film",
+    "shape": "geometric-shape-brand-launch",
+    "depth": "geometric-shape-brand-launch",
+    "layout": "geometric-shape-brand-launch",
+    "transitions": "geometric-shape-brand-launch",
+    "texture": "geometric-shape-brand-launch"
+   }
+  }
+ ]
+}

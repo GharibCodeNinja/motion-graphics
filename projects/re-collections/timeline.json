@@ -1,0 +1,386 @@
+{
+ "duration": 77.24,
+ "vo": [
+  0.15,
+  3.97,
+  8.35,
+  12.64,
+  16.37,
+  20.17,
+  24.38,
+  27.96,
+  32.44,
+  39.59,
+  43.61,
+  48.27,
+  51.62,
+  54.6,
+  58.67,
+  62.39,
+  66.53,
+  69.72,
+  73.59
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "kind": "text",
+   "label": "First of the month.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 1.78,
+   "kind": "text",
+   "label": "Thousands of installments are due.",
+   "sound": "pop"
+  },
+  {
+   "t": 4.02,
+   "kind": "text",
+   "label": "The system shows who's late.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 5.88,
+   "kind": "text",
+   "label": "Someone still has to follow up.",
+   "sound": "pop"
+  },
+  {
+   "t": 8.4,
+   "kind": "text",
+   "label": "Days 1 to 5:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 8.45,
+   "kind": "pop",
+   "label": "phone 1",
+   "sound": "tick"
+  },
+  {
+   "t": 8.73,
+   "kind": "pop",
+   "label": "phone 2",
+   "sound": "tick"
+  },
+  {
+   "t": 9.01,
+   "kind": "pop",
+   "label": "phone 3",
+   "sound": "tick"
+  },
+  {
+   "t": 9.29,
+   "kind": "pop",
+   "label": "phone 4",
+   "sound": "tick"
+  },
+  {
+   "t": 9.57,
+   "kind": "pop",
+   "label": "phone 5",
+   "sound": "tick"
+  },
+  {
+   "t": 9.85,
+   "kind": "pop",
+   "label": "phone 6",
+   "sound": "tick"
+  },
+  {
+   "t": 10.13,
+   "kind": "pop",
+   "label": "phone 7",
+   "sound": "tick"
+  },
+  {
+   "t": 10.22,
+   "kind": "text",
+   "label": "calling buyers one by one.",
+   "sound": "pop"
+  },
+  {
+   "t": 10.41,
+   "kind": "pop",
+   "label": "phone 8",
+   "sound": "tick"
+  },
+  {
+   "t": 10.69,
+   "kind": "pop",
+   "label": "phone 9",
+   "sound": "tick"
+  },
+  {
+   "t": 12.69,
+   "kind": "text",
+   "label": "Half don't answer.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 14.23,
+   "kind": "text",
+   "label": "Call again tomorrow.",
+   "sound": "pop"
+  },
+  {
+   "t": 16.42,
+   "kind": "text",
+   "label": "Same question every call:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 18.0,
+   "kind": "text",
+   "label": "how much is left?",
+   "sound": "pop"
+  },
+  {
+   "t": 20.22,
+   "kind": "text",
+   "label": "Day 9:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 22.0,
+   "kind": "text",
+   "label": "a bounced cheque, noticed late.",
+   "sound": "pop"
+  },
+  {
+   "t": 22.07,
+   "kind": "error",
+   "label": "cheque returned",
+   "sound": "thud"
+  },
+  {
+   "t": 24.43,
+   "kind": "text",
+   "label": "By month end,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 25.89,
+   "kind": "text",
+   "label": "late payments pile up.",
+   "sound": "pop"
+  },
+  {
+   "t": 27.18,
+   "kind": "drop",
+   "label": "tower tips",
+   "sound": "thud"
+  },
+  {
+   "t": 28.01,
+   "kind": "text",
+   "label": "Not your team's fault.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 29.53,
+   "kind": "text",
+   "label": "It's too much by hand.",
+   "sound": "pop"
+  },
+  {
+   "t": 31.59,
+   "kind": "reveal",
+   "label": "scan beam",
+   "sound": "riser"
+  },
+  {
+   "t": 32.49,
+   "kind": "text",
+   "label": "Meet your new teammate:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 33.04,
+   "kind": "reveal",
+   "label": "title",
+   "sound": "impact"
+  },
+  {
+   "t": 35.74,
+   "kind": "text",
+   "label": "an AI agent for collections.",
+   "sound": "pop"
+  },
+  {
+   "t": 39.64,
+   "kind": "text",
+   "label": "It works on top of your system.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 41.33,
+   "kind": "text",
+   "label": "Nothing to replace.",
+   "sound": "pop"
+  },
+  {
+   "t": 43.66,
+   "kind": "text",
+   "label": "It reminds every buyer",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 44.21,
+   "kind": "pop",
+   "label": "reminder",
+   "sound": "pop"
+  },
+  {
+   "t": 44.76,
+   "kind": "pop",
+   "label": "reminder",
+   "sound": "pop"
+  },
+  {
+   "t": 45.31,
+   "kind": "pop",
+   "label": "reminder",
+   "sound": "pop"
+  },
+  {
+   "t": 45.66,
+   "kind": "text",
+   "label": "before the due date, by call or message.",
+   "sound": "pop"
+  },
+  {
+   "t": 45.86,
+   "kind": "pop",
+   "label": "reminder",
+   "sound": "pop"
+  },
+  {
+   "t": 46.41,
+   "kind": "pop",
+   "label": "reminder",
+   "sound": "pop"
+  },
+  {
+   "t": 48.32,
+   "kind": "text",
+   "label": "It answers balance questions",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 49.67,
+   "kind": "text",
+   "label": "from your own data.",
+   "sound": "pop"
+  },
+  {
+   "t": 51.67,
+   "kind": "text",
+   "label": "It flags late-payment risk",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 52.84,
+   "kind": "text",
+   "label": "early.",
+   "sound": "pop"
+  },
+  {
+   "t": 54.65,
+   "kind": "text",
+   "label": "Reschedule requests go",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 56.36,
+   "kind": "text",
+   "label": "to your team for approval.",
+   "sound": "pop"
+  },
+  {
+   "t": 57.4,
+   "kind": "success",
+   "label": "approved",
+   "sound": "chime"
+  },
+  {
+   "t": 58.72,
+   "kind": "text",
+   "label": "Every morning:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 60.26,
+   "kind": "text",
+   "label": "one clear collections report.",
+   "sound": "pop"
+  },
+  {
+   "t": 62.44,
+   "kind": "text",
+   "label": "Faster collections,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 63.14,
+   "kind": "tick",
+   "label": "Calls by hand",
+   "sound": "tick"
+  },
+  {
+   "t": 63.61,
+   "kind": "text",
+   "label": "fewer late payments.",
+   "sound": "pop"
+  },
+  {
+   "t": 63.74,
+   "kind": "tick",
+   "label": "Bounced cheques",
+   "sound": "tick"
+  },
+  {
+   "t": 64.34,
+   "kind": "tick",
+   "label": "Balance questions",
+   "sound": "tick"
+  },
+  {
+   "t": 64.94,
+   "kind": "tick",
+   "label": "Month-end report",
+   "sound": "tick"
+  },
+  {
+   "t": 66.58,
+   "kind": "text",
+   "label": "Your team focuses",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 67.85,
+   "kind": "text",
+   "label": "on the cases that need them.",
+   "sound": "pop"
+  },
+  {
+   "t": 69.77,
+   "kind": "text",
+   "label": "See it on your own portfolio",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 71.38,
+   "kind": "text",
+   "label": "with a Lyzr test drive.",
+   "sound": "pop"
+  },
+  {
+   "t": 73.59,
+   "kind": "end",
+   "label": "PIS",
+   "sound": "impact"
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "duration": 53.2,
+ "events": [
+  {
+   "t": 0.15,
+   "kind": "text",
+   "label": "4:55 PM",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 0.65,
+   "kind": "text",
+   "label": "and the tenders keep coming.",
+   "sound": "pop"
+  },
+  {
+   "t": 5.05,
+   "kind": "panel",
+   "label": "book-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 5.15,
+   "kind": "text",
+   "label": "One tender:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 5.4,
+   "kind": "flip",
+   "label": "page",
+   "sound": "paper"
+  },
+  {
+   "t": 5.65,
+   "kind": "text",
+   "label": "120 pages.",
+   "sound": "pop"
+  },
+  {
+   "t": 5.95,
+   "kind": "flip",
+   "label": "page",
+   "sound": "paper"
+  },
+  {
+   "t": 6.5,
+   "kind": "flip",
+   "label": "page",
+   "sound": "paper"
+  },
+  {
+   "t": 7.05,
+   "kind": "flip",
+   "label": "page",
+   "sound": "paper"
+  },
+  {
+   "t": 7.6,
+   "kind": "flip",
+   "label": "page",
+   "sound": "paper"
+  },
+  {
+   "t": 8.75,
+   "kind": "panel",
+   "label": "pile-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 8.85,
+   "kind": "text",
+   "label": "Another one.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 9.25,
+   "kind": "drop",
+   "label": "T-118",
+   "sound": "thud"
+  },
+  {
+   "t": 9.35,
+   "kind": "text",
+   "label": "And another.",
+   "sound": "pop"
+  },
+  {
+   "t": 9.75,
+   "kind": "drop",
+   "label": "T-121",
+   "sound": "thud"
+  },
+  {
+   "t": 10.25,
+   "kind": "drop",
+   "label": "T-124",
+   "sound": "thud"
+  },
+  {
+   "t": 10.75,
+   "kind": "drop",
+   "label": "T-127",
+   "sound": "thud"
+  },
+  {
+   "t": 11.25,
+   "kind": "drop",
+   "label": "T-130",
+   "sound": "thud"
+  },
+  {
+   "t": 11.95,
+   "kind": "panel",
+   "label": "which-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 12.05,
+   "kind": "text",
+   "label": "Which team",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 12.2,
+   "kind": "pop",
+   "label": "chip0",
+   "sound": "pop"
+  },
+  {
+   "t": 12.5,
+   "kind": "pop",
+   "label": "chip1",
+   "sound": "pop"
+  },
+  {
+   "t": 12.55,
+   "kind": "text",
+   "label": "should get it?",
+   "sound": "pop"
+  },
+  {
+   "t": 12.8,
+   "kind": "pop",
+   "label": "chip2",
+   "sound": "pop"
+  },
+  {
+   "t": 13.1,
+   "kind": "pop",
+   "label": "chip3",
+   "sound": "pop"
+  },
+  {
+   "t": 15.15,
+   "kind": "panel",
+   "label": "offers-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 15.25,
+   "kind": "text",
+   "label": "Offers in different formats.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 15.75,
+   "kind": "text",
+   "label": "Hard to compare.",
+   "sound": "pop"
+  },
+  {
+   "t": 16.5,
+   "kind": "error",
+   "label": "≠",
+   "sound": "buzz"
+  },
+  {
+   "t": 18.85,
+   "kind": "text",
+   "label": "You're not slow.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 19.35,
+   "kind": "text",
+   "label": "It's just too much.",
+   "sound": "pop"
+  },
+  {
+   "t": 21.85,
+   "kind": "text",
+   "label": "Meet your new teammate:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 22.0,
+   "kind": "reveal",
+   "label": "light streak",
+   "sound": "riser"
+  },
+  {
+   "t": 22.35,
+   "kind": "text",
+   "label": "an AI agent that reads tenders.",
+   "sound": "pop"
+  },
+  {
+   "t": 22.9,
+   "kind": "reveal",
+   "label": "2B Tender Classifier",
+   "sound": "impact"
+  },
+  {
+   "t": 28.05,
+   "kind": "panel",
+   "label": "sort-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 28.15,
+   "kind": "text",
+   "label": "Every tender,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 28.65,
+   "kind": "text",
+   "label": "sorted by category.",
+   "sound": "pop"
+  },
+  {
+   "t": 29.62,
+   "kind": "sort",
+   "label": "IT infrastructure",
+   "sound": "tick"
+  },
+  {
+   "t": 30.22,
+   "kind": "sort",
+   "label": "Cybersecurity",
+   "sound": "tick"
+  },
+  {
+   "t": 30.82,
+   "kind": "sort",
+   "label": "Physical security",
+   "sound": "tick"
+  },
+  {
+   "t": 31.42,
+   "kind": "sort",
+   "label": "AI",
+   "sound": "tick"
+  },
+  {
+   "t": 32.02,
+   "kind": "sort",
+   "label": "IT infrastructure",
+   "sound": "tick"
+  },
+  {
+   "t": 34.25,
+   "kind": "panel",
+   "label": "summary-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 34.35,
+   "kind": "text",
+   "label": "Every offer,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 34.85,
+   "kind": "text",
+   "label": "summed up on one page.",
+   "sound": "pop"
+  },
+  {
+   "t": 35.0,
+   "kind": "tick",
+   "label": "Category",
+   "sound": "tick"
+  },
+  {
+   "t": 35.55,
+   "kind": "tick",
+   "label": "Scope",
+   "sound": "tick"
+  },
+  {
+   "t": 36.1,
+   "kind": "tick",
+   "label": "Items",
+   "sound": "tick"
+  },
+  {
+   "t": 36.65,
+   "kind": "tick",
+   "label": "Deadline",
+   "sound": "tick"
+  },
+  {
+   "t": 37.2,
+   "kind": "tick",
+   "label": "Risk",
+   "sound": "tick"
+  },
+  {
+   "t": 38.75,
+   "kind": "panel",
+   "label": "decide-card",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 38.85,
+   "kind": "text",
+   "label": "Every tender,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 39.35,
+   "kind": "text",
+   "label": "to the right team.",
+   "sound": "pop"
+  },
+  {
+   "t": 41.4,
+   "kind": "success",
+   "label": "Sent",
+   "sound": "chime"
+  },
+  {
+   "t": 42.85,
+   "kind": "text",
+   "label": "Home at 5.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 43.0,
+   "kind": "calm",
+   "label": "5:00",
+   "sound": "chime"
+  },
+  {
+   "t": 43.35,
+   "kind": "text",
+   "label": "Every tender handled.",
+   "sound": "pop"
+  },
+  {
+   "t": 46.35,
+   "kind": "text",
+   "label": "See it on your own tenders",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 46.85,
+   "kind": "text",
+   "label": "with a Lyzr test drive.",
+   "sound": "pop"
+  },
+  {
+   "t": 47.1,
+   "kind": "cta",
+   "label": "Book a test drive",
+   "sound": "notify"
+  },
+  {
+   "t": 50.3,
+   "kind": "end",
+   "label": "2B logo",
+   "sound": "impact"
+  }
+ ]
+}

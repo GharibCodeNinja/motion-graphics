@@ -1,0 +1,260 @@
+{
+ "title": "AI agents for fintech: KYC in minutes",
+ "format": "16:9",
+ "language": "en",
+ "direction": "ltr",
+ "treatment": {
+  "primary": "glass-orb-3d-brand-film",
+  "borrow": {
+   "motion": "mono-beat-flip-kinetic-type"
+  }
+ },
+ "grid": {
+  "period": 0.5,
+  "offset": 0.0
+ },
+ "vars": {},
+ "duration": "35.0",
+ "beats": [
+  {
+   "id": "hook",
+   "component": "statement",
+   "at": 0,
+   "end": 3.0,
+   "bg": "dark",
+   "concept": "Bold claim: onboarding is slow. 'takes days.' lands in the accent colour; the camera pushes in so the first frame already says the problem.",
+   "params": {
+    "lines": [
+     "Onboarding a customer",
+     "takes days."
+    ],
+    "emph": 1,
+    "size": 150
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 1.65,
+     "scale": 1.06,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 3.0,
+     "scale": 1.08,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "component": "list_reveal",
+   "at": 3.0,
+   "end": 7.5,
+   "bg": "light",
+   "transition_in": "zoom",
+   "concept": "The manual checklist: four cards, each a check someone does by hand today.",
+   "params": {
+    "title": "Today, by hand",
+    "items": [
+     "Check ID documents",
+     "Screen watchlists",
+     "Score the risk",
+     "Chase missing papers"
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      560
+     ]
+    },
+    {
+     "t": 2.48,
+     "scale": 1.03,
+     "focus": [
+      960,
+      560
+     ],
+     "rot": -1.2
+    },
+    {
+     "t": 4.5,
+     "scale": 1.03,
+     "focus": [
+      960,
+      560
+     ],
+     "rot": 0.6
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "at": 7.5,
+   "end": 16.0,
+   "bg": "light",
+   "style": "clean-grey-ui-card-explainer",
+   "concept": "The agent at work: an onboarding request is typed, Run KYC is clicked, three checks tick off, and the case lands ready for an analyst. Drawn in the clean UI-card style so the product moment reads like software.",
+   "params": {
+    "prompt": "Open an account for Ahmed M., ID and utility bill attached",
+    "button": "Run KYC",
+    "steps": [
+     "ID checked",
+     "Watchlists screened",
+     "Risk scored"
+    ],
+    "result": "Ready for analyst approval",
+    "cps": 30
+   }
+  },
+  {
+   "id": "human",
+   "component": "ui_card",
+   "at": 16.0,
+   "end": 20.5,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The human in the loop: a high-risk case window, and the row 'Analyst approves or rejects' gets highlighted.",
+   "params": {
+    "title": "High-risk case · review",
+    "rows": [
+     "ID verified",
+     "Watchlist screening: clear",
+     "Risk: high",
+     "Analyst approves or rejects"
+    ],
+    "active": 3,
+    "caption": "A person decides every high-risk case",
+    "active_at": 17.9
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 2.48,
+     "scale": 1.0550000000000002,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": 1.5
+    },
+    {
+     "t": 4.5,
+     "scale": 1.07,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": -0.75
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "component": "compare_split",
+   "at": 20.5,
+   "end": 24.5,
+   "bg": "dark",
+   "style": "mono-beat-flip-kinetic-type",
+   "concept": "Before and after: the manual way struck through, the new way lit. A hard two-tone flip from the kinetic-type style breaks the rhythm.",
+   "params": {
+    "before": "Days of manual checks",
+    "after": "Minutes, a person in control"
+   },
+   "transition_in": "zoom"
+  },
+  {
+   "id": "trust",
+   "component": "statement",
+   "at": 24.5,
+   "end": 28.5,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The trust claim for regulated finance: private deployment and a full log, with the certifications in a small line.",
+   "params": {
+    "lines": [
+     "Runs in your private cloud.",
+     "Every step logged."
+    ],
+    "emph": 1,
+    "size": 120,
+    "sub": "Lyzr: SOC 2 Type II · ISO/IEC 27001:2022"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "scale": 1.0,
+     "focus": [
+      960,
+      540
+     ]
+    },
+    {
+     "t": 2.2,
+     "scale": 1.05,
+     "focus": [
+      1000,
+      530
+     ],
+     "rot": -1
+    },
+    {
+     "t": 4.0,
+     "scale": 1.06,
+     "focus": [
+      930,
+      545
+     ],
+     "rot": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "at": 28.5,
+   "end": 35.0,
+   "bg": "dark",
+   "transition_in": "zoom",
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "params": {
+    "title": "Lyzr test drive",
+    "toggle": "Fintech agent",
+    "button": "Book",
+    "progress": "Setting up",
+    "done": "Booked",
+    "toast": "PIS will be in touch",
+    "footer": [
+     "Book a test drive · pis-it.com"
+    ],
+    "pace": 0.75
+   }
+  }
+ ]
+}

@@ -18,6 +18,9 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 
 
 def get(url: str) -> bytes:
+    if url.startswith("https://fonts.googleapis.com/"):          # offline sandbox: fonts from @fontsource (see local_fonts.py)
+        sys.path.insert(0, str(Path(__file__).parent)); import local_fonts
+        return local_fonts.css(url).encode()
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
 
 
@@ -38,7 +41,7 @@ def vendor(project: Path) -> dict:
                 (fonts_dir / name).write_bytes(get(u))
             done["fonts"] += 1
             return f"assets/fonts/{name}"
-        css = re.sub(r"url\((https://[^)]+)\)", lambda mm: f"url({local(mm.group(1))})", css)
+        css = re.sub(r"url\(((?:https|file)://[^)]+)\)", lambda mm: f"url({local(mm.group(1))})", css)
         css_parts.append(css)
         html = html.replace(m.group(0), "")
     if css_parts:

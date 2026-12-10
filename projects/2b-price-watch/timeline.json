@@ -1,0 +1,358 @@
+{
+ "duration": 56.11,
+ "vo": [
+  0.15,
+  5.09,
+  8.27,
+  12.08,
+  15.19,
+  18.75,
+  22.29,
+  28.47,
+  31.7,
+  34.48,
+  38.58,
+  42.84,
+  46.17,
+  49.08,
+  52.58
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "kind": "text",
+   "label": "Monday, 9 AM.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 2.1,
+   "kind": "drop",
+   "label": "price cut",
+   "sound": "buzz"
+  },
+  {
+   "t": 2.34,
+   "kind": "text",
+   "label": "A competitor cut its price overnight.",
+   "sound": "pop"
+  },
+  {
+   "t": 5.14,
+   "kind": "text",
+   "label": "Customers noticed first.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 6.19,
+   "kind": "drop",
+   "label": "sales down",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 6.4,
+   "kind": "text",
+   "label": "Sales slowed down.",
+   "sound": "pop"
+  },
+  {
+   "t": 8.27,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 8.32,
+   "kind": "text",
+   "label": "Hundreds of products,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 8.72,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 9.17,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 9.62,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 9.9,
+   "kind": "text",
+   "label": "dozens of competitor sites.",
+   "sound": "pop"
+  },
+  {
+   "t": 10.07,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 10.52,
+   "kind": "pop",
+   "label": "tag",
+   "sound": "tick"
+  },
+  {
+   "t": 12.13,
+   "kind": "text",
+   "label": "Checking prices by hand",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 13.36,
+   "kind": "text",
+   "label": "takes all day.",
+   "sound": "pop"
+  },
+  {
+   "t": 15.24,
+   "kind": "text",
+   "label": "By the time you know,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 16.7,
+   "kind": "text",
+   "label": "the offer is over.",
+   "sound": "pop"
+  },
+  {
+   "t": 17.04,
+   "kind": "error",
+   "label": "offer ended",
+   "sound": "thud"
+  },
+  {
+   "t": 18.8,
+   "kind": "text",
+   "label": "Not your fault.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 19.84,
+   "kind": "text",
+   "label": "The market moves too fast.",
+   "sound": "pop"
+  },
+  {
+   "t": 21.44,
+   "kind": "reveal",
+   "label": "light streak",
+   "sound": "riser"
+  },
+  {
+   "t": 22.34,
+   "kind": "text",
+   "label": "Meet your new teammate:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 22.59,
+   "kind": "reveal",
+   "label": "reveal title",
+   "sound": "impact"
+  },
+  {
+   "t": 25.11,
+   "kind": "text",
+   "label": "an AI agent that watches the market.",
+   "sound": "pop"
+  },
+  {
+   "t": 28.52,
+   "kind": "text",
+   "label": "It tracks competitor prices",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 28.57,
+   "kind": "pop",
+   "label": "Rival A · Phone A",
+   "sound": "pop"
+  },
+  {
+   "t": 29.02,
+   "kind": "pop",
+   "label": "Rival B · TV 55\"",
+   "sound": "pop"
+  },
+  {
+   "t": 29.47,
+   "kind": "pop",
+   "label": "Rival C · Laptop X",
+   "sound": "pop"
+  },
+  {
+   "t": 29.81,
+   "kind": "text",
+   "label": "and offers, every day.",
+   "sound": "pop"
+  },
+  {
+   "t": 29.92,
+   "kind": "pop",
+   "label": "Rival A · Earbuds",
+   "sound": "pop"
+  },
+  {
+   "t": 31.75,
+   "kind": "text",
+   "label": "It flags what changed",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 32.0,
+   "kind": "tick",
+   "label": "Phone A",
+   "sound": "tick"
+  },
+  {
+   "t": 32.3,
+   "kind": "tick",
+   "label": "TV 55\"",
+   "sound": "tick"
+  },
+  {
+   "t": 32.6,
+   "kind": "tick",
+   "label": "Laptop X",
+   "sound": "tick"
+  },
+  {
+   "t": 32.81,
+   "kind": "text",
+   "label": "and where 2B stands.",
+   "sound": "pop"
+  },
+  {
+   "t": 34.53,
+   "kind": "text",
+   "label": "It spots products rivals sell",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 35.88,
+   "kind": "pop",
+   "label": "Smart rings",
+   "sound": "pop"
+  },
+  {
+   "t": 36.23,
+   "kind": "pop",
+   "label": "Foldable phones",
+   "sound": "pop"
+  },
+  {
+   "t": 36.25,
+   "kind": "text",
+   "label": "that 2B doesn't have yet.",
+   "sound": "pop"
+  },
+  {
+   "t": 36.58,
+   "kind": "pop",
+   "label": "Robot vacuums",
+   "sound": "pop"
+  },
+  {
+   "t": 38.63,
+   "kind": "text",
+   "label": "And recommends new tech",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 39.08,
+   "kind": "tick",
+   "label": "Smart rings",
+   "sound": "tick"
+  },
+  {
+   "t": 39.58,
+   "kind": "tick",
+   "label": "Foldable phones",
+   "sound": "tick"
+  },
+  {
+   "t": 40.08,
+   "kind": "tick",
+   "label": "Robot vacuums",
+   "sound": "tick"
+  },
+  {
+   "t": 40.43,
+   "kind": "text",
+   "label": "worth adding to 2B.",
+   "sound": "pop"
+  },
+  {
+   "t": 42.79,
+   "kind": "panel",
+   "label": "report",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 42.89,
+   "kind": "text",
+   "label": "One short report,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 44.23,
+   "kind": "text",
+   "label": "every morning at 9.",
+   "sound": "pop"
+  },
+  {
+   "t": 46.22,
+   "kind": "text",
+   "label": "You decide fast.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 46.87,
+   "kind": "success",
+   "label": "price updated",
+   "sound": "chime"
+  },
+  {
+   "t": 47.35,
+   "kind": "text",
+   "label": "You stay competitive.",
+   "sound": "pop"
+  },
+  {
+   "t": 49.08,
+   "kind": "cta",
+   "label": "Book a test drive",
+   "sound": "notify"
+  },
+  {
+   "t": 49.13,
+   "kind": "text",
+   "label": "See it on your own products",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 50.55,
+   "kind": "text",
+   "label": "with a Lyzr test drive.",
+   "sound": "pop"
+  },
+  {
+   "t": 52.58,
+   "kind": "end",
+   "label": "2B logo",
+   "sound": "impact"
+  }
+ ]
+}

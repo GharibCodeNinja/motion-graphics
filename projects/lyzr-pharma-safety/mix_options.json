@@ -1,0 +1,44 @@
+[
+ {
+  "name": "Faithful",
+  "primary": "flat-object-morph-journey",
+  "borrow": {},
+  "fit": 52.6,
+  "distance_from_faithful": 0.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "neo-grotesk type (none), mask entrances with smooth easing at x1.6 speed (static camera), organic shapes (motif none), flat depth, center layout, transitions: carry, wipe; energy 3"
+ },
+ {
+  "name": "Blend",
+  "primary": "mono-beat-flip-kinetic-type",
+  "borrow": {
+   "depth": "vintage-paper-collage-animation",
+   "layout": "glass-orb-3d-brand-film"
+  },
+  "fit": 50.8,
+  "distance_from_faithful": 1.0,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "geo-sans type (none), slam entrances with snappy easing at x0.8 speed (kick camera), sharp shapes (motif none), paper depth, bottom layout, transitions: flash, cut, blur; energy 7"
+ },
+ {
+  "name": "Bold",
+  "primary": "glass-orb-3d-brand-film",
+  "borrow": {
+   "type": "geometric-shape-brand-launch",
+   "layout": "yellow-flat-infographic-story"
+  },
+  "fit": 49.5,
+  "distance_from_faithful": 0.89,
+  "coherence": {
+   "score": 100,
+   "notes": []
+  },
+  "describe": "rounded type (lower), rise entrances with smooth easing at x1.6 speed (drift camera), round shapes (motif none), glass depth, diagonal layout, transitions: flash, zoom; energy 5"
+ }
+]

@@ -144,6 +144,7 @@ class Video:
         weight = weight or self.weight
         key = f"{font}|{weight}|{text}"
         if key not in self._wcache:
+            import sys as _s; _s.path.insert(0, str(HFKIT.parent)); import local_fonts; local_fonts.css_file(font)   # offline font CSS
             for attempt in range(3):          # a font download can fail once; the second try nearly always works
                 r = subprocess.run(["node", str(HFKIT / "measure_text.mjs"), json.dumps([text], ensure_ascii=False), font, weight], capture_output=True, text=True)
                 if r.returncode == 0:

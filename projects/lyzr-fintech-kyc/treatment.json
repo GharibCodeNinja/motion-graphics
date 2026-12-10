@@ -1,0 +1,169 @@
+{
+ "id": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+ "source": "mix",
+ "palette": {
+  "bg_dark": "#070B22",
+  "bg_light": "#E8EEFF",
+  "ink": "#070B22",
+  "accent": "#5B7CFF",
+  "accent2": "#9B6BFF",
+  "white": "#FFFFFF"
+ },
+ "type": {
+  "family": "neo-grotesk",
+  "weight": "300",
+  "case": "none",
+  "tracking": 0.0,
+  "scale": 1.0,
+  "echo": false
+ },
+ "motion": {
+  "enter": "slam",
+  "exit": "cut",
+  "ease": "snappy",
+  "speed": 0.8,
+  "hit": 1.5,
+  "stagger": 0.05,
+  "camera": "kick",
+  "energy": 7
+ },
+ "shape": {
+  "language": "round",
+  "radius": 44,
+  "stroke": 2,
+  "motif": "none"
+ },
+ "depth": "glass",
+ "layout": "bottom",
+ "transitions": [
+  "flash",
+  "zoom"
+ ],
+ "texture": {
+  "grain": 0,
+  "vignette": 0.35,
+  "hud": "none"
+ },
+ "edited": false,
+ "written": "2026-10-26, by hand from the style card",
+ "palette_measured": [
+  "#f0f2fb",
+  "#040510",
+  "#b0afef",
+  "#1f1868"
+ ],
+ "provenance": {
+  "palette": "glass-orb-3d-brand-film",
+  "type": "glass-orb-3d-brand-film",
+  "motion": "mono-beat-flip-kinetic-type",
+  "shape": "glass-orb-3d-brand-film",
+  "depth": "glass-orb-3d-brand-film",
+  "layout": "glass-orb-3d-brand-film",
+  "transitions": "glass-orb-3d-brand-film",
+  "texture": "glass-orb-3d-brand-film"
+ },
+ "coherence": {
+  "score": 100,
+  "notes": []
+ },
+ "beats": [
+  {
+   "beat": "hook",
+   "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  },
+  {
+   "beat": "manual",
+   "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  },
+  {
+   "beat": "demo",
+   "treatment": "clean-grey-ui-card-explainer",
+   "provenance": {
+    "palette": "clean-grey-ui-card-explainer",
+    "type": "clean-grey-ui-card-explainer",
+    "motion": "clean-grey-ui-card-explainer",
+    "shape": "clean-grey-ui-card-explainer",
+    "depth": "clean-grey-ui-card-explainer",
+    "layout": "clean-grey-ui-card-explainer",
+    "transitions": "clean-grey-ui-card-explainer",
+    "texture": "clean-grey-ui-card-explainer"
+   }
+  },
+  {
+   "beat": "human",
+   "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  },
+  {
+   "beat": "compare",
+   "treatment": "mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "mono-beat-flip-kinetic-type",
+    "type": "mono-beat-flip-kinetic-type",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "mono-beat-flip-kinetic-type",
+    "depth": "mono-beat-flip-kinetic-type",
+    "layout": "mono-beat-flip-kinetic-type",
+    "transitions": "mono-beat-flip-kinetic-type",
+    "texture": "mono-beat-flip-kinetic-type"
+   }
+  },
+  {
+   "beat": "trust",
+   "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  },
+  {
+   "beat": "cta",
+   "treatment": "glass-orb-3d-brand-film+mono-beat-flip-kinetic-type",
+   "provenance": {
+    "palette": "glass-orb-3d-brand-film",
+    "type": "glass-orb-3d-brand-film",
+    "motion": "mono-beat-flip-kinetic-type",
+    "shape": "glass-orb-3d-brand-film",
+    "depth": "glass-orb-3d-brand-film",
+    "layout": "glass-orb-3d-brand-film",
+    "transitions": "glass-orb-3d-brand-film",
+    "texture": "glass-orb-3d-brand-film"
+   }
+  }
+ ]
+}

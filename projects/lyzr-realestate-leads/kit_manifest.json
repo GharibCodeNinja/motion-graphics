@@ -1,0 +1,126 @@
+{
+ "duration": 35.0,
+ "beats": [
+  {
+   "id": "hook",
+   "component": "rotating_word",
+   "start": 0.0,
+   "end": 4.0,
+   "concept": "The buyer's questions: one sentence whose highlighted word cycles through what buyers ask all day.",
+   "accept": {
+    "first-frame": "The sentence draws in during the first 0.3 s; the delivered poster frame is taken from 1.5 s.",
+    "read-time": "'payment plans' is a familiar two-word phrase held 0.8 s between two longer holds; the sentence stays on screen the whole beat."
+   },
+   "style": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    0.8,
+    2.0,
+    3.7
+   ]
+  },
+  {
+   "id": "problem",
+   "component": "statement",
+   "start": 4.0,
+   "end": 7.0,
+   "concept": "The pain: replies come hours later; 'hours later.' in the accent colour with a push-in.",
+   "accept": {},
+   "style": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    4.35,
+    5.5,
+    6.7
+   ]
+  },
+  {
+   "id": "demo",
+   "component": "typing_ui",
+   "start": 7.0,
+   "end": 16.0,
+   "concept": "The agent answers: a buyer's message is typed, three steps tick off (needs captured, units matched, lead scored), and the hot lead goes to sales. Drawn in the flat infographic style.",
+   "accept": {},
+   "style": "yellow-flat-infographic-story",
+   "camera": "none",
+   "transition_in": "auto",
+   "key_times": [
+    7.9,
+    11.95,
+    15.6
+   ]
+  },
+  {
+   "id": "summary",
+   "component": "ui_card",
+   "start": 16.0,
+   "end": 20.5,
+   "concept": "What the sales rep receives: a lead summary card, the next step highlighted.",
+   "accept": {},
+   "style": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "camera": "path",
+   "transition_in": "auto",
+   "key_times": [
+    16.5,
+    18.25,
+    20.2
+   ]
+  },
+  {
+   "id": "triplet",
+   "component": "kinetic_triplet",
+   "start": 20.5,
+   "end": 24.0,
+   "concept": "The promise in three hard cuts: answered, qualified, handed over.",
+   "accept": {},
+   "style": "mono-beat-flip-kinetic-type",
+   "camera": "none",
+   "transition_in": "auto",
+   "key_times": [
+    20.9,
+    22.25,
+    23.7
+   ]
+  },
+  {
+   "id": "trust",
+   "component": "statement",
+   "start": 24.0,
+   "end": 28.5,
+   "concept": "Trust: answers come from the developer's own listings, and people make the decisions.",
+   "accept": {},
+   "style": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "camera": "path",
+   "transition_in": "zoom",
+   "key_times": [
+    24.35,
+    26.25,
+    28.2
+   ]
+  },
+  {
+   "id": "cta",
+   "component": "tilted_card",
+   "start": 28.5,
+   "end": 35.0,
+   "concept": "The call to action is an action: a test-drive card tilts in, the toggle switches on, Book is pressed and turns to Booked, and the address lands in large type under it.",
+   "accept": {},
+   "style": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+   "camera": "none",
+   "transition_in": "zoom",
+   "key_times": [
+    29.3,
+    32.075,
+    34.6
+   ]
+  }
+ ],
+ "treatment": "geometric-shape-brand-launch+glass-orb-3d-brand-film",
+ "notes": [
+  "transition-fallback: 'blur' is not implemented, so the scene change became 'flash' at 20.5s"
+ ],
+ "scenes": 7,
+ "events": 40
+}

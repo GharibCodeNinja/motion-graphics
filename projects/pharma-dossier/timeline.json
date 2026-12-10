@@ -1,0 +1,288 @@
+{
+ "duration": 71.16,
+ "vo": [
+  0.15,
+  5.56,
+  9.41,
+  13.18,
+  17.06,
+  20.97,
+  24.57,
+  29.09,
+  33.25,
+  40.55,
+  45.05,
+  48.62,
+  52.19,
+  56.76,
+  59.81,
+  63.44,
+  67.39
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "kind": "text",
+   "label": "Sunday, 9 AM.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 2.58,
+   "kind": "text",
+   "label": "The team starts a new dossier.",
+   "sound": "pop"
+  },
+  {
+   "t": 5.56,
+   "kind": "drop",
+   "label": "papers",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 5.61,
+   "kind": "text",
+   "label": "Hundreds of pages,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 7.21,
+   "kind": "text",
+   "label": "dozens of documents.",
+   "sound": "pop"
+  },
+  {
+   "t": 9.46,
+   "kind": "text",
+   "label": "Days 1 to 3:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 11.02,
+   "kind": "text",
+   "label": "checking every page by hand.",
+   "sound": "pop"
+  },
+  {
+   "t": 13.23,
+   "kind": "text",
+   "label": "Day 4:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 14.84,
+   "kind": "text",
+   "label": "which guideline version applies?",
+   "sound": "pop"
+  },
+  {
+   "t": 17.11,
+   "kind": "text",
+   "label": "Day 6:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 18.74,
+   "kind": "text",
+   "label": "still chasing missing papers.",
+   "sound": "pop"
+  },
+  {
+   "t": 21.02,
+   "kind": "text",
+   "label": "And it's not one product.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 22.49,
+   "kind": "text",
+   "label": "Each has its own deadline.",
+   "sound": "pop"
+  },
+  {
+   "t": 24.62,
+   "kind": "text",
+   "label": "Two weeks later:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 26.55,
+   "kind": "text",
+   "label": "one paper missing, file returned.",
+   "sound": "pop"
+  },
+  {
+   "t": 27.47,
+   "kind": "error",
+   "label": "returned",
+   "sound": "thud"
+  },
+  {
+   "t": 29.14,
+   "kind": "text",
+   "label": "Not your fault.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 30.5,
+   "kind": "text",
+   "label": "That's a lot of work by hand.",
+   "sound": "pop"
+  },
+  {
+   "t": 32.4,
+   "kind": "reveal",
+   "label": "scan beam",
+   "sound": "riser"
+  },
+  {
+   "t": 33.3,
+   "kind": "text",
+   "label": "Meet your new teammate:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 33.85,
+   "kind": "reveal",
+   "label": "title",
+   "sound": "impact"
+  },
+  {
+   "t": 36.62,
+   "kind": "text",
+   "label": "an AI agent for registration dossiers.",
+   "sound": "pop"
+  },
+  {
+   "t": 40.6,
+   "kind": "text",
+   "label": "It checks the whole dossier",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 40.95,
+   "kind": "tick",
+   "label": "Module 1 · admin forms",
+   "sound": "tick"
+  },
+  {
+   "t": 41.35,
+   "kind": "tick",
+   "label": "Certificate of analysis",
+   "sound": "tick"
+  },
+  {
+   "t": 41.75,
+   "kind": "tick",
+   "label": "Stability study (latest)",
+   "sound": "buzz"
+  },
+  {
+   "t": 42.15,
+   "kind": "tick",
+   "label": "GMP certificate",
+   "sound": "tick"
+  },
+  {
+   "t": 42.52,
+   "kind": "text",
+   "label": "against the latest EDA requirements.",
+   "sound": "pop"
+  },
+  {
+   "t": 42.55,
+   "kind": "tick",
+   "label": "Package leaflet (AR/EN)",
+   "sound": "tick"
+  },
+  {
+   "t": 42.95,
+   "kind": "tick",
+   "label": "Pricing file",
+   "sound": "buzz"
+  },
+  {
+   "t": 45.1,
+   "kind": "text",
+   "label": "It flags what's missing",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 46.56,
+   "kind": "text",
+   "label": "in minutes, not days.",
+   "sound": "pop"
+  },
+  {
+   "t": 48.67,
+   "kind": "text",
+   "label": "It tracks every deadline",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 50.13,
+   "kind": "text",
+   "label": "for every product.",
+   "sound": "pop"
+  },
+  {
+   "t": 52.24,
+   "kind": "text",
+   "label": "It drafts the standard sections.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 54.2,
+   "kind": "text",
+   "label": "Your team reviews and approves.",
+   "sound": "pop"
+  },
+  {
+   "t": 54.39,
+   "kind": "success",
+   "label": "approved",
+   "sound": "chime"
+  },
+  {
+   "t": 56.81,
+   "kind": "text",
+   "label": "Weeks of work,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 58.01,
+   "kind": "text",
+   "label": "done in days.",
+   "sound": "pop"
+  },
+  {
+   "t": 59.86,
+   "kind": "text",
+   "label": "Fewer returned files.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 61.35,
+   "kind": "text",
+   "label": "No missed deadlines.",
+   "sound": "pop"
+  },
+  {
+   "t": 63.49,
+   "kind": "text",
+   "label": "See it on your own dossiers",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 65.14,
+   "kind": "text",
+   "label": "with a Lyzr test drive.",
+   "sound": "pop"
+  },
+  {
+   "t": 67.39,
+   "kind": "end",
+   "label": "PIS",
+   "sound": "impact"
+  }
+ ]
+}

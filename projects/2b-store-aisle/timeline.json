@@ -1,0 +1,293 @@
+{
+ "duration": 46.0,
+ "events": [
+  {
+   "t": 0.15,
+   "kind": "text",
+   "label": "Saturday, 7 PM",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 1.7,
+   "kind": "text",
+   "label": "and the store is packed.",
+   "sound": "pop"
+  },
+  {
+   "t": 3.75,
+   "kind": "text",
+   "label": "One customer,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 3.85,
+   "kind": "pop",
+   "label": "q0",
+   "sound": "pop"
+  },
+  {
+   "t": 4.27,
+   "kind": "pop",
+   "label": "q1",
+   "sound": "pop"
+  },
+  {
+   "t": 4.6,
+   "kind": "text",
+   "label": "four questions.",
+   "sound": "pop"
+  },
+  {
+   "t": 4.69,
+   "kind": "pop",
+   "label": "q2",
+   "sound": "pop"
+  },
+  {
+   "t": 5.11,
+   "kind": "pop",
+   "label": "q3",
+   "sound": "pop"
+  },
+  {
+   "t": 6.15,
+   "kind": "text",
+   "label": "Hundreds of products.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 7.6,
+   "kind": "text",
+   "label": "New models every month.",
+   "sound": "pop"
+  },
+  {
+   "t": 7.8,
+   "kind": "pop",
+   "label": "+86 new",
+   "sound": "pop"
+  },
+  {
+   "t": 9.55,
+   "kind": "text",
+   "label": "He calls a colleague.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 10.6,
+   "kind": "text",
+   "label": "No answer.",
+   "sound": "pop"
+  },
+  {
+   "t": 10.8,
+   "kind": "error",
+   "label": "No answer",
+   "sound": "buzz"
+  },
+  {
+   "t": 11.95,
+   "kind": "text",
+   "label": "The customer waits…",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 13.4,
+   "kind": "text",
+   "label": "then walks away.",
+   "sound": "pop"
+  },
+  {
+   "t": 13.5,
+   "kind": "walk",
+   "label": "customer leaves",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 15.15,
+   "kind": "text",
+   "label": "Not your fault.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 16.0,
+   "kind": "text",
+   "label": "That's a lot to remember.",
+   "sound": "pop"
+  },
+  {
+   "t": 17.7,
+   "kind": "reveal",
+   "label": "light streak",
+   "sound": "riser"
+  },
+  {
+   "t": 17.75,
+   "kind": "text",
+   "label": "Meet your new teammate:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 18.9,
+   "kind": "reveal",
+   "label": "reveal title",
+   "sound": "impact"
+  },
+  {
+   "t": 20.2,
+   "kind": "text",
+   "label": "an AI assistant for your team.",
+   "sound": "pop"
+  },
+  {
+   "t": 23.65,
+   "kind": "panel",
+   "label": "ask-phone",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 23.75,
+   "kind": "text",
+   "label": "Ask anything,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 25.0,
+   "kind": "text",
+   "label": "get the top 3 in seconds.",
+   "sound": "pop"
+  },
+  {
+   "t": 25.1,
+   "kind": "tick",
+   "label": "result 1",
+   "sound": "tick"
+  },
+  {
+   "t": 25.45,
+   "kind": "tick",
+   "label": "result 2",
+   "sound": "tick"
+  },
+  {
+   "t": 25.8,
+   "kind": "tick",
+   "label": "result 3",
+   "sound": "tick"
+  },
+  {
+   "t": 27.25,
+   "kind": "panel",
+   "label": "offers-phone",
+   "sound": "whoosh_m"
+  },
+  {
+   "t": 27.35,
+   "kind": "text",
+   "label": "Offers, installments, warranty,",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 27.75,
+   "kind": "tick",
+   "label": "Offer",
+   "sound": "tick"
+  },
+  {
+   "t": 28.55,
+   "kind": "tick",
+   "label": "Installments",
+   "sound": "tick"
+  },
+  {
+   "t": 28.7,
+   "kind": "text",
+   "label": "all from 2B's own catalog.",
+   "sound": "pop"
+  },
+  {
+   "t": 29.15,
+   "kind": "tick",
+   "label": "Warranty",
+   "sound": "tick"
+  },
+  {
+   "t": 29.75,
+   "kind": "tick",
+   "label": "In stock",
+   "sound": "tick"
+  },
+  {
+   "t": 31.05,
+   "kind": "text",
+   "label": "Not only in the store:",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 32.5,
+   "kind": "text",
+   "label": "HR, finance and sales teams too.",
+   "sound": "pop"
+  },
+  {
+   "t": 33.0,
+   "kind": "pop",
+   "label": "HR",
+   "sound": "pop"
+  },
+  {
+   "t": 33.9,
+   "kind": "pop",
+   "label": "Finance",
+   "sound": "pop"
+  },
+  {
+   "t": 34.8,
+   "kind": "pop",
+   "label": "Sales",
+   "sound": "pop"
+  },
+  {
+   "t": 36.75,
+   "kind": "text",
+   "label": "Happy customer.",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 37.4,
+   "kind": "success",
+   "label": "Sale closed",
+   "sound": "chime"
+  },
+  {
+   "t": 37.6,
+   "kind": "text",
+   "label": "Sale closed.",
+   "sound": "pop"
+  },
+  {
+   "t": 39.25,
+   "kind": "text",
+   "label": "Try it with your team",
+   "sound": "whoosh_s"
+  },
+  {
+   "t": 39.3,
+   "kind": "cta",
+   "label": "Book a test drive",
+   "sound": "notify"
+  },
+  {
+   "t": 40.3,
+   "kind": "text",
+   "label": "with a Lyzr test drive.",
+   "sound": "pop"
+  },
+  {
+   "t": 42.4,
+   "kind": "end",
+   "label": "2B logo",
+   "sound": "impact"
+  }
+ ]
+}

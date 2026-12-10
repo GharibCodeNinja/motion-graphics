@@ -1,0 +1,281 @@
+{
+ "duration_s": 35.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_s",
+   "label": "Onboarding a customer"
+  },
+  {
+   "t": 0.4,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "hit_l",
+   "label": "takes days."
+  },
+  {
+   "t": 2.765,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 3.46,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "hit_m",
+   "note": 0,
+   "label": "Check ID documents"
+  },
+  {
+   "t": 3.86,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "hit_m",
+   "note": 1,
+   "label": "Screen watchlists"
+  },
+  {
+   "t": 4.26,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "hit_m",
+   "note": 2,
+   "label": "Score the risk"
+  },
+  {
+   "t": 4.66,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "hit_m",
+   "note": 3,
+   "label": "Chase missing papers"
+  },
+  {
+   "t": 7.5,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "slide"
+  },
+  {
+   "t": 8.4,
+   "kind": "type",
+   "intensity": 1,
+   "sound": "type",
+   "t_end": 10.333
+  },
+  {
+   "t": 11.183,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 11.533,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 12.113,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 12.283,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 12.863,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 13.033,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 13.613,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 13.653,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "chime_big"
+  },
+  {
+   "t": 15.765,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 16.25,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "ID verified"
+  },
+  {
+   "t": 16.378,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Watchlist screening: clear"
+  },
+  {
+   "t": 16.506,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Risk: high"
+  },
+  {
+   "t": 16.634,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Analyst approves or rejects"
+  },
+  {
+   "t": 17.9,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping",
+   "label": "row selected"
+  },
+  {
+   "t": 18.2,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime",
+   "label": "done"
+  },
+  {
+   "t": 20.265,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 20.6,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "hit_m",
+   "label": "Days of manual checks"
+  },
+  {
+   "t": 21.6,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "scribble",
+   "label": "strike"
+  },
+  {
+   "t": 22.0,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "hit_l",
+   "label": "Minutes, a person in control"
+  },
+  {
+   "t": 24.265,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 24.56,
+   "kind": "slam",
+   "intensity": 2,
+   "sound": "hit_s",
+   "label": "Runs in your private cloud."
+  },
+  {
+   "t": 24.96,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "hit_l",
+   "label": "Every step logged."
+  },
+  {
+   "t": 28.265,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 29.975,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 30.562,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 30.974,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 31.237,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 31.5,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 31.737,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime"
+  },
+  {
+   "t": 31.762,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3
+  },
+  {
+   "t": 31.875,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping"
+  }
+ ]
+}

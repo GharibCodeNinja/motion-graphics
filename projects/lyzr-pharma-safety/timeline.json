@@ -1,0 +1,252 @@
+{
+ "duration_s": 33.0,
+ "vo_segments": [],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "brush",
+   "label": "Every safety report"
+  },
+  {
+   "t": 0.8,
+   "kind": "pop",
+   "intensity": 3,
+   "sound": "brush",
+   "label": "is on a deadline."
+  },
+  {
+   "t": 2.53,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 3.86,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "brush",
+   "note": 0,
+   "label": "Reports by email, calls, forms"
+  },
+  {
+   "t": 4.66,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "brush",
+   "note": 1,
+   "label": "Facts buried in free text"
+  },
+  {
+   "t": 5.46,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "brush",
+   "note": 2,
+   "label": "Manual entry, case by case"
+  },
+  {
+   "t": 8.0,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "slide"
+  },
+  {
+   "t": 8.9,
+   "kind": "type",
+   "intensity": 1,
+   "sound": "type",
+   "t_end": 10.838
+  },
+  {
+   "t": 11.688,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 12.038,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 12.618,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 12.788,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 13.368,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 13.538,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click"
+  },
+  {
+   "t": 14.118,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 14.158,
+   "kind": "notify",
+   "intensity": 3,
+   "sound": "chime_big"
+  },
+  {
+   "t": 16.03,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 16.6,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "card_in",
+   "label": "Hours of data entry"
+  },
+  {
+   "t": 17.6,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "scribble",
+   "label": "strike"
+  },
+  {
+   "t": 18.0,
+   "kind": "slam",
+   "intensity": 3,
+   "sound": "chime_big",
+   "label": "Case drafts in minutes"
+  },
+  {
+   "t": 20.5,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "slide"
+  },
+  {
+   "t": 20.75,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Answers cite your SOPs"
+  },
+  {
+   "t": 21.006,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Expert approval gates"
+  },
+  {
+   "t": 21.262,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "Full audit trail"
+  },
+  {
+   "t": 21.518,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "click",
+   "label": "On-premise or private"
+  },
+  {
+   "t": 22.4,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping",
+   "label": "row selected"
+  },
+  {
+   "t": 22.7,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime",
+   "label": "done"
+  },
+  {
+   "t": 25.53,
+   "kind": "transition",
+   "intensity": 2,
+   "sound": "whoosh_m",
+   "label": "zoom"
+  },
+  {
+   "t": 27.475,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 28.062,
+   "kind": "click",
+   "intensity": 2,
+   "sound": "click"
+  },
+  {
+   "t": 28.474,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 0
+  },
+  {
+   "t": 28.737,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 1
+  },
+  {
+   "t": 29.0,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 2
+  },
+  {
+   "t": 29.237,
+   "kind": "notify",
+   "intensity": 2,
+   "sound": "chime"
+  },
+  {
+   "t": 29.262,
+   "kind": "pop",
+   "intensity": 1,
+   "sound": "tick_note",
+   "note": 3
+  },
+  {
+   "t": 29.375,
+   "kind": "pop",
+   "intensity": 2,
+   "sound": "ping"
+  }
+ ]
+}

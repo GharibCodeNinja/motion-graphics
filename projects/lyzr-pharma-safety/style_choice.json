@@ -1,0 +1,14 @@
+{
+ "primary": "clean-grey-ui-card-explainer",
+ "borrow": {
+  "motion": "flat-object-morph-journey"
+ },
+ "beats_from_other_styles": {
+  "hook": "flat-object-morph-journey",
+  "compare": "glass-orb-3d-brand-film"
+ },
+ "reasons": [
+  "Client: 'mix as you like, only black and orange for 2B'; each industry video gets its own look and the style's own palette."
+ ],
+ "format_note": "16:9 styles, no recomposition"
+}
